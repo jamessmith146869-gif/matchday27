@@ -180,6 +180,30 @@ tr.me td{background:rgba(255,210,63,.13);font-weight:600}
 .cutitem b{font-family:var(--h);font-size:18px;text-transform:uppercase;display:block;line-height:1.1}
 .cutitem small{color:var(--mute)}
 .new{background:var(--acc);color:#141100;font-size:11px;font-weight:700;border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:middle}
+.tfil{display:grid;grid-template-columns:140px 130px 100px minmax(0,1fr) auto;gap:6px;margin-bottom:8px}
+@media(max-width:700px){.tfil{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal>span{font-size:12px;color:var(--mute);text-align:center;text-transform:uppercase}
+.cd{min-height:64px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.03);display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:3px;text-align:left;font-size:11px;overflow:hidden}
+.cd:hover{background:rgba(255,255,255,.1)}.cd.empty{border:0;background:none}
+.cd.past{opacity:.55}.cd.win{background:rgba(255,210,63,.08)}.cd.today{outline:2px solid var(--acc)}.cd.sel{background:rgba(47,168,79,.3)}
+.cd .dn{font-family:var(--h);font-weight:700;font-size:14px}
+.cf{display:block;border-left:3px solid #2fa84f;padding-left:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(0,0,0,.25);border-radius:2px}
+.lg{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:middle}
+#neg{position:fixed;inset:0;z-index:35;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(ellipse at 30% 20%,#1d2a24,#050806 70%)}
+.ng-room{width:min(980px,100%);max-height:100%;overflow:auto}
+.ng-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.ng-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:760px){.ng-grid{grid-template-columns:minmax(0,1fr)}}
+.ng-them,.ng-you{padding:18px}
+.bubble{position:relative;margin-top:14px;background:#f3f1ea;color:#141414;border-radius:14px;padding:14px 16px;min-height:72px;font-size:17px;line-height:1.4}
+.bubble::before{content:'';position:absolute;left:34px;top:-10px;border:10px solid transparent;border-top:0;border-bottom-color:#f3f1ea}
+.pat{display:flex;gap:4px;margin-top:6px}.pat i{width:14px;height:6px;border-radius:3px;background:rgba(255,255,255,.15)}.pat i.on{background:var(--acc2)}
+.ng-log{margin-top:10px;font-size:13px;color:var(--mute)}
+.ngval{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px;align-items:center}.ngval b{font-family:var(--h);font-size:22px;text-align:right}
+.ngval input[type=range]{padding:0;min-height:30px;accent-color:var(--acc)}
+.flashes i{position:absolute;width:160px;height:160px;margin:-80px 0 0 -80px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.95),rgba(255,255,255,0) 60%);pointer-events:none;animation:flash .26s ease-out forwards}
+@keyframes flash{from{opacity:1;transform:scale(.6)}to{opacity:0;transform:scale(1.2)}}
 .pill{display:inline-block;background:rgba(255,255,255,.08);border-radius:999px;padding:3px 10px;font-size:13px;margin:2px 4px 2px 0}
 /* HUD */
 #hud{position:fixed;inset:0;pointer-events:none;z-index:5}
@@ -206,6 +230,15 @@ tr.me td{background:rgba(255,210,63,.13);font-weight:600}
 .ptag{position:absolute;left:0;top:0;display:none;text-align:center;font-family:var(--h);font-weight:700;font-size:15px;text-shadow:0 1px 3px #000;white-space:nowrap}
 .ptag.ask span{color:var(--acc);font-size:17px}
 .ptag .pw{width:60px;height:7px;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.6);border-radius:3px;margin:2px auto 0;display:none;overflow:hidden}.ptag .pw i{display:block;height:100%;width:0}
+#fkpad{position:absolute;left:50%;bottom:clamp(8px,2.5vh,22px);transform:translateX(-50%);pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:6px;z-index:3}
+#hud.fkon #radar{display:none}
+.fkt{text-align:center;font-family:var(--h);text-transform:uppercase;text-shadow:0 2px 6px #000}.fkt b{display:block;font-size:22px;color:var(--acc)}.fkt span{font-size:14px;font-weight:600}
+.fkbox{position:relative;width:200px;height:150px;border:2px solid rgba(255,255,255,.8);border-radius:8px;background:linear-gradient(90deg,rgba(78,163,255,.35),rgba(255,255,255,.08) 50%,rgba(78,163,255,.35)),linear-gradient(0deg,rgba(0,0,0,.45),rgba(255,90,78,.35));touch-action:none;cursor:crosshair}
+.fkbox::before,.fkbox::after{content:'';position:absolute;background:rgba(255,255,255,.3)}.fkbox::before{left:50%;top:0;bottom:0;width:1px}.fkbox::after{top:50%;left:0;right:0;height:1px}
+.fkbox .fl{position:absolute;font-family:var(--h);font-size:12px;font-weight:700;text-transform:uppercase;color:#fff;opacity:.85;pointer-events:none}
+.fl.l{left:4px;top:50%;transform:translateY(-120%)}.fl.r{right:4px;top:50%;transform:translateY(-120%)}.fl.t{left:50%;top:2px;transform:translateX(-50%)}.fl.b{left:50%;bottom:2px;transform:translateX(-50%)}
+#fk-knob{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--acc);border:3px solid #141100;box-shadow:0 0 12px var(--acc);pointer-events:auto;cursor:grab;touch-action:none;transition:transform .1s}
+.fkbox.drag{cursor:grabbing}.fkbox.drag #fk-knob{cursor:grabbing;transform:scale(1.25)}
 #hint{position:absolute;left:clamp(10px,3vw,40px);bottom:calc(clamp(10px,3vh,26px) + 70px);background:rgba(10,18,14,.75);border-radius:6px;padding:6px 12px;font-family:var(--h);font-size:16px;font-weight:600;text-transform:uppercase;display:none}
 #hudbtns{position:absolute;right:clamp(10px,3vw,40px);top:clamp(10px,3vh,26px);display:flex;gap:8px;pointer-events:auto}
 #hudbtns button{width:44px;height:44px;border-radius:10px;border:0;background:rgba(10,18,14,.7);font-family:var(--h);font-weight:800;font-size:17px}
@@ -246,6 +279,7 @@ tr.me td{background:rgba(255,210,63,.13);font-weight:600}
   <div id="hint"></div>
   <div class="ptag" id="tag0"><span></span><div class="pw"><i></i></div></div>
   <div class="ptag" id="tag1"><span></span><div class="pw"><i></i></div></div>
+  <div id="fkpad" class="hidden"><div class="fkt"><b id="fk-type">Power shot</b><span id="fk-help"></span></div><div class="fkbox" id="fk-box"><span class="fl l">Curl ←</span><span class="fl r">Curl →</span><span class="fl t">Power</span><span class="fl b">Soft</span><i id="fk-knob"></i></div></div>
   <div id="touch"></div>
 </div>
 
@@ -331,6 +365,7 @@ tr.me td{background:rgba(255,210,63,.13);font-weight:600}
   <div id="cuts-body"></div>
 </div></div>
 <div id="cut" class="hidden"></div>
+<div id="neg" class="hidden"></div>
 
 <!-- overlays -->
 <div id="ov" class="overlay hidden"><div class="dlg panel narrow" id="ov-body"></div></div>
@@ -571,11 +606,27 @@ function buildAllSquads() {
   for (const t of ALL_TEAMS) buildOneSquad(academyTeam(t.id));
   for (const t of ALL_TEAMS) { const xi = pickLineup(squadCache[t.id]); t.xiOvr = Math.round(xi.reduce((a, p) => a + p.ovr, 0) / 11); }
 }
+// transfers and loans made in a career are applied on top of the generated squads
+let SQUAD_MODS = null, modCache = {}, PLAYER_INDEX = null;
+function setSquadMods(moves) { SQUAD_MODS = moves && moves.length ? moves : null; modCache = {}; }
+function playerById(pid) { buildAllSquads(); if (!PLAYER_INDEX) { PLAYER_INDEX = {}; for (const k in squadCache) for (const p of squadCache[k]) PLAYER_INDEX[p.id] = { p, team: k }; } return PLAYER_INDEX[pid] || null; }
+function playerLocation(pid) { if (SQUAD_MODS) for (let i = SQUAD_MODS.length - 1; i >= 0; i--) if (SQUAD_MODS[i].pid === pid) return SQUAD_MODS[i].to; const e = playerById(pid); return e ? e.team : null; }
 function getSquad(teamId) {
   buildAllSquads();
   const t = typeof teamId === 'string' ? (TEAMS[teamId] || teamById(teamId)) : teamId;
-  return squadCache[t.id];
+  const base = squadCache[t.id];
+  if (!SQUAD_MODS) return base;
+  if (modCache[t.id]) return modCache[t.id];
+  const loc = {}; for (const m of SQUAD_MODS) loc[m.pid] = m.to;
+  const list = base.filter(p => loc[p.id] === undefined || loc[p.id] === t.id);
+  const taken = new Set(list.map(p => p.num));
+  for (const pid in loc) if (loc[pid] === t.id && !list.some(p => p.id === pid)) { const e = playerById(pid); if (!e) continue; let n = e.p.num; while (taken.has(n)) n = n >= 40 ? 2 : n + 1; taken.add(n); list.push({ ...e.p, num: n }); }
+  modCache[t.id] = list; return list;
 }
+// market value in € millions
+function playerValue(p) { const age = p.age || 25; const af = age <= 21 ? 1.35 : age <= 24 ? 1.15 : age <= 27 ? 1 : age <= 30 ? 0.75 : age <= 32 ? 0.5 : 0.3; return Math.max(0.2, Math.round(120 * Math.exp((p.ovr - 90) / 7.5) * af * 10) / 10); }
+function playerWage(p) { return Math.max(3, Math.round(Math.pow(Math.max(0, p.ovr - 52), 2) * 0.22)); } // € thousands per week
+const moneyFmt = m => m >= 1 ? '€' + (Math.round(m * 10) / 10) + 'm' : m <= 0.0005 ? '€0' : '€' + Math.round(m * 1000) + 'k';
 
 // ---------- formations (u: own goal -1 .. opp goal +1, v: -1 left .. +1 right) ----------
 const FORMATIONS = {
@@ -712,7 +763,7 @@ function tableFor(fixtures, ids) {
   });
   return Object.values(T).sort((x, y) => y.pts - x.pts || (y.gf - y.ga) - (x.gf - x.ga) || y.gf - x.gf || x.id.localeCompare(y.id));
 }
-if (typeof module !== 'undefined') module.exports = { LEAGUES, TEAMS, ALL_TEAMS, getSquad, usedFull, attrsFor, pickLineup, FORMATIONS, buildSeason, buildAcademyLeague, academyTeam, teamById, simScore, tableFor, fmtD, rngFrom, clamp, lerp, POS_GROUP, matchdayDates };
+if (typeof module !== 'undefined') module.exports = { LEAGUES, TEAMS, ALL_TEAMS, getSquad, setSquadMods, playerValue, playerWage, playerById, usedFull, attrsFor, pickLineup, FORMATIONS, buildSeason, buildAcademyLeague, academyTeam, teamById, simScore, tableFor, fmtD, rngFrom, clamp, lerp, POS_GROUP, matchdayDates };
 
 // ============================================================
 // MATCH ENGINE: physics, rules, team AI (no rendering)
@@ -783,7 +834,7 @@ class Match {
   nearestOpp(p) { let best = null, bd = 1e9; for (const q of this.p) if (q.team !== p.team && !q.sentOff) { const d = hyp(q.x - p.x, q.z - p.z); if (d < bd) { bd = d; best = q; } } return [best, bd]; }
   inBox(x, z, defTeam) { const gx = -this.oppGoalX(defTeam); return Math.abs(z) < BOX_HW && Math.abs(x - gx) < BOX_D && Math.sign(x) === Math.sign(gx); }
   // ---------- input ----------
-  setInput(t, inp) { const I = this.teams[t].inputs; I.mx = inp.mx || 0; I.mz = inp.mz || 0; I.sprint = !!inp.sprint; if (inp.q) for (const e of inp.q) I.q.push(e); }
+  setInput(t, inp) { const I = this.teams[t].inputs; I.mx = inp.mx || 0; I.mz = inp.mz || 0; I.sx = inp.sx || 0; I.sy = inp.sy || 0; I.pad = inp.pad || I.pad || null; I.sprint = !!inp.sprint; if (inp.q) for (const e of inp.q) I.q.push(e); }
   // ---------- set pieces ----------
   placeFormation(t, kickoff) {
     for (const p of this.tp(t)) {
@@ -821,8 +872,10 @@ class Match {
     if (type === 'corner' || type === 'penalty' || type === 'goalkick') this.arrangeSetPiece(type, team, taker);
     if (type === 'freekick') this.arrangeWall(team, x, z);
     this.restart = { type, team, taker, t: 0, x, z };
+    if (type === 'freekick') { const gx = this.oppGoalX(team); const d = hyp(gx - x, z); if (d < 35 && Math.abs(z) < 26 && Math.abs(x) < HL - 3) this.restart.fk = { aimZ: -Math.sign(z || 1) * 2.2, aimY: 1.9, padX: 0, padY: 0.6, dist: d }; }
     this.phase = 'restart'; this.poss = team;
     this.autoCtrl(team, taker);
+    if (this.restart.fk) { const T2 = this.teams[team]; if (T2.human && T2.human.mode === 'single' && T2.ctrl !== taker.i) { const me = this.p[T2.ctrl]; if (POS_GROUP[me.d.pos] !== 'DEF') { this.restart.taker = me; me.x = taker.x; me.z = taker.z; me.face = taker.face; taker.x -= T2.dir * 2; } } }
     this.ev('whistle', { n: 1 });
   }
   autoCtrl(team, p) { const T = this.teams[team]; if (T.human && T.human.mode === 'team') T.ctrl = p.i; const O = this.teams[1 - team]; if (O.human && O.human.mode === 'team') { const near = this.tp(1 - team).filter(q => !q.gk).sort((a, b) => hyp(a.x - this.ball.x, a.z - this.ball.z) - hyp(b.x - this.ball.x, b.z - this.ball.z))[0]; O.ctrl = near.i; } }
@@ -852,11 +905,11 @@ class Match {
     if (d > 32) return;
     const ux = (gx - x) / d, uz = -z / d;
     const def = this.tp(1 - team).filter(p => !p.gk).sort((a, b) => hyp(a.x - x, a.z - z) - hyp(b.x - x, b.z - z)).slice(0, d < 22 ? 4 : 3);
-    def.forEach((p, i) => { const off = (i - (def.length - 1) / 2) * 0.65; p.x = x + ux * 9.15 - uz * off; p.z = z + uz * 9.15 + ux * off; p.vx = p.vz = 0; p.wall = 1.5; });
+    def.forEach((p, i) => { const off = (i - (def.length - 1) / 2) * 0.65; p.x = x + ux * 9.15 - uz * off; p.z = z + uz * 9.15 + ux * off; p.vx = p.vz = 0; p.wall = 60; p.face = Math.atan2(-uz, -ux); });
     for (const p of this.tp(1 - team)) if (!p.gk && !def.includes(p) && hyp(p.x - x, p.z - z) < 9.2) { p.x = x - ux * 9.5 + (this.r() - 0.5) * 4; p.z = z - uz * 9.5 + (this.r() - 0.5) * 4; }
   }
   // ---------- kicking ----------
-  release(p) { const b = this.ball; if (b.owner === p) b.owner = null; p.kickCd = 0.32; b.last = p; b.isShot = false; b.settle = 0; if (hyp(b.x - p.x, b.z - p.z) > 0.9) { b.x = p.x + Math.cos(p.face) * 0.6; b.z = p.z + Math.sin(p.face) * 0.6; b.y = Math.min(b.y, 0.5); } }
+  release(p) { const b = this.ball; if (b.owner === p) b.owner = null; p.kickCd = 0.32; b.last = p; b.isShot = false; b.settle = 0; b.spin = 0; b.dip = 0; if (hyp(b.x - p.x, b.z - p.z) > 0.9) { b.x = p.x + Math.cos(p.face) * 0.6; b.z = p.z + Math.sin(p.face) * 0.6; b.y = Math.min(b.y, 0.5); } }
   ballTrajLead(mate, travel) { return [mate.x + mate.vx * travel * 0.85, mate.z + mate.vz * travel * 0.85]; }
   errAngle(p, base, pressure) { const skill = this.attr(p, 'pas'); return (this.r() - 0.5) * 2 * base * (1.25 - skill / 100) * (pressure < 1.5 ? 1.5 : 1) * (hasTrait(p, 'playmaker') ? 0.65 : 1); }
   passTo(p, mate, kind = 'pass', power = null, restartKind = null) {
@@ -875,8 +928,8 @@ class Match {
     }
     tx = clamp(tx, -HL + 1, HL - 1); tz = clamp(tz, -HW + 1, HW - 1);
     d = hyp(tx - p.x, tz - p.z);
-    let ang = Math.atan2(tz - p.z, tx - p.x) + this.errAngle(p, kind === 'lob' ? 0.1 : 0.07, press);
-    let pw = power == null ? 1 : lerp(0.8, 1.25, power);
+    let ang = Math.atan2(tz - p.z, tx - p.x) + this.errAngle(p, kind === 'lob' ? 0.1 : 0.07, press) * (this.isHumanCtrl(p) ? 0.7 : 1);
+    let pw = power == null ? 1 : lerp(0.9, 1.15, power);
     if (kind === 'lob' || kind === 'cross') {
       const T = clamp(0.95 + d / 22, 1.05, 2.8) * (restartKind === 'throw' ? 0.55 : 1);
       const vh = d / T * (restartKind === 'throw' ? 1 : 0.95) * (power == null ? 1 : lerp(0.9, 1.1, power));
@@ -886,7 +939,7 @@ class Match {
       const v = clamp(speedForPass(d, kind === 'through' ? 4 : 8.5) * pw, 8, 30);
       b.vx = Math.cos(ang) * v; b.vz = Math.sin(ang) * v; b.vy = 0.4; b.y = BR + 0.01;
     }
-    b.intended = mate; b.lastPasser = p;
+    b.intended = mate; b.lastPasser = p; b.passT = this.time;
     p.anim = restartKind === 'throw' ? A.THROW : A.KICK; p.animT = 0; p.face = ang;
     this.teams[p.team].stats.passes++; p.pendingPass = true;
     if (!restartKind || restartKind === 'freekick') this.markOffside(p);
@@ -923,12 +976,53 @@ class Match {
     this.gkReact(1 - p.team, p);
     this.ev('kick', { s: speed, shot: 1 }); this.kickCount++;
   }
+  // free kick: pad x = curl (left/right, finesse), pad y = power. Solves the launch so the ideal ball hits the aim point.
+  fkParams(p, r, aim, pad) {
+    const gx = this.oppGoalX(r.team); const fin = Math.min(1, Math.abs(pad.x));
+    const speed = lerp(21 + 12 * pad.y, 17 + 8 * pad.y, fin);
+    const sgn = Math.sign(gx - r.x) || 1;
+    const spin = -pad.x * (3.5 + 3.5 * pad.y); // positive spin bends the ball to the taker's left
+    const dip = fin < 0.25 && pad.y > 0.7 ? 3 + (pad.y - 0.7) * 6 : 0.6;
+    let yaw = Math.atan2(aim.z - r.z, gx - r.x), pitch = 0.18;
+    for (let k = 0; k < 10; k++) {
+      const vx = Math.cos(pitch) * Math.cos(yaw) * speed, vz = Math.cos(pitch) * Math.sin(yaw) * speed, vy = Math.sin(pitch) * speed;
+      const fl = simFlight(r.x, BR, r.z, vx, vy, vz, spin, dip, gx); if (!fl) { pitch += 0.05; continue; }
+      const dist = hyp(gx - r.x, aim.z - r.z);
+      yaw += (aim.z - fl.z) / dist * Math.sign(gx - r.x) * 0.9; pitch += (aim.y - fl.y) / dist * 0.9; pitch = clamp(pitch, -0.05, 0.6);
+    }
+    return { yaw, pitch, speed, spin, dip, fin };
+  }
+  fkPreview(r, aim, pad) {
+    const P = this.fkParams(r.taker, r, aim, pad); const gx = this.oppGoalX(r.team);
+    const pts = []; let x = r.x, y = BR, z = r.z, vx = Math.cos(P.pitch) * Math.cos(P.yaw) * P.speed, vz = Math.cos(P.pitch) * Math.sin(P.yaw) * P.speed, vy = Math.sin(P.pitch) * P.speed, sp = P.spin; const h = 1 / 60;
+    for (let i = 0; i < 240; i++) { if (i % 3 === 0) pts.push([x, y, z]); const hs = hyp(vx, vz) || 1; vx += sp * (vz / hs) * h; vz += -sp * (vx / hs) * h; sp *= 1 - 0.12 * h; vy -= (GRAV + P.dip) * h; vx *= 1 - 0.06 * h; vz *= 1 - 0.06 * h; x += vx * h; y += vy * h; z += vz * h; if (y < 0 || (x - gx) * Math.sign(gx) > 0.2) break; }
+    pts.push([x, Math.max(y, 0), z]); return pts;
+  }
+  fkShoot(p, r, aim, pad) {
+    const b = this.ball; const T = this.teams[p.team];
+    b.x = r.x; b.z = r.z; b.y = BR;
+    const P = this.fkParams(p, r, aim, pad);
+    this.release(p);
+    const sho = this.attr(p, 'sho');
+    const err = (1.25 - sho / 100) * (0.6 + pad.y * 0.8) * (P.fin > 0.4 ? 0.8 : 1) * (hasTrait(p, 'finesse') ? 0.7 : 1);
+    const g = () => (this.r() + this.r() + this.r() - 1.5);
+    const yaw = P.yaw + g() * 0.03 * err, pitch = P.pitch + g() * 0.025 * err, sp = P.speed * (1 + g() * 0.03);
+    b.vx = Math.cos(pitch) * Math.cos(yaw) * sp; b.vz = Math.cos(pitch) * Math.sin(yaw) * sp; b.vy = Math.sin(pitch) * sp;
+    b.spin = P.spin * (1 + g() * 0.08); b.dip = P.dip; b.isShot = true;
+    b.intended = null; b.lastPasser = null; b.last = p;
+    p.anim = A.KICK; p.animT = 0; p.face = yaw;
+    T.stats.shots++; p.st.sh++; this.shotId++; this.offPass = -1;
+    this.gkReact(1 - p.team, p);
+    const gk = this.tp(1 - p.team).find(q => q.gk); if (gk && gk.save) { gk.save.t += 0.12; if (P.fin > 0.5 && Math.abs(gk.save.z) > GW - 0.9) gk.save.will = gk.save.will && this.r() < 0.75; }
+    this.say(P.fin > 0.4 ? 'FINESSE FREE KICK' : P.dip > 2 ? 'KNUCKLEBALL!' : 'FREE KICK', p.name);
+    this.ev('kick', { s: sp, shot: 1 }); this.kickCount++;
+  }
   gkReact(defTeam, shooter) {
     const b = this.ball, gk = this.tp(defTeam).find(q => q.gk); if (!gk) return;
     const gx = -this.oppGoalX(defTeam);
     if (Math.abs(b.vx) < 1) return;
-    const t = (gx - b.x) / b.vx; if (t <= 0 || t > 3.5) return;
-    const zc = b.z + b.vz * t, yc = b.y + b.vy * t - 0.5 * GRAV * t * t;
+    const fl = simFlight(b.x, b.y, b.z, b.vx, b.vy, b.vz, b.spin || 0, b.dip || 0, gx); if (!fl || fl.t > 3.5) return;
+    const t = fl.t, zc = fl.z, yc = fl.y;
     const onT = Math.abs(zc) < GW + 0.05 && yc < GH + 0.05;
     if (!onT) { gk.save = null; return; }
     this.teams[shooter.team].stats.sot++; shooter.st.sot++;
@@ -959,10 +1053,10 @@ class Match {
     const toP = Math.atan2(p.z - o.z, p.x - o.x); let rel = Math.abs(((toP - o.face) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI);
     const behind = rel > 2.2;
     const df = this.attr(p, 'def'), dr = this.attr(o, 'dri');
-    let pr = 0.5 + (df - dr) / 90 + (slide ? 0.1 : 0) - (bd > reach ? 0.3 : 0) - ((o.shield || 0) > this.time ? 0.35 : 0) + (hasTrait(p, 'interceptor') ? 0.12 : 0);
+    let pr = 0.36 + (df - dr) / 110 + (slide ? 0.08 : 0) - (bd > reach ? 0.3 : 0) - ((o.shield || 0) > this.time ? 0.35 : 0) + (hasTrait(p, 'interceptor') ? 0.12 : 0) - (this.isHumanCtrl(o) ? 0.12 : 0) - (behind && hyp(o.vx, o.vz) > 5 ? 0.15 : 0);
     const foulP = (slide ? 0.18 : 0.05) + (behind ? 0.3 : 0) + (pr < 0.3 ? 0.08 : 0);
     if (this.r() < foulP) { this.foul(p, o); return; }
-    if (this.r() < clamp(pr, 0.12, 0.88)) {
+    if (this.r() < clamp(pr, 0.08, 0.8)) {
       this.teams[p.team].stats.tackles++; p.st.tk++;
       o.stun = 0.45; o.anim = A.FALL; o.animT = 0;
       b.owner = null; b.last = p; this.offPass = -1;
@@ -983,7 +1077,7 @@ class Match {
     this.phase = 'dead'; this.ball.owner = null; this.ball.vx *= 0.2; this.ball.vz *= 0.2;
   }
   // ---------- possession ----------
-  touch(p) { const b = this.ball; b.last = p; b.isShot = false; }
+  touch(p) { const b = this.ball; b.last = p; b.isShot = false; b.spin = 0; b.dip = 0; }
   gain(p) {
     const b = this.ball; const prevTeam = this.poss;
     // offside check
@@ -1000,7 +1094,7 @@ class Match {
       b.lastPasser.pendingPass = false;
       if (b.lastPasser.team !== p.team) b.lastPasser = null;
     }
-    b.owner = p; b.last = p; b.intended = null; b.inNet = false; b.isShot = false; b.settle = 0.22;
+    b.owner = p; b.last = p; b.intended = null; b.inNet = false; b.isShot = false; b.settle = 0.22; b.spin = 0; b.dip = 0;
     this.poss = p.team; p.think = 0.12 + this.r() * 0.2;
     if (p.gk) { p.hold = 0; }
     for (const q of this.p) q.save = null;
@@ -1022,7 +1116,7 @@ class Match {
     if (b.owner === p) {
       if (a === 'shoot') { const gx = this.oppGoalX(p.team); this.shoot(p, power, Math.abs(mz) > 0.2 ? clamp(mz, -1, 1) : null); return; }
       const kind = a === 'through' ? 'through' : a === 'lob' ? 'lob' : 'pass';
-      const mate = this.pickTarget(p, mx, mz, kind);
+      const mate = this.pickTarget(p, mx, mz, kind, power);
       if (mate) {
         // cross if wide and lob
         this.passTo(p, mate, kind, power);
@@ -1077,20 +1171,44 @@ class Match {
     }
     this.teams[p.team].stats.skills = (this.teams[p.team].stats.skills || 0) + 1;
   }
-  pickTarget(p, mx, mz, kind) {
-    const T = this.teams[p.team];
-    let ang = (Math.abs(mx) + Math.abs(mz)) > 0.15 ? Math.atan2(mz, mx) : p.face;
-    let best = null, bs = -1e9;
-    for (const q of this.tp(p.team)) {
-      if (q === p) continue;
-      const dx = q.x - p.x, dz = q.z - p.z, d = hyp(dx, dz); if (d < 2) continue;
-      let da = Math.abs(((Math.atan2(dz, dx) - ang) + 3 * Math.PI) % (2 * Math.PI) - Math.PI);
-      if (da > 1.05) continue;
-      const [, open] = this.nearestOpp(q);
-      const s = -da * 3.2 - d * (kind === 'lob' ? 0.012 : 0.03) + Math.min(open, 6) * 0.08 - (q.gk ? 1.5 : 0);
-      if (s > bs) { bs = s; best = q; }
+  // how safe a pass lane is: >0 means the ball beats every defender to the line (seconds of margin)
+  laneMargin(p, q, kind) {
+    const dx = q.x - p.x, dz = q.z - p.z, d2 = dx * dx + dz * dz, d = Math.sqrt(d2) || 1;
+    if (kind === 'lob') return 0.5;
+    const v = speedForPass(d, 8.5) * 0.82; let m = 9;
+    for (const o of this.tp(1 - p.team)) {
+      if (o.sentOff) continue;
+      const t = clamp(((o.x - p.x) * dx + (o.z - p.z) * dz) / d2, 0, 1);
+      const px = p.x + dx * t, pz = p.z + dz * t; const s = hyp(o.x - px, o.z - pz);
+      const ballT = t * d / v + 0.12; const oppT = Math.max(0, s - (o.gk ? 1.4 : 0.95)) / (o.gk ? 5.5 : 6.6) + (o.stun > 0 ? o.stun : 0);
+      if (t > 0.97 && s > 1.2) continue; // marker behind the receiver: handled by openness
+      m = Math.min(m, oppT - ballT);
     }
-    return best;
+    return m;
+  }
+  pickTarget(p, mx, mz, kind, power = 0.5) {
+    const t = p.team; const hasDir = (Math.abs(mx) + Math.abs(mz)) > 0.15;
+    const ang = hasDir ? Math.atan2(mz, mx) : p.face;
+    const want = kind === 'lob' ? 16 + power * 36 : kind === 'through' ? 10 + power * 26 : 6 + power * 30;
+    const opp = this.tp(1 - t).map(q => this.U(q, t)).sort((a, c) => c - a); const offLine = Math.max(opp[1] ?? 0, this.U(this.ball, t), 0);
+    const scoreOf = (q, cone) => {
+      const dx = q.x - p.x, dz = q.z - p.z, d = hyp(dx, dz); if (d < 2.5) return null;
+      const da = Math.abs(((Math.atan2(dz, dx) - ang) + 3 * Math.PI) % (2 * Math.PI) - Math.PI);
+      if (da > cone) return null;
+      const [, open] = this.nearestOpp(q);
+      const lm = kind === 'through' ? 0.2 : this.laneMargin(p, q, kind);
+      const prog = (this.U(q, t) - this.U(p, t)) * HL;
+      let sc = -da * 2.4 - Math.abs(d - want) * 0.05 + Math.min(open, 7) * 0.2 - Math.max(0, 1.8 - open) * 0.5 + clamp(lm, -1.2, 0.6) * 3.2 - (q.gk ? 2 : 0);
+      if (kind === 'through') sc += Math.max(0, prog) * 0.03 + (q.run > 0 ? 0.5 : 0);
+      if (this.U(q, t) > offLine + 0.006 && prog > 0) sc -= 1.6;
+      return { q, sc, lm };
+    };
+    let best = null;
+    const scan = cone => { for (const q of this.tp(t)) { if (q === p || q.sentOff) continue; const r = scoreOf(q, cone); if (r && (!best || r.sc > best.sc)) best = r; } };
+    scan(hasDir ? 1.2 : 1.6);
+    // nobody safe where you pointed: look a little wider for an open man
+    if (!best || best.lm < -0.15) { const keep = best; best = null; scan(hasDir ? 1.75 : 2.2); if (keep && (!best || best.sc < keep.sc)) best = keep; }
+    return best ? best.q : null;
   }
   // ---------- AI: carrier decision ----------
   answerRequest(p) {
@@ -1218,7 +1336,7 @@ class Match {
       if (p.gk || this.isHumanCtrl(p) || p.stun > 0 || (p.tkCd || 0) > this.time) continue;
       const d = hyp(o.x - p.x, o.z - p.z); if (d > 1.6) continue;
       const T = this.teams[p.team];
-      const pr = 0.3 * (this.attr(p, 'def') / 75) * (T.human ? 0.8 : 1 + (this.diff - 2) * 0.12);
+      const pr = 0.17 * (this.attr(p, 'def') / 75) * (T.human ? 0.8 : 1 + (this.diff - 2) * 0.12) * (this.isHumanCtrl(o) ? 0.75 : 1);
       if (this.r() < pr) { p.face = Math.atan2(o.z - p.z, o.x - p.x); this.tackle(p, this.r() < 0.1); p.tkCd = this.time + 0.9 + this.r() * 0.6; }
       else p.tkCd = this.time + 0.3;
     }
@@ -1336,6 +1454,9 @@ class Match {
     if (this.phase === 'restart') return; // others: AI positions
     const m = hyp(I.mx, I.mz);
     if (m > 0.1) { p.tx = p.x + I.mx / m * 5; p.tz = p.z + I.mz / m * 5; p.humanMove = Math.min(1, m); }
+    else if (!this.ball.owner && this.ball.intended === p && this.poss === p.team) { // no stick input: step in to meet the pass
+      this.interceptT(p); const [ix, iz] = p._ipt || [this.ball.x, this.ball.z]; p.tx = ix; p.tz = iz; p.humanMove = 0; p.sprint = hyp(ix - p.x, iz - p.z) > 4; return;
+    }
     else { p.tx = p.x; p.tz = p.z; p.humanMove = 0; }
     p.sprint = I.sprint && m > 0.1;
   }
@@ -1358,24 +1479,32 @@ class Match {
     this.ball.x = r.type === 'penalty' ? this.ball.x : r.x; this.ball.z = r.type === 'penalty' ? this.ball.z : r.z; this.ball.y = r.type === 'throw' ? 2.0 : BR;
     const T = this.teams[r.team];
     const humanTaker = T.human && T.ctrl === r.taker.i;
-    const wait = humanTaker ? 12 : (r.type === 'kickoff' ? 1.4 : r.type === 'penalty' ? 2.2 : 1.6);
+    const wait = humanTaker ? (r.fk ? 40 : 12) : (r.type === 'kickoff' ? 1.4 : r.type === 'penalty' ? 2.2 : r.fk ? 2.4 : 1.6);
+    if (r.fk && humanTaker) { const I = T.inputs; const gx = this.oppGoalX(r.team); const sgn = Math.sign(gx - r.x) || 1;
+      r.fk.aimZ = clamp(r.fk.aimZ + (I.sx || 0) * sgn * 2.4 * dt, -GW - 1.2, GW + 1.2); r.fk.aimY = clamp(r.fk.aimY + (I.sy || 0) * 1.6 * dt, 0.15, 3.4);
+      if (I.pad) { r.fk.padX = clamp(I.pad.x, -1, 1); r.fk.padY = clamp(I.pad.y, 0, 1); }
+      r.taker.face = Math.atan2(r.fk.aimZ - r.z, gx - r.x); }
     if (r.t > wait) this.execRestart(null, 0.55, null);
   }
   execRestart(action, power, dir) {
     const r = this.restart; if (!r) return; const p = r.taker, T = this.teams[r.team];
     const b = this.ball; b.owner = null; this.phase = 'play'; this.restart = null;
+    for (const q of this.p) if (q.wall > 0) { q.wall = 0; if (r.fk && (action === 'shoot' || !action)) { q.anim = A.HEAD; q.animT = 0; } }
     b.x = r.type === 'penalty' ? b.x : r.x; b.z = r.type === 'penalty' ? b.z : r.z;
     b.last = p; b.lastPasser = null;
     if (r.type === 'kickoff') this.ev('whistle', { n: 1 });
     const mx = dir ? dir[0] : 0, mz = dir ? dir[1] : 0;
     const gx = this.oppGoalX(r.team);
     if (r.type === 'penalty') { const aim = dir && Math.abs(mz) > 0.2 ? clamp(mz, -1, 1) : (this.r() < 0.5 ? -0.8 : 0.8) * (0.4 + this.r() * 0.6); this.shoot(p, action ? power : 0.6, aim); this.penaltyGK(1 - r.team); return; }
-    if (r.type === 'freekick' && hyp(gx - b.x, b.z) < 30 && Math.abs(b.z) < 22) {
+    if (r.fk) {
+      if (action === 'shoot') { const pd = T.inputs.pad; if (pd) { r.fk.padX = clamp(pd.x, -1, 1); r.fk.padY = clamp(pd.y, 0, 1); } this.fkShoot(p, r, { z: r.fk.aimZ, y: r.fk.aimY }, { x: r.fk.padX, y: r.fk.padY }); return; }
+      if (!action && this.r() < 0.6) { const side = this.r() < 0.5 ? -1 : 1; this.fkShoot(p, r, { z: side * (GW - 0.5 - this.r() * 0.6), y: 1.6 + this.r() * 0.7 }, { x: -side * (0.4 + this.r() * 0.6) * Math.sign(gx - r.x), y: 0.4 + this.r() * 0.5 }); return; }
+    } else if (r.type === 'freekick' && hyp(gx - b.x, b.z) < 30 && Math.abs(b.z) < 22) {
       if (action === 'shoot' || (!action && this.r() < 0.45)) { this.shoot(p, action ? power : 0.55, dir && Math.abs(mz) > 0.2 ? mz : null); return; }
     }
     if (r.type === 'goalkick' && !action) { this.gkDistribute(p); return; }
     let mate;
-    if (action) mate = this.pickTarget(p, mx, mz, action === 'lob' ? 'lob' : 'pass');
+    if (action) mate = this.pickTarget(p, mx, mz, action === 'lob' ? 'lob' : 'pass', power);
     if (!mate) {
       const cands = this.tp(r.team).filter(q => q !== p && !q.gk);
       if (r.type === 'corner') { const box = cands.filter(q => this.inBox(q.x, q.z, 1 - r.team)); mate = box[Math.floor(this.r() * box.length)] || cands[0]; }
@@ -1453,10 +1582,12 @@ class Match {
         if (b.y > BR + 0.01) { b.vy -= 7 * st * h; if (b.vy > 0) b.vy *= 1 - 4 * st * h; }
       }
       if (b.y > BR + 0.005 || b.vy > 0.3) {
+        if (b.spin) { const hs = hyp(b.vx, b.vz) || 1; const fx = b.vx / hs, fz = b.vz / hs; b.vx += b.spin * fz * h; b.vz += -b.spin * fx * h; b.spin *= 1 - 0.12 * h; }
+        if (b.dip) b.vy -= b.dip * h;
         b.vy -= GRAV * h; const drag = 1 - 0.06 * h; b.vx *= drag; b.vz *= drag;
         b.y += b.vy * h;
         const rest = mag ? 0.1 : 0.38;
-        if (b.y < BR) { b.y = BR; if (b.vy < -1.8) { b.vy = -b.vy * rest; const f = mag ? 0.55 : 0.78; b.vx *= f; b.vz *= f; this.ev('bounce', { s: -b.vy }); } else b.vy = 0; }
+        if (b.y < BR) { b.y = BR; b.spin = 0; b.dip = 0; if (b.vy < -1.8) { b.vy = -b.vy * rest; const f = mag ? 0.55 : 0.78; b.vx *= f; b.vz *= f; this.ev('bounce', { s: -b.vy }); } else b.vy = 0; }
       } else {
         b.y = BR; b.vy = 0;
         const s2 = hyp(b.vx, b.vz); if (s2 > 0) { const ns = Math.max(0, s2 - (GROUND_K * s2 + GROUND_C) * h); b.vx *= ns / s2; b.vz *= ns / s2; }
@@ -1522,15 +1653,21 @@ class Match {
       if (p.kickCd > 0 || p.sentOff || (p.stun > 0 && p.anim !== A.SLIDE)) continue;
       if (p.gk && p.save && !p.save.will) continue;
       const d = hyp(b.x - p.x, b.z - p.z);
+      if (b.lastPasser && p.team !== b.lastPasser.team && !p.gk && this.time - (b.passT ?? -9) < 0.2 && d < 1.4) { // presser next to the passer: only a block if he is in the way
+        if (p.blockT !== b.passT) { p.blockT = b.passT; const bs2 = hyp(b.vx, b.vz) || 1; const lat = Math.abs(((p.x - b.x) * b.vz - (p.z - b.z) * b.vx) / bs2); const ahead = ((p.x - b.x) * b.vx + (p.z - b.z) * b.vz) > 0; p.blockOk = ahead && lat < 0.6 && this.r() < 0.4 + (this.attr(p, 'def') - 60) / 150; }
+        if (!p.blockOk) continue;
+      }
       const r = p.gk && this.inBox(b.x, b.z, p.team) ? 1.5 : b.intended === p ? 1.35 : this.isHumanCtrl(p) ? 1.15 : b.intended && b.intended.team === p.team ? 1.0 : 0.8;
       if (d < r && d < cd) { cd = d; cand = p; }
     }
     if (!cand) return;
     const p = cand;
     const receiver = b.intended === p || this.isHumanCtrl(p);
-    const attackingHeader = this.inBox(b.x, b.z, 1 - p.team) && b.y > 1.25;
-    if (receiver && b.y < 1.9 && !attackingHeader && bs < 22) { b.vy = Math.min(b.vy, 0); this.gain(p); return; } // chest / thigh control
-    if (b.y > 1.0 && !(p.gk && this.inBox(b.x, b.z, p.team))) { if (b.y < 2.6) this.header(p); return; }
+    const oppBox = this.inBox(b.x, b.z, 1 - p.team), ownBox = this.inBox(b.x, b.z, p.team);
+    const attackingHeader = oppBox && b.y > 1.25 && bs > 6;
+    const clearing = ownBox && b.y > 1.4 && !(b.lastPasser && b.lastPasser.team === p.team);
+    if (b.y < (receiver ? 2.05 : 1.95) && !attackingHeader && !clearing && bs < 23) { b.vy = Math.min(b.vy, 0); this.gain(p); return; } // chest / thigh control for anyone
+    if (b.y > 1.0 && !(p.gk && this.inBox(b.x, b.z, p.team))) { if (b.y < (b.isShot ? 2.15 : 2.6)) this.header(p); return; }
     if (bs > 17 && !p.gk && b.intended !== p && this.r() < 0.45) { // deflection
       this.touch(p); b.vx = b.vx * -0.25 + (this.r() - 0.5) * 6; b.vz = b.vz * 0.3 + (this.r() - 0.5) * 8; b.vy = 1 + this.r() * 2; p.kickCd = 0.25; b.lastPasser = null; this.offPass = -1; this.ev('bounce', { s: 6 }); return;
     }
@@ -1543,9 +1680,18 @@ class Match {
     if (this.offPass >= 0 && p.offside === this.offPass && b.lastPasser && b.lastPasser.team === t) { this.gain(p); return; }
     const dGoal = hyp(gx - p.x, p.z);
     if (dGoal < 15 && Math.abs(p.z) < 12) { this.shoot(p, 0.5 + this.r() * 0.4, human ? clamp(this.teams[t].inputs.mz, -1, 1) : null, true); this.say('HEADER!', p.name); return; }
-    const own = -gx; const ang = dGoal > 70 || hyp(own - p.x, p.z) < 25 ? Math.atan2(-p.z * 0.3 + (this.r() - 0.5) * 20, gx - p.x) : Math.atan2((this.r() - 0.5) * 30 - p.z * 0.3, gx - p.x);
-    const v = 9 + this.r() * 5; b.vx = Math.cos(ang) * v; b.vz = Math.sin(ang) * v; b.vy = 3 + this.r() * 3;
-    p.anim = A.HEAD; p.animT = 0; b.lastPasser = p; b.intended = null; this.offPass = -1; this.ev('kick', { s: 6 });
+    const own = -gx; const ownDist = hyp(own - p.x, p.z);
+    if (ownDist < 22) { // defensive clearance: up and away, toward the flanks
+      const ang = Math.atan2(Math.sign(p.z || 1) * (8 + this.r() * 14), gx - p.x);
+      const v = 12 + this.r() * 5; b.vx = Math.cos(ang) * v; b.vz = Math.sin(ang) * v; b.vy = 4.5 + this.r() * 2;
+      b.intended = null; b.lastPasser = p;
+    } else { // headed pass down to a teammate so the move continues on the ground
+      let best = null, bsc = -1e9;
+      for (const q of this.tp(t)) { if (q === p || q.gk) continue; const d = hyp(q.x - p.x, q.z - p.z); if (d < 4 || d > 22) continue; const [, open] = this.nearestOpp(q); const fwd = (q.x - p.x) * this.teams[t].dir; const sc = Math.min(open, 6) * 0.35 + fwd * 0.04 - d * 0.04 + this.r() * 0.4; if (sc > bsc) { bsc = sc; best = q; } }
+      if (best) { const d = hyp(best.x - p.x, best.z - p.z); const ang = Math.atan2(best.z - p.z, best.x - p.x) + (this.r() - 0.5) * 0.15; const v = 4 + d * 0.55; b.vx = Math.cos(ang) * v; b.vz = Math.sin(ang) * v; b.vy = 1.6 + d * 0.06; b.intended = best; b.lastPasser = p; }
+      else { const ang = Math.atan2((this.r() - 0.5) * 10, gx - p.x); b.vx = Math.cos(ang) * 8; b.vz = Math.sin(ang) * 8; b.vy = 2; b.intended = null; b.lastPasser = p; }
+    }
+    p.anim = A.HEAD; p.animT = 0; this.offPass = -1; this.ev('kick', { s: 6 });
   }
   checkOut() {
     const b = this.ball;
@@ -1616,6 +1762,17 @@ class Match {
     p.d = { ...d, slot: p.slot, su: p.su, sv: p.sv }; p.name = d.short; p.num = d.num; p.stam = 1; p.st = { g: 0, a: 0, sh: 0, sot: 0, pc: 0, pf: 0, tk: 0, sv: 0, kp: 0, min0: this.clock, conc: 0 };
     return p;
   }
+}
+function simFlight(x, y, z, vx, vy, vz, spin, dip, gx) {
+  const h = 1 / 120; const s = Math.sign(gx - x) || 1;
+  for (let i = 0; i < 600; i++) {
+    if (spin) { const hs = Math.hypot(vx, vz) || 1; const fx = vx / hs, fz = vz / hs; vx += spin * fz * h; vz += -spin * fx * h; spin *= 1 - 0.12 * h; }
+    vy -= (GRAV + (dip || 0)) * h; vx *= 1 - 0.06 * h; vz *= 1 - 0.06 * h;
+    const px = x; x += vx * h; y += vy * h; z += vz * h;
+    if (y < BR) { y = BR; vy = -vy * 0.38; spin = 0; dip = 0; vx *= 0.78; vz *= 0.78; }
+    if ((x - gx) * s >= 0 && (px - gx) * s < 0) return { z, y, t: (i + 1) * h };
+  }
+  return null;
 }
 function segDist(px, pz, ax, az, bx, bz) { const vx = bx - ax, vz = bz - az, l2 = vx * vx + vz * vz; let t = l2 ? ((px - ax) * vx + (pz - az) * vz) / l2 : 0; t = clamp(t, 0, 1); return hyp(px - (ax + vx * t), pz - (az + vz * t)); }
 // when goal phase ends, pendingRestart kickoff fires (handled in step)
@@ -1798,7 +1955,38 @@ class Renderer3D {
     if (on) { const t = trophyMesh(kind === 'cup' ? 'cup' : 'big', '#e3c068', studioEnv(this.r)); t.scale.setScalar(kind === 'cup' ? 1.6 : 1.1); this.trophyG.add(t); }
     this.trophyG.visible = on; this.sConf.visible = on;
   }
+  showScarf(on, club) {
+    if (!this.scarfG) { this.scarfG = new THREE.Group(); this.scene.add(this.scarfG); }
+    while (this.scarfG.children.length) this.scarfG.remove(this.scarfG.children[0]);
+    if (on && club) {
+      const tex = canvasTex(512, 64, (g, w, h) => { for (let i = 0; i < 16; i++) { g.fillStyle = i % 2 ? club.shirt2 : club.shirt; g.fillRect(i * w / 16, 0, w / 16 + 1, h); } g.fillStyle = club.shirt; g.fillRect(w * 0.18, 8, w * 0.64, h - 16); g.fillStyle = lum(club.shirt) > 0.55 ? '#111' : '#fff'; g.font = 'bold 40px Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(club.name.toUpperCase().slice(0, 18), w / 2, h / 2 + 2); });
+      const m = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.2, 0.02), [0, 0, 0, 0, 0, 0].map((_, i) => i === 4 || i === 5 ? new THREE.MeshStandardMaterial({ map: tex, roughness: 0.9 }) : new THREE.MeshStandardMaterial({ color: club.shirt })));
+      m.castShadow = true; this.scarfG.add(m);
+      for (const sx of [-1, 1]) { const fr = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.12, 0.02), new THREE.MeshStandardMaterial({ color: club.shirt2 })); fr.position.set(sx * 0.78, -0.1, 0); this.scarfG.add(fr); }
+    }
+    this.scarfG.visible = !!on;
+  }
+  scarfAt(x, y, z) { if (this.scarfG) this.scarfG.position.set(x, y, z); }
   trophyAt(x, y, z) { if (this.trophyG) { this.trophyG.position.set(x, y, z); this.trophyG.rotation.y += 0.01; } }
+  setFK(F) {
+    if (!this.fkG) {
+      const g = this.fkG = new THREE.Group(); this.scene.add(g);
+      const ring = new THREE.Mesh(new THREE.RingGeometry(0.26, 0.33, 32), new THREE.MeshBasicMaterial({ color: '#ffd23f', transparent: true, opacity: 0.95, side: THREE.DoubleSide, depthTest: false, toneMapped: false }));
+      const dot = new THREE.Mesh(new THREE.CircleGeometry(0.06, 16), new THREE.MeshBasicMaterial({ color: '#ffd23f', side: THREE.DoubleSide, depthTest: false, toneMapped: false }));
+      const cross = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.025), ring.material); const cross2 = cross.clone(); cross2.rotation.z = Math.PI / 2;
+      this.fkRet = new THREE.Group(); this.fkRet.add(ring, dot, cross, cross2); this.fkRet.renderOrder = 10; g.add(this.fkRet);
+      const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(100 * 3), 3));
+      this.fkLine = new THREE.Line(geo, new THREE.LineDashedMaterial({ color: '#ffffff', dashSize: 0.35, gapSize: 0.25, transparent: true, opacity: 0.85, depthTest: false, toneMapped: false }));
+      this.fkLine.frustumCulled = false; this.fkLine.renderOrder = 9; g.add(this.fkLine);
+    }
+    this.fk = F; this.fkG.visible = !!F && !F.follow;
+    if (!F || F.follow) return;
+    const s = Math.sign(F.gx) || 1;
+    this.fkRet.position.set(F.gx - s * 0.08, F.aim.y, F.aim.z); this.fkRet.rotation.set(0, Math.PI / 2, 0);
+    const pts = F.path || []; const arr = this.fkLine.geometry.attributes.position; const n = Math.min(100, pts.length);
+    for (let i = 0; i < 100; i++) { const q = pts[Math.min(i, n - 1)] || [F.x, 0.1, F.z]; arr.setXYZ(i, q[0], q[1], q[2]); }
+    arr.needsUpdate = true; this.fkLine.geometry.setDrawRange(0, n); this.fkLine.computeLineDistances();
+  }
   makeIndicator(color) {
     const g = new THREE.Group();
     const cone = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.55, 3), new THREE.MeshBasicMaterial({ color, toneMapped: false }));
@@ -1967,7 +2155,15 @@ class Renderer3D {
     const fp = focusIdx != null && focusIdx >= 0 ? view.players[focusIdx] : null;
     let pos, look, fov = 30;
     if (this.camMode === 'fixed') { C.updateProjectionMatrix(); return; }
-    if (this.camMode === 'celebrate') {
+    if (this.camMode === 'fk' && this.fk) {
+      const F = this.fk; const dx = F.gx - F.x, dz = F.aim.z - F.z, dl = Math.hypot(dx, dz) || 1; const ux = dx / dl, uz = dz / dl;
+      pos = new THREE.Vector3(F.x - ux * 3.3 + uz * 0.55, 1.72, F.z - uz * 3.3 - ux * 0.55);
+      look = new THREE.Vector3(F.gx, 0.9 + F.aim.y * 0.35, F.aim.z * 0.75 + F.z * 0.25); fov = 46;
+      if (F.follow) { const b = view.ball; look = new THREE.Vector3(b.x, Math.max(0.8, b.y), b.z); }
+    } else if (this.camMode === 'unveil') {
+      const a = Math.sin(this.time * 0.25) * 0.55;
+      pos = new THREE.Vector3(Math.sin(a) * 5.4, 1.9 + Math.sin(this.time * 0.4) * 0.2, -Math.cos(a) * 5.4 + 0.6); look = new THREE.Vector3(0, 1.3, 0.6); fov = 42;
+    } else if (this.camMode === 'celebrate') {
       const a = Math.sin(this.time * 0.22) * 0.75;
       pos = new THREE.Vector3(Math.sin(a) * 10, 3.1 + Math.sin(this.time * 0.3) * 0.5, -Math.cos(a) * 10 + 0.5); look = new THREE.Vector3(0, 1.7, 0.6); fov = 40;
     } else if (this.camMode === 'menu') {
@@ -2004,7 +2200,7 @@ class Renderer3D {
     const bs = Math.hypot(b.vx || 0, b.vz || 0); this.ball.rotation.x += (b.vz || 0) * dt / BR * 0.5; this.ball.rotation.z -= (b.vx || 0) * dt / BR * 0.5;
     this.ballShadow.position.set(b.x, 0.02, b.z); this.ballShadow.material.opacity = clamp(0.4 - b.y * 0.04, 0.08, 0.4);
     ctrl = ctrl || [];
-    this.indicators.forEach((ind, k) => { const i = ctrl[k]; const p = i != null && i >= 0 ? view.players[i] : null; ind.visible = !!p && !p.off; if (p) { ind.position.set(p.x, 0, p.z); ind.children[0].position.y = 2.55 + Math.sin(this.time * 5) * 0.06; ind.children[0].rotation.y += dt * 2; } });
+    this.indicators.forEach((ind, k) => { const i = ctrl[k]; const p = i != null && i >= 0 ? view.players[i] : null; ind.visible = !!p && !p.off && this.camMode !== 'fk'; if (p) { ind.position.set(p.x, 0, p.z); ind.children[0].position.y = 2.55 + Math.sin(this.time * 5) * 0.06; ind.children[0].rotation.y += dt * 2; } });
     this.sun.target.position.set(0, 0, 0);
     if (this.sConf && this.sConf.visible) { const D = this.sConfDummy; this.sConfD.forEach((d, j) => { d.y -= d.vy * dt; d.r += d.vr * dt; if (d.y < 0) d.y = 14 + Math.random() * 4; D.position.set(d.x + Math.sin(this.time + j) * 0.4, d.y, d.z); D.rotation.set(d.r, d.r * 0.6, 0); D.updateMatrix(); this.sConf.setMatrixAt(j, D.matrix); }); this.sConf.instanceMatrix.needsUpdate = true; }
     this.updateCamera(view, dt, this.focus);
@@ -2066,6 +2262,14 @@ class Input {
   press(a) { if (a === 'switch' || a === 'call' || a.startsWith('sk_')) { this.raw.push({ a, ph: 'down' }); return; } if (this.charge[a] != null) return; this.charge[a] = performance.now(); this.raw.push({ a, ph: 'down' }); }
   release(a) { if (a.startsWith('sk_') || this.charge[a] == null) return; const p = clamp((performance.now() - this.charge[a]) / 900, 0.12, 1); delete this.charge[a]; this.raw.push({ a, ph: 'up', p }); }
   chargeLevel() { let best = null; for (const k in this.charge) { const v = clamp((performance.now() - this.charge[k]) / 900, 0, 1); if (!best || v > best.v) best = { a: k, v }; } return best; }
+  // direction from the movement keys, split into arrow keys and the rest (WASD by default)
+  split() {
+    const r = { arrows: { x: 0, y: 0 }, keys: { x: 0, y: 0 } };
+    const add = (a, dx, dy) => { for (const c of this.binds[a]) if (this.keys.has(c) && this.topAction(c) === a) { const o = c.startsWith('Arrow') ? r.arrows : r.keys; o.x += dx; o.y += dy; } };
+    add('left', -1, 0); add('right', 1, 0); add('up', 0, 1); add('down', 0, -1);
+    for (const o of [r.arrows, r.keys]) { o.x = clamp(o.x, -1, 1); o.y = clamp(o.y, -1, 1); }
+    return r;
+  }
   stick() {
     let x = 0, y = 0;
     if (this.held('left')) x -= 1; if (this.held('right')) x += 1;
@@ -2099,7 +2303,7 @@ class Input {
     const conv = (x, y) => [basis.rx * x + basis.fx * y, basis.rz * x + basis.fz * y];
     const [mx, mz] = conv(s.x, s.y);
     const q = this.raw.splice(0).map(e => ({ ...e, mx, mz }));
-    return { mx, mz, sprint: s.sprint, q };
+    return { mx, mz, sx: s.x, sy: s.y, sprint: s.sprint, q };
   }
   clear() { this.raw.length = 0; this.charge = {}; }
   buildTouch(root) {
@@ -2178,7 +2382,7 @@ const HUD = {
     [0, 1].forEach(k => {
       const team = k === 0 ? local : 1 - local;
       const tag = $('#tag' + k); const i = (k === 0 && local >= 0) || (k === 1 && two) ? ctrl[team] : -1; const p = i != null && i >= 0 ? view.players[i] : null;
-      if (!p || !render) { tag.style.display = 'none'; return; }
+      if (!p || !render || render.camMode === 'fk') { tag.style.display = 'none'; return; }
       const [x, y, vis] = render.project(p.x, 2.95, p.z);
       if (!vis) { tag.style.display = 'none'; return; }
       tag.style.display = 'block'; tag.style.transform = `translate(${x}px,${y}px) translate(-50%,-100%)`;
@@ -2253,7 +2457,8 @@ const Career = {
   c: null,
   // ---------- create ----------
   newManager(name) {
-    this.c = { v: 2, type: 'manager', name, year: 2026, date: parseD('2026-08-01'), club: null, rep: 25, formation: '4-3-3', mentality: 0, inbox: [], cstats: null, stats: null, history: [], results: [], seasonRes: null };
+    setSquadMods(null);
+    this.c = { v: 2, type: 'manager', moves: [], wages: {}, listed: {}, name, year: 2026, date: parseD('2026-08-01'), club: null, rep: 25, formation: '4-3-3', mentality: 0, inbox: [], cstats: null, stats: null, history: [], results: [], seasonRes: null };
     this.c.season = buildSeason(2026);
     this.initEuro(null);
     this.resetSeasonStats();
@@ -2270,7 +2475,8 @@ const Career = {
     const parts = name.trim().split(/\s+/); const short = parts.length > 1 ? parts.slice(1).join(' ') : parts[0];
     const a = attrsFor(pos, 57, r);
     const base = {}; ['pac', 'sho', 'pas', 'dri', 'def', 'phy'].forEach(k => base[k] = a[k]);
-    this.c = { v: 2, type: 'player', name, year: 2026, date: parseD('2026-08-01'), club: null, academy: true, inbox: [], history: [], results: [],
+    setSquadMods(null);
+    this.c = { v: 2, type: 'player', moves: [], name, year: 2026, date: parseD('2026-08-01'), club: null, academy: true, inbox: [], history: [], results: [],
       player: { id: 'ME', name, short, pos, pot: 84 + Math.floor(r() * 8), age: 17, num: num || 24, base, grow: { pac: 0, sho: 0, pas: 0, dri: 0, def: 0, phy: 0 }, tree: { pac: 0, sho: 0, pas: 0, dri: 0, def: 0, phy: 0 }, xp: 0, lvl: 1, sp: 3 }, transferOpen: false };
     // calibrate so the youngster starts around 57 OVR
     const o = this.povr(); const d = 57 - o; for (const k in base) base[k] = clamp(base[k] + d, 25, 90);
@@ -2302,7 +2508,7 @@ const Career = {
     o.v = 2; o.scenes = o.scenes || [];
     return o;
   },
-  ensureEuro() { const c = this.c; if (!c.euro) { this.initEuro(null); this.simulateUpTo(c.date - DAY); } },
+  ensureEuro() { const c = this.c; if (!c.euro) { this.initEuro(null); this.simulateUpTo(c.date - DAY); } if (c.type === 'manager' && c.club && !c.fin) this.initFinances(); this.applyMods(); },
   currentMD() { const f = this.leagueNext(); if (f) return f.md; return this.c.results.length ? leagueOf(TEAMS[this.c.club]?.league || 'eng').rounds : 1; },
   resetSeasonStats() { this.c.stats = { apps: 0, goals: 0, assists: 0, rsum: 0, w: 0, d: 0, l: 0, motm: 0 }; },
   resetContractStats() { this.c.cstats = { apps: 0, goals: 0, assists: 0, rsum: 0, w: 0, d: 0, l: 0 }; },
@@ -2357,13 +2563,106 @@ const Career = {
       c.academy = offer.kind === 'academy';
       if (c.academy) c.acad = { club: offer.club, year: c.year, res: null };
       c.transferOpen = false;
-    } else { c.sackWarn = 0; }
-    for (const m of c.inbox) if (m.offer && m.status === 'open') m.status = 'expired';
+    } else { c.sackWarn = 0; if (prev !== offer.club) this.initFinances(); }
+    if (offer.wage != null && c.type === 'player') c.contract.wage = offer.wage;
+    for (const m of c.inbox) if (m.offer && m.status === 'open' && m.offer.kind !== 'bid') m.status = 'expired';
     if (c.euro) for (const sc of c.scenes || []) if (sc.type === 'draw' && sc.year === c.year && !sc.seen) sc.auto = sc.seq.some(x => x.team === offer.club || x.a === offer.club || x.b === offer.club);
     const t = TEAMS[offer.club];
     this.msg(offer.kind === 'job' ? 'Welcome to ' + t.name : offer.kind === 'academy' ? 'Signed for ' + t.name + ' academy' : 'Signed for ' + t.name,
       offer.kind === 'job' ? 'The board expects you to ' + offer.goals[0].label.toLowerCase() + '.' : 'Contract objectives: ' + offer.goals.map(g => g.label).join(' · ') + '.');
     this.save();
+  },
+  // ============ FINANCES & TRANSFERS (manager) ============
+  clubBudget(id) { const r = TEAMS[id].rating; return Math.round((1.3 * Math.exp((r - 60) / 7) + 2) * 10) / 10; },
+  initFinances() {
+    const c = this.c; c.moves = c.moves || []; c.wages = c.wages || {}; c.listed = {};
+    const wb = this.wageBill(c.club);
+    c.fin = { club: c.club, budget: this.clubBudget(c.club), wageBudget: Math.round(wb * 1.12 + 10), ledger: [], paid: {} };
+    this.ledger('Opening transfer budget at ' + TEAMS[c.club].name + ': ' + moneyFmt(c.fin.budget), 0);
+    this.euroParticipation();
+  },
+  wageOf(p) { return (this.c.wages && this.c.wages[p.id]) || playerWage(p); },
+  wageBill(id) { return getSquad(id).reduce((a, p) => a + this.wageOf(p), 0); },
+  wageRoom() { const c = this.c; return c.fin ? c.fin.wageBudget - this.wageBill(c.club) : 0; },
+  ledger(text, amt) { const c = this.c; if (!c.fin) return; c.fin.ledger.unshift({ date: c.date, text, amt }); if (c.fin.ledger.length > 80) c.fin.ledger.length = 80; c.fin.budget = Math.round((c.fin.budget + amt) * 10) / 10; },
+  prize(key, amt, text) { const c = this.c; if (c.type !== 'manager' || !c.fin) return null; c.fin.paid = c.fin.paid || {}; if (c.fin.paid[key]) return null; c.fin.paid[key] = 1; this.ledger(text, amt); return text + ': +' + moneyFmt(amt); },
+  euroParticipation() { const c = this.c; if (!c.euro || !c.club) return; for (const id of ['ucl', 'uel']) if (c.euro[id].teams.includes(c.club)) this.prize(id + c.year + 'part', id === 'ucl' ? 18.6 : 4.3, EURO[id].name + ' participation'); },
+  applyMods() { setSquadMods(this.c && this.c.moves); },
+  window(date) {
+    const c = this.c; const d = new Date(date ?? c.date); const y = c.year;
+    const sumEnd = parseD(y + '-09-01'), winS = parseD((y + 1) + '-01-01'), winE = parseD((y + 1) + '-02-01');
+    const t = date ?? c.date;
+    if (t < sumEnd) return { open: true, label: 'Summer window open until ' + fmtD(sumEnd - DAY, false) };
+    if (t >= winS && t < winE) return { open: true, label: 'January window open until ' + fmtD(winE - DAY, false) };
+    return { open: false, label: 'Transfer window closed — opens ' + fmtD(t < winS ? winS : parseD((y + 1) + '-06-01'), false) };
+  },
+  market(f = {}) {
+    const c = this.c; const out = [];
+    for (const t of ALL_TEAMS) { if (t.id === c.club) continue; for (const p of getSquad(t.id)) { if (f.pos && POS_GROUP[p.pos] !== f.pos && p.pos !== f.pos) continue; if (f.max != null && playerValue(p) > f.max) continue; if (f.min != null && p.ovr < f.min) continue; if (f.q && !p.name.toLowerCase().includes(f.q.toLowerCase())) continue; out.push({ p, club: t.id, value: playerValue(p) }); } }
+    return out.sort((a, b) => b.p.ovr - a.p.ovr || a.value - b.value).slice(0, 60);
+  },
+  inXI(p, club) { return pickLineup(getSquad(club)).some(x => x.id === p.id); },
+  // seller's asking price and hidden walk-away floor
+  askPrice(p, seller, loan) {
+    const v = playerValue(p); const key = this.inXI(p, seller);
+    if (loan) return { ask: Math.round(v * (key ? 0.2 : 0.09) * 10) / 10, min: Math.round(v * (key ? 0.16 : 0.06) * 10) / 10, refuse: key && p.ovr >= TEAMS[seller].rating + 2 };
+    const ask = v * (key ? 1.35 : 1.08) * (1 + Math.random() * 0.06); return { ask: Math.round(ask * 10) / 10, min: Math.round(ask * (key ? 0.92 : 0.85) * 10) / 10, refuse: false };
+  },
+  wageDemand(p, toClub) {
+    const from = playerLocation(p.id); const fr = TEAMS[from] ? TEAMS[from].rating : 70; const tr = TEAMS[toClub].rating;
+    const prestige = tr - fr; const base = playerWage(p);
+    const w = Math.round(base * (prestige >= 0 ? 1.05 : 1 + (-prestige) * 0.04));
+    return { wage: w, min: Math.round(w * 0.93), years: p.age >= 31 ? 1 : p.age >= 28 ? 2 : 4, unwilling: prestige < -12 };
+  },
+  completeSigning(p, from, fee, wage, years, loan) {
+    const c = this.c; c.moves = c.moves || []; c.wages = c.wages || {};
+    c.moves.push({ pid: p.id, from, to: c.club, type: loan ? 'loan' : 'perm', until: loan ? c.year + 1 : null, date: c.date });
+    c.wages[p.id] = wage; this.applyMods();
+    this.ledger((loan ? 'Loan fee: ' : 'Signed ') + p.name + ' from ' + TEAMS[from].name, -fee);
+    this.msg((loan ? 'Loan signing: ' : 'Signing: ') + p.name, p.name + ' joins from ' + TEAMS[from].name + (fee ? ' for ' + moneyFmt(fee) : '') + ' on ' + wage + 'k/wk' + (loan ? ' until the end of the season.' : ' for ' + years + ' years.'));
+    this.addScene({ type: 'signing', pid: p.id, club: c.club, from, name: p.name, pos: p.pos, num: p.num, fee, wage, years, loan: !!loan, year: c.year, auto: true });
+    this.save();
+  },
+  completeSale(p, buyer, fee, loan) {
+    const c = this.c; c.moves.push({ pid: p.id, from: c.club, to: buyer, type: loan ? 'loan' : 'perm', until: loan ? c.year + 1 : null, date: c.date });
+    if (!loan) delete c.wages[p.id]; delete c.listed[p.id]; this.applyMods();
+    this.ledger((loan ? 'Loaned out ' : 'Sold ') + p.name + ' to ' + TEAMS[buyer].name, fee);
+    this.msg((loan ? 'Loan agreed: ' : 'Sale agreed: ') + p.name, p.name + ' joins ' + TEAMS[buyer].name + (loan ? ' on loan' : '') + ' for ' + moneyFmt(fee) + '.');
+    this.save();
+  },
+  transferEvents() {
+    const c = this.c, out = []; if (c.type !== 'manager' || !c.club || !c.fin) return out;
+    if (!this.window().open) { for (const m of c.inbox) if (m.offer && m.offer.kind === 'bid' && m.status === 'open') m.status = 'expired (window closed)'; return out; }
+    const sq = getSquad(c.club);
+    for (const pid in c.listed || {}) {
+      const p = sq.find(x => x.id === pid); if (!p) { delete c.listed[pid]; continue; }
+      if (c.inbox.some(m => m.offer && m.offer.kind === 'bid' && m.offer.pid === pid && m.status === 'open')) continue;
+      if (Math.random() > 0.45) continue;
+      const loan = c.listed[pid] === 'loan'; const v = playerValue(p);
+      const buyers = ALL_TEAMS.filter(t => t.id !== c.club && t.rating >= p.ovr - (loan ? 10 : 6) && t.rating <= p.ovr + (loan ? 2 : 6));
+      const by = pick(Math.random, buyers.length ? buyers : ALL_TEAMS.filter(t => t.id !== c.club));
+      const fee = Math.round(v * (loan ? 0.06 + Math.random() * 0.06 : 0.75 + Math.random() * 0.4) * 10) / 10;
+      this.msg(by.name + (loan ? ' want ' + p.name + ' on loan' : ' bid for ' + p.name), (loan ? 'Loan until the end of the season. Fee ' : 'Offer: ') + moneyFmt(fee) + '. Value ' + moneyFmt(v) + '.', { kind: 'bid', id: rid(), pid, buyer: by.id, fee, loan, club: by.id, max: Math.round(v * (loan ? 0.15 : 1.25) * 10) / 10 });
+      out.push(by.name + (loan ? ' made a loan offer for ' : ' made a bid for ') + p.name + '.');
+    }
+    // occasional unsolicited bid for a key player
+    if (Math.random() < 0.06) { const xi = pickLineup(sq); const p = pick(Math.random, xi.filter(x => x.slot !== 'GK')); const v = playerValue(p); const by = pick(Math.random, ALL_TEAMS.filter(t => t.rating >= TEAMS[c.club].rating && t.id !== c.club)); if (by) { const fee = Math.round(v * (1.15 + Math.random() * 0.35) * 10) / 10; this.msg(by.name + ' bid for ' + p.name, 'An unsolicited offer of ' + moneyFmt(fee) + ' (value ' + moneyFmt(v) + ').', { kind: 'bid', id: rid(), pid: p.id, buyer: by.id, fee, loan: false, club: by.id, max: Math.round(fee * 1.12 * 10) / 10 }); out.push(by.name + ' made a big offer for ' + p.name + '!'); } }
+    return out;
+  },
+  // ============ CALENDAR ============
+  simTo(date) {
+    const c = this.c; const notes = []; let played = 0;
+    for (let k = 0; k < 120; k++) {
+      const fx = this.nextFixture(); if (!fx || fx.f.date > date) break;
+      const sel = c.type === 'player' ? this.selection() : 'start';
+      const r = this.simMine(sel); played++;
+      const my = fx.home ? r.h : r.a, op = fx.home ? r.a : r.h;
+      notes.push({ date: fx.f.date, text: (fx.home ? 'vs ' : '@ ') + (teamById(fx.opp)?.name || '') + ' ' + my + '-' + op + (r.perf && r.perf.played ? ' · you: ' + r.perf.goals + 'G ' + r.perf.assists + 'A ' + r.perf.rating.toFixed(1) : ''), res: my > op ? 'w' : my < op ? 'l' : 'd', notes: r.notes });
+      if (!c.club) break;
+    }
+    if (c.club && date > c.date) { this.simulateUpTo(date); c.date = Math.max(c.date, date); }
+    this.save();
+    return { played, notes };
   },
   msg(title, body, offer = null) { this.c.inbox.unshift({ id: rid(), date: this.c.date, title, body, offer, status: offer ? 'open' : 'info', read: false }); if (this.c.inbox.length > 60) this.c.inbox.length = 60; },
   // ---------- fixtures ----------
@@ -2392,6 +2691,12 @@ const Career = {
   },
   euroEvent(e) {
     const c = this.c; const C = c.euro[e.comp]; const info = EURO[e.comp];
+    if (c.type === 'manager' && c.club) {
+      const KO = { R16: [11, 1.75], QF: [12.5, 2.5], SF: [15, 2.8], F: [18.5, 7] }; const k = e.comp === 'ucl' ? 0 : 1;
+      const st = e.kind === 'set' ? 'F' : e.stage;
+      if ((e.kind === 'draw' || e.kind === 'set') && KO[st] && C.ko[st] && C.ko[st].pairs.some(pp => pp.includes(c.club))) this.prize(e.comp + c.year + st, KO[st][k], info.name + ' ' + STAGE_NAME[st].toLowerCase() + ' prize money');
+      if (e.kind === 'winner' && e.team === c.club) this.prize(e.comp + c.year + 'W', e.comp === 'ucl' ? 6.5 : 6, info.name + ' winners bonus');
+    }
     if (e.kind === 'draw') {
       const d = C.draws[C.draws.length - 1];
       const mine = d.seq.find(x => x.a === c.club || x.b === c.club);
@@ -2445,9 +2750,10 @@ const Career = {
     this.simulateUpTo(f.date);
     c.date = f.date + DAY;
     if (f.comp && f.stage !== 'G') { const C = c.euro[f.comp]; const K = C.ko[f.stage]; const rr = K && K.results && K.results[f.tie]; if (rr) { const pens = rr.pens ? ' on penalties (' + rr.pens.join('-') + ')' : ''; if (rr.w === c.club) notes.push(f.stage === 'F' ? 'You won the ' + EURO[f.comp].name + pens + '!' : 'Through to the ' + STAGE_NAME[{ R16: 'QF', QF: 'SF', SF: 'F' }[f.stage]].toLowerCase() + pens + ' (agg ' + rr.agg.join('-') + ')'); else notes.push('Knocked out of the ' + EURO[f.comp].name + pens + ' (agg ' + rr.agg.join('-') + ')'); } }
+    if (f.comp && f.stage === 'G' && res !== 'L') { const amt = f.comp === 'ucl' ? (res === 'W' ? 2.1 : 0.7) : (res === 'W' ? 0.45 : 0.15); const pz = this.prize(f.comp + c.year + 'g' + f.md, amt, EURO[f.comp].name + ' group ' + (res === 'W' ? 'win' : 'draw') + ' bonus'); if (pz) notes.push(pz); }
     if (f.comp && f.stage === 'G' && f.md === 6) { const C = c.euro[f.comp]; const t = groupTable(C, f.grp); const pos = t.findIndex(x => x.id === c.club) + 1; notes.push(pos <= 2 ? 'Through to the knockout stage (' + ordinal(pos) + ' in Group ' + GROUP_L[f.grp] + ')' : 'Out of the ' + EURO[f.comp].name + ' (' + ordinal(pos) + ' in Group ' + GROUP_L[f.grp] + ')'); }
     notes.push(...this.checkContract());
-    if (c.type === 'manager') notes.push(...this.managerEvents());
+    if (c.type === 'manager') { notes.push(...this.managerEvents()); notes.push(...this.transferEvents()); }
     else notes.push(...this.playerEvents());
     if (!this.nextFixture()) notes.push(...this.endSeason());
     this.save();
@@ -2541,6 +2847,8 @@ const Career = {
     } catch (e) { console.error(e); }
     const prevTables = {}; for (const L of LEAGUES) prevTables[L.id] = this.table(L.id);
     out.push('Season ' + c.year + '/' + String(c.year + 1).slice(2) + ' complete' + (pos ? ' — finished ' + ordinal(pos) : '') + '.');
+    if (c.type === 'manager' && club && pos) { const L = leagueOf(TEAMS[club].league); const N = L.teamIds.length; const amt = Math.round((8 + (N - pos) / (N - 1) * 37) * (L.id === 'eng' ? 1.5 : 1) * 10) / 10; const pz = this.prize('lg' + c.year, amt, L.name + ' prize money (' + ordinal(pos) + ')'); if (pz) out.push(pz); }
+    if (c.type === 'manager' && c.moves) { const back = c.moves.filter(m => m.type === 'loan' && m.until && m.until <= c.year + 1); if (back.length) { c.moves = c.moves.filter(m => !back.includes(m)); for (const m of back) { const e = playerById(m.pid); if (e) out.push(e.p.name + "'s loan has ended."); } this.applyMods(); } }
     if (c.type === 'manager' && c.contract) {
       const ob = c.contract.goals[0];
       if (pos <= ob.target) { c.rep = clamp(c.rep + 9 + (pos === 1 ? 8 : 0), 0, 100); this.msg('Board: objective achieved', 'Finished ' + ordinal(pos) + '. Target was ' + ob.label.toLowerCase() + '.'); }
@@ -2550,6 +2858,7 @@ const Career = {
     // new season
     c.year++; c.season = buildSeason(c.year); c.date = parseD(c.year + '-08-01');
     this.initEuro(prevTables);
+    if (c.type === 'manager' && c.fin && c.club) { c.fin.wageBudget = Math.round(this.wageBill(c.club) * 1.12 + 10); this.euroParticipation(); }
     this.resetSeasonStats();
     if (c.type === 'player') {
       const P = c.player; P.age++; P.sp += 2; this.msg('Pre-season training', 'You earned 2 bonus skill points for the new season.');
@@ -3062,7 +3371,7 @@ const Cut = {
     if (!s) { this.close(); const f = this.onAllDone; this.onAllDone = null; if (f) f(); return; }
     s.seen = true; if (Career.c && Career.c.scenes && Career.c.scenes.includes(s)) Career.save();
     this.el().classList.remove('hidden'); this.el().innerHTML = '';
-    if (s.type === 'award') this.award(s); else if (s.type === 'draw') this.draw(s); else if (s.type === 'trophy') this.trophyScene(s); else this.next();
+    if (s.type === 'award') this.award(s); else if (s.type === 'draw') this.draw(s); else if (s.type === 'trophy') this.trophyScene(s); else if (s.type === 'signing') this.signing(s); else this.next();
   },
   close() { this.active = null; const e = this.el(); e.classList.add('hidden'); e.innerHTML = ''; App.sfx.crowd(0.05); },
   skipBtn(label = 'Skip') { const b = document.createElement('button'); b.className = 'btn sm cut-skip'; b.textContent = label; this.el().appendChild(b); return b; },
@@ -3147,6 +3456,28 @@ const Cut = {
     $('#dr-next').onclick = () => this.next();
     this.active = { kind: 'draw', update: dt => { if (finished) return; timer += dt * speed; if (timer > 1.05) { timer = 0; if (i < steps.length) place(steps[i++]); else end(); } } };
   },
+  // --------- new signing unveiled on the pitch ---------
+  signing(s) {
+    const club = TEAMS[s.club]; if (!club) { this.next(); return; }
+    let d = s.pid === 'ME' && Career.c && Career.c.player ? Career.pdata() : (playerById(s.pid)?.p);
+    if (!d) d = { id: s.pid, name: s.name, short: s.name.split(' ').slice(-1)[0], pos: s.pos, ovr: 70, num: s.num, dri: 60 };
+    const other = ALL_TEAMS.find(x => x.id !== club.id && !kitClash(club, x)) || ALL_TEAMS[0];
+    const pl = { team: 0, d: { ...d, slot: d.pos }, name: d.short || d.name, num: s.num || d.num, gk: d.pos === 'GK', x: 0, z: 0.6, face: -Math.PI / 2, vx: 0, vz: 0, anim: A.CELEB, animT: 2.6, stam: 1 };
+    const view = { players: [pl], ball: { x: 0, y: -5, z: 40, vx: 0, vz: 0 }, teams: [{ info: club, short: club.short, score: 0, dir: 1 }, { info: other, short: other.short, score: 0, dir: -1 }], clock: 0, half: 1, phase: 'cele', msg: null, teamKey: 'sign' + s.id + Math.random(), excite: 0.55 };
+    const R = App.R; R.camMode = 'unveil'; R.camInit = false; R.focus = null; R.showScarf(true, club);
+    const el = this.el();
+    const terms = s.loan ? 'On loan until the end of the season' : (s.fee ? 'Fee ' + moneyFmt(s.fee) + ' · ' : '') + (s.years ? s.years + '-year contract' : '') + (s.wage ? ' · ' + s.wage + 'k/wk' : '');
+    el.innerHTML = `<div class="cut-top"><div class="mute">${s.first ? 'First professional contract' : 'Official'}</div><div class="cut-title">${s.first ? 'Signed' : 'Here we go'}</div></div><div class="cut-center" style="bottom:4vh"><div class="cut-win" style="animation-delay:.8s;padding:10px 24px"><b style="font-size:clamp(30px,4.6vw,56px)">${esc(s.name)}</b><span>${s.first ? 'signs his first professional contract with' : s.loan ? 'joins on loan:' : 'joins'} ${esc(club.name)} · ${esc(terms)}</span></div></div><div class="flashes" id="fl"></div>`;
+    const btn = this.skipBtn('Continue'); btn.onclick = () => { R.showScarf(false); R.camMode = 'menu'; this.active = null; App.R.teamKey = null; this.next(); };
+    App.sfx.init(); App.sfx.roar(0.7); App.sfx.crowd(0.3);
+    let rt = 0, nf = 0;
+    this.active = { kind: 'signing', update: dt => {
+      rt += dt; pl.animT = 2.6 + rt;
+      R.scarfAt(pl.x, 2.42 + Math.sin(rt * 3) * 0.03, pl.z + 0.12);
+      if (rt > nf) { nf = rt + 0.12 + Math.random() * 0.35; const f = document.createElement('i'); f.style.left = (10 + Math.random() * 80) + '%'; f.style.top = (35 + Math.random() * 45) + '%'; const box = $('#fl'); if (box) { box.appendChild(f); setTimeout(() => f.remove(), 260); } if (Math.random() < 0.5) App.sfx.click(); }
+      R.frame(view, dt, []);
+    } };
+  },
   // --------- trophy lift (in the stadium) ---------
   trophyScene(s) {
     const club = s.club; const t = TEAMS[club]; const xi = pickLineup(getSquad(club));
@@ -3162,6 +3493,100 @@ const Cut = {
     let rt = 0;
     this.active = { kind: 'trophy', update: dt => { rt += dt; players.forEach(p => p.animT += dt); const cap = players[5]; R.trophyAt(cap.x, 2.35 + Math.abs(Math.sin(rt * 2.2)) * 0.25, cap.z + 0.1); if (rt > 4 && Math.floor(rt) % 5 === 0 && Math.floor(rt - dt) % 5 !== 0) App.sfx.roar(0.6); R.frame(view, dt, []); } };
   },
+};
+
+// ============================================================
+// NEGOTIATIONS, TRANSFER / FINANCE / CALENDAR TABS, SIGNING CUTSCENE
+// ============================================================
+function avatarSVG(c1, c2, label) { return `<svg viewBox="0 0 120 120" width="96" height="96" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="${c2}" opacity=".25"/><circle cx="60" cy="44" r="20" fill="#d9b08c"/><path d="M60 22c-14 0-21 9-20 20 6-8 30-8 40 0 1-11-6-20-20-20z" fill="#2b2420"/><path d="M22 112c3-26 18-40 38-40s35 14 38 40z" fill="${c1}"/><path d="M52 72l8 14 8-14z" fill="#f4f4f4"/><path d="M58 76h4l2 22h-8z" fill="${c2}"/><text x="60" y="117" text-anchor="middle" font-size="9" font-family="Barlow Condensed, sans-serif" fill="#fff">${esc(label)}</text></svg>`; }
+const Neg = {
+  st: null,
+  // mode: buy | sell | contract
+  open(cfg) {
+    this.st = { ...cfg, patience: 3, round: 0, log: [], phase: cfg.mode === 'buy' ? 'club' : cfg.mode };
+    const el = $('#neg'); el.classList.remove('hidden');
+    this.render(); this.say(cfg.opening || '', true);
+  },
+  close() { $('#neg').classList.add('hidden'); this.st = null; },
+  say(text, first) { const S = this.st; if (!S) return; S.line = text; const b = $('#ng-say'); if (!b) return; b.textContent = ''; let i = 0; clearInterval(this.ti); this.ti = setInterval(() => { b.textContent = text.slice(0, ++i); if (i >= text.length) clearInterval(this.ti); }, 16); if (!first) App.sfx.click(); },
+  dots() { const S = this.st; return [0, 1, 2].map(i => `<i class="${i < S.patience ? 'on' : ''}"></i>`).join(''); },
+  render() {
+    const S = this.st; const el = $('#neg'); const c = Career.c;
+    const them = S.phase === 'club' || S.mode === 'sell' ? TEAMS[S.mode === 'sell' ? S.buyer : S.from] : null;
+    const who = S.phase === 'player' ? { title: 'Agent', sub: 'Representing ' + S.p.name, c1: '#2a2f3a', c2: '#c9a227' } : S.mode === 'contract' ? { title: 'Sporting Director', sub: TEAMS[S.club].name, c1: TEAMS[S.club].shirt, c2: TEAMS[S.club].shirt2 } : { title: 'Sporting Director', sub: them.name, c1: them.shirt, c2: them.shirt2 };
+    const p = S.p;
+    let form = '';
+    if (S.phase === 'club') form = `<label>Transfer fee</label><div class="ngval"><input type="range" id="ng-fee" min="${Math.max(0.1, Math.round(S.value * 0.3 * 10) / 10)}" max="${Math.round(S.value * 2.2 * 10) / 10}" step="0.1" value="${S.offer ?? Math.round(S.value * 0.9 * 10) / 10}"><b id="ng-feeV"></b></div>
+      <div class="row" style="margin-top:6px"><label style="margin:0;display:flex;gap:8px;align-items:center"><input type="checkbox" id="ng-loan" style="width:auto;min-height:0" ${S.loan ? 'checked' : ''} ${S.loanOk ? '' : 'disabled'}> Loan until the end of the season${S.loanOk ? '' : ' (not available — key player)'}</label></div>
+      <div class="mute" style="font-size:13px;margin-top:6px">Budget ${moneyFmt(c.fin.budget)} · value ${moneyFmt(S.value)}</div>`;
+    if (S.phase === 'player' || S.mode === 'contract') form = `<label>Weekly wage</label><div class="ngval"><input type="range" id="ng-wage" min="${Math.max(1, Math.round(S.baseWage * 0.6))}" max="${Math.round(S.baseWage * 1.8)}" step="1" value="${S.wageOffer ?? S.baseWage}"><b id="ng-wageV"></b></div>
+      <label>Contract length</label><div class="seg" id="ng-years">${[1, 2, 3, 4, 5].map(y => `<button data-y="${y}" class="${y === (S.years ?? 3) ? 'on' : ''}">${y} yr</button>`).join('')}</div>
+      ${S.mode === 'buy' ? `<div class="mute" style="font-size:13px;margin-top:6px">Wage room ${Math.max(0, Career.wageRoom())}k/wk</div>` : `<div class="mute" style="font-size:13px;margin-top:6px">Club opened at ${S.openWage}k/wk</div>`}`;
+    if (S.mode === 'sell') form = `<label>Your asking price</label><div class="ngval"><input type="range" id="ng-fee" min="${Math.round(S.fee * 0.8 * 10) / 10}" max="${Math.round(S.value * 2.2 * 10) / 10}" step="0.1" value="${S.offer ?? Math.round(Math.max(S.fee, S.value) * 1.15 * 10) / 10}"><b id="ng-feeV"></b></div><div class="mute" style="font-size:13px;margin-top:6px">Their bid ${moneyFmt(S.fee)} · value ${moneyFmt(S.value)}</div>`;
+    const title = S.mode === 'buy' ? (S.phase === 'club' ? 'Transfer talks' : 'Contract talks') : S.mode === 'sell' ? 'Sale talks' : 'Contract talks';
+    el.innerHTML = `<div class="ng-room"><div class="ng-head"><h2>${title}</h2><span class="mute">${S.phase === 'player' ? 'Step 2 of 2 · personal terms' : S.mode === 'buy' ? 'Step 1 of 2 · club fee' : ''}</span></div>
+      <div class="ng-grid"><div class="ng-them panel"><div class="row" style="gap:14px;align-items:center">${avatarSVG(who.c1, who.c2, who.title)}<div><b style="font-family:var(--h);font-size:22px;text-transform:uppercase">${esc(who.title)}</b><div class="mute">${esc(who.sub)}</div><div class="pat" title="Patience">${this.dots()}</div></div></div><div class="bubble" id="ng-say"></div><div class="ng-log">${S.log.slice(-4).map(l => `<div>${esc(l)}</div>`).join('')}</div></div>
+      <div class="ng-you panel"><div class="row" style="justify-content:space-between"><div><h3>${esc(p.name)}</h3><div class="mute">${esc(p.pos)} · ${p.age} yrs · ${esc(TEAMS[S.mode === 'sell' ? c.club : S.mode === 'contract' ? S.club : S.from]?.name || '')}</div></div><span class="big" style="font-size:40px">${p.ovr}</span></div>${form}
+      <div class="row end" style="margin-top:16px"><button class="btn" id="ng-walk">Walk away</button><button class="btn pri" id="ng-go">${S.mode === 'sell' ? 'Counter' : 'Make offer'}</button>${S.mode === 'sell' ? '<button class="btn" id="ng-acc">Accept their bid</button>' : ''}</div></div></div></div>`;
+    const fee = $('#ng-fee'), wage = $('#ng-wage');
+    const upd = () => { if (fee) $('#ng-feeV').textContent = moneyFmt(+fee.value); if (wage) $('#ng-wageV').textContent = wage.value + 'k/wk'; };
+    if (fee) fee.oninput = upd; if (wage) wage.oninput = upd; upd();
+    el.querySelectorAll('#ng-years button').forEach(b => b.onclick = () => { S.years = +b.dataset.y; el.querySelectorAll('#ng-years button').forEach(x => x.classList.toggle('on', x === b)); });
+    if ($('#ng-loan')) $('#ng-loan').onchange = e => { S.loan = e.target.checked; S.ask = Career.askPrice(p, S.from, S.loan); S.value = S.loan ? playerValue(p) * 0.15 : playerValue(p); S.offer = null; this.render(); this.say(S.loan ? 'A loan? We would want around ' + moneyFmt(S.ask.ask) + ' and you cover his wages.' : 'For a permanent deal we value him at ' + moneyFmt(S.ask.ask * (0.95 + Math.random() * 0.1)) + '.'); };
+    $('#ng-walk').onclick = () => { this.close(); if (S.onClose) S.onClose(false); };
+    $('#ng-go').onclick = () => this.submit();
+    if ($('#ng-acc')) $('#ng-acc').onclick = () => { this.close(); S.onDone && S.onDone({ fee: S.fee }); };
+    if (S.line) $('#ng-say').textContent = S.line;
+  },
+  fail(text) { const S = this.st; S.log.push(text); this.render(); this.say(text); setTimeout(() => { if (this.st === S) { this.close(); S.onClose && S.onClose(false); toastLine('Talks collapsed'); } }, 2600); },
+  submit() {
+    const S = this.st; const c = Career.c; const r = Math.random();
+    if (S.phase === 'club') {
+      const fee = +$('#ng-fee').value; S.offer = fee;
+      if (fee > c.fin.budget) { this.say("You don't have that kind of money. Your budget is " + moneyFmt(c.fin.budget) + '.'); return; }
+      const A = S.ask; S.log.push('You offered ' + moneyFmt(fee) + (S.loan ? ' (loan)' : ''));
+      if (fee >= A.ask * 0.97) return this.clubDone(fee);
+      if (fee >= A.min) { if (r < 0.45) return this.clubDone(fee); A.ask = Math.round((A.ask + fee) / 2 * 10) / 10; S.patience--; if (S.patience <= 0) return this.clubDone(fee); this.render(); this.say(pick(Math.random, ['We are close. Meet us at ', 'Nearly there — make it ', 'Our final figure is ']) + moneyFmt(A.ask) + '.'); return; }
+      S.patience -= fee < A.ask * 0.65 ? 2 : 1;
+      if (S.patience <= 0) return this.fail('That is not a serious offer. We are ending these talks.');
+      this.render(); this.say(fee < A.ask * 0.65 ? "That's insulting. He is worth far more than that." : 'Not enough. We need something closer to ' + moneyFmt(A.ask * (1 + Math.random() * 0.05)) + '.');
+      return;
+    }
+    if (S.phase === 'player' || S.mode === 'contract') {
+      const wage = +$('#ng-wage').value, years = S.years ?? 3; S.wageOffer = wage;
+      if (S.mode === 'buy') {
+        if (wage > Math.max(0, Career.wageRoom()) + 5) { this.say('The board will not sanction that — it is above your wage room of ' + Math.max(0, Career.wageRoom()) + 'k/wk. Sell or loan out players to make space.'); return; }
+        const D = S.demand; S.log.push('You offered ' + wage + 'k/wk for ' + years + ' years');
+        const need = D.unwilling ? D.wage * 1.5 : D.min; const yOk = Math.abs(years - D.years) <= 1;
+        if (wage >= need && yOk) return this.playerDone(wage, years);
+        S.patience--; if (S.patience <= 0) return this.fail('My client has decided to stay where he is.');
+        this.render(); this.say(!yOk ? 'He wants a ' + D.years + '-year deal, give or take a year.' : D.unwilling ? 'Honestly, it is a step down for him. It would take something special — around ' + Math.round(D.wage * 1.5) + 'k a week.' : 'He wants at least ' + Math.round(D.wage * (0.98 + Math.random() * 0.05)) + 'k a week.');
+        return;
+      }
+      // player career: asking the club for better terms
+      S.log.push('You asked for ' + wage + 'k/wk over ' + years + ' years');
+      if (wage <= S.maxWage && years >= 1) return this.contractDone(wage, years);
+      S.patience--; if (S.patience <= 0) { S.log.push('The club stands firm.'); this.render(); this.say('Our final offer is ' + S.openWage + 'k a week. Take it or leave it.'); S.final = true; setTimeout(() => { if (this.st === S) this.contractFinal(); }, 1800); return; }
+      const counter = Math.round(Math.min(S.maxWage, (S.openWage + wage) / 2)); S.openWage = Math.max(S.openWage, counter);
+      this.render(); this.say(pick(Math.random, ['We can go to ', 'Our best is ', 'We could stretch to ']) + counter + 'k a week.');
+      return;
+    }
+    if (S.mode === 'sell') {
+      const ask = +$('#ng-fee').value; S.offer = ask; S.log.push('You asked for ' + moneyFmt(ask));
+      if (ask <= S.fee) { this.close(); return S.onDone && S.onDone({ fee: ask }); }
+      if (ask <= S.max && r < 0.6) { this.close(); return S.onDone && S.onDone({ fee: ask }); }
+      S.patience--; if (S.patience <= 0) return this.fail('We are walking away from this deal.');
+      S.fee = Math.round(Math.min(S.max, S.fee + (ask - S.fee) * 0.5) * 10) / 10; this.render(); this.say('We can improve to ' + moneyFmt(S.fee) + ', but no more than that.');
+    }
+  },
+  clubDone(fee) {
+    const S = this.st; S.fee = fee; S.log.push('Fee agreed: ' + moneyFmt(fee));
+    S.phase = 'player'; S.patience = 3; S.demand = Career.wageDemand(S.p, Career.c.club); S.baseWage = S.demand.wage; S.years = S.demand.years;
+    this.render(); this.say('Good. ' + (S.demand.unwilling ? 'My client is not convinced about your club. ' : '') + 'My client is looking for around ' + Math.round(S.demand.wage * (1 + Math.random() * 0.08)) + 'k a week over ' + S.demand.years + ' year' + (S.demand.years > 1 ? 's' : '') + '.');
+  },
+  playerDone(wage, years) { const S = this.st; this.say("We have a deal. Let's get the medical done!"); setTimeout(() => { if (this.st !== S) return; this.close(); S.onDone && S.onDone({ fee: S.fee, wage, years, loan: S.loan }); }, 1300); },
+  contractDone(wage, years) { const S = this.st; this.say('Agreed. Welcome to ' + TEAMS[S.club].name + '!'); setTimeout(() => { if (this.st !== S) return; this.close(); S.onDone && S.onDone({ wage, years }); }, 1300); },
+  contractFinal() { const S = this.st; this.close(); overlay(`<h3>Final offer</h3><p>${esc(TEAMS[S.club].name)} will not go above <b>${S.openWage}k/wk</b>.</p><div class="row end"><button class="btn" id="cf-no">Reject</button><button class="btn pri" id="cf-yes">Sign</button></div>`); $('#cf-no').onclick = () => { closeOverlay(); S.onClose && S.onClose(false); }; $('#cf-yes').onclick = () => { closeOverlay(); S.onDone && S.onDone({ wage: S.openWage, years: S.years ?? 3 }); }; },
 };
 
 // ============================================================
@@ -3242,14 +3667,78 @@ function snapshot(m, seq, extra) {
 }
 
 // ---------- online ----------
+// Online play has two transports:
+//  - 'room': claude.ai's live room capability (when the game is opened on claude.ai)
+//  - 'peer': WebRTC peer-to-peer through PeerJS (anywhere else, e.g. GitHub Pages)
+// Both expose the same tiny API: set(patch) publishes my state, other() returns { presence } of the other player.
+const PEER_ICE = [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }];
+function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+const newCode = () => Array.from({ length: 5 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 32)]).join('');
 const Net = {
-  room: null, named: null, role: null, code: null, me: {}, ready: null,
-  init() { this.ready = (async () => { try { if (window.claude && typeof window.claude.use === 'function') this.room = await window.claude.use('room'); } catch (e) { this.room = null; } return this.room; })(); },
-  async host(teamId, hl) { const code = Array.from({ length: 5 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 32)]).join(''); this.named = await this.room.join('md27-' + code.toLowerCase()); this.role = 'host'; this.code = code; this.me = { r: 'h', t: teamId, s: 'lobby', hl }; await this.named.presence(this.me); return code; },
-  async join(code, teamId) { this.named = await this.room.join('md27-' + code.toLowerCase()); this.role = 'guest'; this.code = code.toUpperCase(); this.me = { r: 'g', t: teamId }; await this.named.presence(this.me); },
-  other() { if (!this.named) return null; const want = this.role === 'host' ? 'g' : 'h'; return this.named.peers().find(p => !p.sameTab && p.presence && p.presence.r === want) || null; },
-  set(patch) { Object.assign(this.me, patch); if (this.named) this.named.presence(patch).catch(() => {}); },
-  leave() { if (this.named) this.named.leave().catch(() => {}); this.named = null; this.role = null; this.code = null; },
+  mode: null, room: null, named: null, role: null, code: null, me: {}, ready: null, peer: null, conn: null, remote: null,
+  init() {
+    this.ready = (async () => {
+      try { if (window.claude && typeof window.claude.use === 'function') { this.room = await window.claude.use('room'); if (this.room) { this.mode = 'room'; return true; } } } catch (e) { this.room = null; }
+      if (!window.Peer) { for (const src of ['peerjs.min.js', 'https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js']) { try { await loadScript(src); if (window.Peer) break; } catch (e) {} } }
+      if (window.Peer) { this.mode = 'peer'; return true; }
+      return false;
+    })();
+  },
+  peerOpts() { return Object.assign({ debug: 0, config: { iceServers: PEER_ICE } }, window.MD27_PEER || {}); },
+  openPeer(id) {
+    return new Promise((res, rej) => {
+      const p = id ? new window.Peer(id, this.peerOpts()) : new window.Peer(this.peerOpts());
+      const t = setTimeout(() => { rej(new Error('timeout')); try { p.destroy(); } catch (e) {} }, 12000);
+      p.on('open', () => { clearTimeout(t); res(p); });
+      p.on('error', e => { clearTimeout(t); rej(e); });
+    });
+  },
+  bindConn(c) {
+    this.conn = c; this.remote = null;
+    c.on('data', d => { if (d && d.t === 'p' && d.p && typeof d.p === 'object') this.remote = Object.assign(this.remote || {}, d.p); });
+    c.on('close', () => { if (this.conn === c) { this.conn = null; this.remote = null; } });
+    c.on('error', () => {});
+    const hello = () => { try { c.send({ t: 'p', p: this.me }); } catch (e) {} };
+    if (c.open) hello(); else c.on('open', hello);
+  },
+  async host(teamId, hl) {
+    this.me = { r: 'h', t: teamId, s: 'lobby', hl }; this.role = 'host';
+    if (this.mode === 'room') { const code = newCode(); this.named = await this.room.join('md27-' + code.toLowerCase()); this.code = code; await this.named.presence(this.me); return code; }
+    for (let k = 0; k < 4; k++) {
+      const code = newCode();
+      try { this.peer = await this.openPeer('md27-' + code.toLowerCase()); this.code = code; break; } catch (e) { if (!(e && e.type === 'unavailable-id')) throw e; }
+    }
+    if (!this.peer) throw new Error('no id');
+    this.peer.on('connection', c => { if (this.conn && this.conn.open) { c.on('open', () => c.close()); return; } this.bindConn(c); });
+    this.peer.on('disconnected', () => { try { this.peer && this.peer.reconnect(); } catch (e) {} });
+    return this.code;
+  },
+  async join(code, teamId) {
+    this.me = { r: 'g', t: teamId }; this.role = 'guest'; this.code = code.toUpperCase();
+    if (this.mode === 'room') { this.named = await this.room.join('md27-' + code.toLowerCase()); await this.named.presence(this.me); return; }
+    this.peer = await this.openPeer();
+    await new Promise((res, rej) => {
+      const c = this.peer.connect('md27-' + code.toLowerCase(), { serialization: 'json', reliable: true });
+      const t = setTimeout(() => rej(new Error('timeout')), 15000);
+      this.peer.on('error', e => { clearTimeout(t); rej(e); });
+      c.on('open', () => { clearTimeout(t); this.bindConn(c); res(); });
+    });
+  },
+  other() {
+    if (this.mode === 'room') { if (!this.named) return null; const want = this.role === 'host' ? 'g' : 'h'; return this.named.peers().find(p => !p.sameTab && p.presence && p.presence.r === want) || null; }
+    return this.conn && this.conn.open && this.remote ? { presence: this.remote } : null;
+  },
+  set(patch) {
+    Object.assign(this.me, patch);
+    if (this.mode === 'room') { if (this.named) this.named.presence(patch).catch(() => {}); return; }
+    if (this.conn && this.conn.open) { try { this.conn.send({ t: 'p', p: patch }); } catch (e) {} }
+  },
+  leave() {
+    if (this.named) this.named.leave().catch(() => {});
+    try { if (this.conn) this.conn.close(); } catch (e) {} try { if (this.peer) this.peer.destroy(); } catch (e) {}
+    this.named = null; this.conn = null; this.peer = null; this.remote = null; this.role = null; this.code = null;
+  },
+  inviteBase() { return this.mode === 'room' ? (ARTIFACT_URL.startsWith('https://') ? ARTIFACT_URL : '') : (location.protocol.startsWith('http') ? location.origin + location.pathname : ''); },
 };
 
 // ---------- the app ----------
@@ -3338,6 +3827,7 @@ const App = {
   openQuick() { this.qk = { h: this.randTeam(), a: null, mine: 0 }; this.qk.a = this.randTeam(this.qk.h); this.renderQuick(); this.show('quick'); },
   renderQuick() { const q = this.qk; $('#qk-h').innerHTML = teamCard(TEAMS[q.h], q.mine === 0 ? 'You · Home' : 'CPU · Home'); $('#qk-a').innerHTML = teamCard(TEAMS[q.a], q.mine === 1 ? 'You · Away' : 'CPU · Away'); },
   startQuick() {
+    setSquadMods(null);
     const q = this.qk;
     this.startMatch({ home: q.h, away: q.a, humans: [{ team: q.mine, mode: 'team' }], local: q.mine, kind: 'quick' });
   },
@@ -3382,6 +3872,17 @@ const App = {
     if (!this.paused) {
       if (!this.demo && this.local >= 0 && m.teams[this.local].human) {
         const inp = this.input.poll(this.R.camBasis());
+        const fk = this.fkActive(m);
+        if (fk) { // free kick: WASD aims; arrow keys, Shift+WASD or dragging the knob set curl and power
+          if (!this.fkOn || !this.fkPad) this.fkPad = { x: 0, y: 0.6 };
+          const sp = this.input.split(); const B = this.R.camBasis();
+          let px = sp.arrows.x, py = sp.arrows.y, ax = sp.keys.x, ay = sp.keys.y;
+          if (inp.sprint) { px = clamp(px + ax, -1, 1); py = clamp(py + ay, -1, 1); ax = ay = 0; }
+          if (!sp.arrows.x && !sp.arrows.y && !sp.keys.x && !sp.keys.y && !inp.sprint) { ax = inp.sx; ay = inp.sy; } // gamepad / touch stick aims
+          if (!this.fkDrag) { this.fkPad.x = clamp(this.fkPad.x + px * dt * 1.4, -1, 1); this.fkPad.y = clamp(this.fkPad.y + py * dt * 1.1, 0, 1); }
+          inp.sx = ax; inp.sy = ay; inp.mx = B.rx * ax + B.fx * ay; inp.mz = B.rz * ax + B.fz * ay;
+          inp.pad = { x: this.fkPad.x, y: this.fkPad.y };
+        }
         m.setInput(this.local, inp);
       }
       if (this.cfg?.net === 'host') this.hostInput();
@@ -3392,6 +3893,7 @@ const App = {
       if (this.cfg?.net === 'host') this.hostSend(dt);
     }
     const v = this.view();
+    if (!this.demo) this.fkUpdate(m, dt);
     if (!this.demo) {
       const ctrl = [this.local >= 0 ? m.teams[this.local].ctrl : -1, this.cfg?.net === 'host' ? m.teams[1].ctrl : -1];
       this.R.frame(v, dt, ctrl);
@@ -3406,12 +3908,49 @@ const App = {
       if (m.phase === 'fulltime') this.startDemo();
     }
   },
+  fkActive(m) { if (!m || m.phase !== 'restart' || !m.restart || !m.restart.fk || this.local < 0) return null; const T = m.teams[this.local]; if (!T.human || m.restart.team !== this.local || m.p[T.ctrl] !== m.restart.taker) return null; return m.restart; },
+  fkUpdate(m, dt) {
+    const r = this.fkActive(m); const pad = $('#fkpad');
+    if (r) {
+      if (!this.fkOn) { this.fkOn = true; this.fkPad = this.fkPad || { x: 0, y: 0.6 }; this.prevCam = this.R.camMode === 'fk' ? this.prevCam : this.R.camMode; this.R.camMode = 'fk'; pad.classList.remove('hidden'); $('#hud').classList.add('fkon'); this.bindFkPad(); }
+      const gx = m.oppGoalX(r.team);
+      this.R.setFK({ x: r.x, z: r.z, gx, aim: { z: r.fk.aimZ, y: r.fk.aimY }, path: m.fkPreview(r, { z: r.fk.aimZ, y: r.fk.aimY }, this.fkPad) });
+      const P = this.fkPad, f = Math.abs(P.x);
+      $('#fk-type').textContent = f > 0.3 ? (P.y > 0.6 ? 'High finesse' : P.y < 0.3 ? 'Low finesse' : 'Finesse') + (P.x < 0 ? ' — curls left' : ' — curls right') : (P.y > 0.85 ? 'Knuckleball' : P.y > 0.55 ? 'Power shot' : P.y < 0.3 ? 'Driven low' : 'Placed shot');
+      const kn = a => { const c = this.input.binds[a].find(x => !x.startsWith('Arrow')); return c ? keyName(c) : ''; };
+      $('#fk-help').textContent = kn('up') + kn('left') + kn('down') + kn('right') + ' aim · ←↑↓→ or drag the knob: curl & power · ' + this.input.label('shoot') + ' shoot · ' + this.input.label('pass') + ' pass';
+      const k = $('#fk-knob'); k.style.left = ((P.x + 1) / 2 * 100) + '%'; k.style.top = ((1 - P.y) * 100) + '%';
+    } else if (this.fkOn) {
+      this.fkOn = false; this.fkPad = null; pad.classList.add('hidden'); $('#hud').classList.remove('fkon');
+      if (this.R.fk) { this.R.setFK({ ...this.R.fk, follow: true }); }
+      clearTimeout(this.fkT); this.fkT = setTimeout(() => { if (this.R.camMode === 'fk') this.R.camMode = this.prevCam || settings.cam; this.R.setFK(null); }, 1900);
+    }
+  },
+  bindFkPad() {
+    if (this.fkBound) return; this.fkBound = true;
+    const box = $('#fk-box'), knob = $('#fk-knob'); let id = null, offX = 0, offY = 0;
+    const toPad = (cx, cy) => { const r = box.getBoundingClientRect(); return { x: clamp((cx - r.left) / r.width * 2 - 1, -1, 1), y: clamp(1 - (cy - r.top) / r.height, 0, 1) }; };
+    const knobPx = () => { const r = box.getBoundingClientRect(); return { x: r.left + (this.fkPad.x + 1) / 2 * r.width, y: r.top + (1 - this.fkPad.y) * r.height }; };
+    const set = e => { if (!this.fkPad) return; const P = toPad(e.clientX - offX, e.clientY - offY); this.fkPad.x = P.x; this.fkPad.y = P.y; knob.style.left = ((P.x + 1) / 2 * 100) + '%'; knob.style.top = ((1 - P.y) * 100) + '%'; };
+    const down = e => {
+      if (!this.fkPad || id != null) return; id = e.pointerId; e.preventDefault(); e.stopPropagation();
+      const k = knobPx(); const onKnob = e.target === knob || Math.hypot(e.clientX - k.x, e.clientY - k.y) < 20;
+      if (onKnob) { offX = e.clientX - k.x; offY = e.clientY - k.y; } else { offX = offY = 0; set(e); } // grab the knob where you pressed, or jump to the click
+      this.fkDrag = true; box.classList.add('drag');
+      try { box.setPointerCapture(id); } catch (_) {}
+    };
+    const move = e => { if (e.pointerId !== id) return; e.preventDefault(); set(e); };
+    const up = e => { if (e.pointerId !== id) return; id = null; this.fkDrag = false; box.classList.remove('drag'); };
+    box.addEventListener('pointerdown', down);
+    window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+  },
   hint(m) {
     const T = m.teams[this.local]; if (!T || !T.human) return '';
     const p = m.p[T.ctrl]; if (!p) return '';
     if (m.phase === 'restart' && m.restart && m.restart.taker === p) {
       const ty = m.restart.type;
       const L = a => this.input.label(a);
+      if (m.restart.fk) return '';
       return { kickoff: 'Kick off · ' + L('pass') + ' pass', throw: 'Throw in · ' + L('pass') + ' pass', corner: 'Corner · ' + L('lob') + ' cross · ' + L('pass') + ' short pass', goalkick: 'Goal kick', freekick: 'Free kick · ' + L('pass') + ' pass · ' + L('shoot') + ' shoot · ' + L('lob') + ' lob', penalty: 'Penalty · aim ' + L('up') + '/' + L('down') + ' · ' + L('shoot') + ' shoot' }[ty] || '';
     }
     if (m.phase !== 'play') return '';
@@ -3536,10 +4075,11 @@ const App = {
   showOffers(list, title, sub) {
     $('#of-title').textContent = title; $('#of-sub').textContent = sub;
     $('#of-list').innerHTML = list.map(o => { const t = TEAMS[o.club]; return `<div class="offer"><div class="club"><span class="chip" style="background:${t.shirt}"></span><div><h3>${esc(t.name)}${o.kind === 'academy' ? ' U18' : ''}</h3><div class="mute" style="font-size:14px">${esc(leagueOf(t.league).name)} · ${t.rating} OVR</div></div></div><div class="stat"><span class="mute">Contract</span><b>${o.years} yr${o.years > 1 ? 's' : ''}</b></div><div class="stat"><span class="mute">Wage</span><b>${o.kind === 'academy' ? 'Scholarship' : wageFmt(o.wage)}</b></div><div class="mute" style="font-size:13px;margin-top:4px">${o.kind === 'job' ? 'Board objective' : 'Contract goals'}</div>${o.goals.map(g => `<div class="goal"><span>${esc(g.label)}</span></div>`).join('')}<button class="btn pri" data-acc="${o.id}" style="margin-top:auto">Accept</button></div>`; }).join('');
-    $('#of-list').querySelectorAll('[data-acc]').forEach(b => b.onclick = () => { const o = list.find(x => x.id === b.dataset.acc); Career.accept(o); this.openHub(); });
+    $('#of-list').querySelectorAll('[data-acc]').forEach(b => b.onclick = () => { const o = list.find(x => x.id === b.dataset.acc); if (Career.c.type === 'player' && o.kind === 'pro') { this.negotiateContract(o, null); return; } Career.accept(o); this.openHub(); });
     this.show('offers');
   },
   openHub(tab) {
+    Career.applyMods();
     const c = Career.c; this.hubTab = tab || this.hubTab || (c.type === 'player' ? 'home' : 'table');
     const club = c.club ? teamById(Career.myTeamId()) : null;
     $('#hb-chip').style.background = club ? club.shirt : '#555';
@@ -3604,12 +4144,15 @@ const App = {
   },
   renderTabs() {
     const c = Career.c; const unread = c.inbox.filter(m => !m.read).length;
-    const tabs = c.type === 'player' ? [['home', 'Home'], ['table', 'Table'], ['fixtures', 'Fixtures'], ['europe', 'Europe'], ['inbox', 'Inbox' + (unread ? ' (' + unread + ')' : '')], ['career', 'Career'], ['leagues', 'Other leagues']]
-      : [['table', 'Table'], ['fixtures', 'Fixtures'], ['europe', 'Europe'], ['inbox', 'Inbox' + (unread ? ' (' + unread + ')' : '')], ['squad', 'Squad & tactics'], ['leagues', 'Other leagues']];
+    const tabs = c.type === 'player' ? [['home', 'Home'], ['calendar', 'Calendar'], ['table', 'Table'], ['fixtures', 'Fixtures'], ['europe', 'Europe'], ['inbox', 'Inbox' + (unread ? ' (' + unread + ')' : '')], ['career', 'Career'], ['leagues', 'Other leagues']]
+      : [['table', 'Table'], ['calendar', 'Calendar'], ['transfers', 'Transfers'], ['finances', 'Finances'], ['squad', 'Squad & tactics'], ['fixtures', 'Fixtures'], ['europe', 'Europe'], ['inbox', 'Inbox' + (unread ? ' (' + unread + ')' : '')], ['leagues', 'Other leagues']];
     $('#hb-tabs').innerHTML = tabs.map(([k, l]) => `<button data-t="${k}" class="${this.hubTab === k ? 'on' : ''}">${l}</button>`).join('');
     $('#hb-tabs').querySelectorAll('button').forEach(b => b.onclick = () => { this.hubTab = b.dataset.t; this.renderTabs(); });
     const box = $('#hb-tab'); const me = Career.myTeamId();
     const tableHTML = (rows, hl) => `<div class="scroll"><table><thead><tr><th>#</th><th>Club</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr></thead><tbody>${rows.map((r, i) => `<tr class="${r.id === hl ? 'me' : ''}"><td>${i + 1}</td><td>${esc(teamById(r.id)?.name || r.id)}</td><td>${r.p}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${r.gf - r.ga > 0 ? '+' : ''}${r.gf - r.ga}</td><td><b>${r.pts}</b></td></tr>`).join('')}</tbody></table></div>`;
+    if (this.hubTab === 'calendar') { this.renderCalendar(box); return; }
+    if (this.hubTab === 'transfers' && c.type === 'manager') { this.renderTransfers(box); return; }
+    if (this.hubTab === 'finances' && c.type === 'manager') { this.renderFinances(box); return; }
     if (this.hubTab === 'home' && c.type === 'player') {
       const P = c.player, d = Career.pdata(), tr = Career.ptraits();
       const names = { pac: 'PAC', sho: 'SHO', pas: 'PAS', dri: 'DRI', def: 'DEF', phy: 'PHY' };
@@ -3642,8 +4185,12 @@ const App = {
       box.innerHTML = `<div class="scroll"><table><thead><tr><th>MD</th><th>Opponent</th><th>Date</th><th></th><th>Result</th></tr></thead><tbody>${fx.map(f => { const home = f.h === me; const opp = teamById(home ? f.a : f.h); let res = '<span class="mute">–</span>'; if (f.hg != null) { const my = home ? f.hg : f.ag, op = home ? f.ag : f.hg; res = `<span class="res ${my > op ? 'w' : my < op ? 'l' : 'd'}">${my}-${op}</span>`; } return `<tr><td>${f.comp ? '<span class="pill" style="margin:0;background:' + EURO[f.comp].color + '">' + EURO[f.comp].short + (f.stage === 'G' ? '' : ' ' + f.stage) + '</span>' : f.md}</td><td>${esc(opp?.name || '')}</td><td>${fmtD(f.date)}</td><td>${home ? 'H' : 'A'}</td><td>${res}</td></tr>`; }).join('')}</tbody></table></div>`;
     } else if (this.hubTab === 'inbox') {
       c.inbox.forEach(m => m.read = true); Career.save();
-      box.innerHTML = c.inbox.length ? c.inbox.map(m => `<div class="msg"><div class="row" style="justify-content:space-between"><b>${esc(m.title)}</b><span class="mute" style="font-size:13px">${fmtD(m.date)}</span></div><div style="font-size:15px">${esc(m.body)}</div>${m.offer && m.status === 'open' ? `<div class="row" style="margin-top:8px"><button class="btn sm pri" data-ac="${m.id}">Accept</button><button class="btn sm" data-dc="${m.id}">Decline</button></div>` : m.offer ? `<div class="mute" style="font-size:13px;margin-top:4px">${esc(m.status)}</div>` : ''}</div>`).join('') : '<p class="mute">No messages.</p>';
-      box.querySelectorAll('[data-ac]').forEach(b => b.onclick = () => { const m = c.inbox.find(x => x.id === b.dataset.ac); Career.accept(m.offer); m.status = 'accepted'; c._sel = null; Career.save(); this.openHub('table'); toastLine('Contract signed!'); });
+      box.innerHTML = c.inbox.length ? c.inbox.map(m => `<div class="msg"><div class="row" style="justify-content:space-between"><b>${esc(m.title)}</b><span class="mute" style="font-size:13px">${fmtD(m.date)}</span></div><div style="font-size:15px">${esc(m.body)}</div>${m.offer && m.status === 'open' ? `<div class="row" style="margin-top:8px"><button class="btn sm pri" data-ac="${m.id}">Accept</button>${m.offer.kind === 'bid' || (c.type === 'player' && m.offer.kind === 'pro') ? `<button class="btn sm" data-ng="${m.id}">Negotiate</button>` : ''}<button class="btn sm" data-dc="${m.id}">Decline</button></div>` : m.offer ? `<div class="mute" style="font-size:13px;margin-top:4px">${esc(m.status)}</div>` : ''}</div>`).join('') : '<p class="mute">No messages.</p>';
+      box.querySelectorAll('[data-ng]').forEach(b => b.onclick = () => { const m = c.inbox.find(x => x.id === b.dataset.ng); if (m.offer.kind === 'bid') this.negotiateBid(m); else this.negotiateContract(m.offer, m); });
+      box.querySelectorAll('[data-ac]').forEach(b => b.onclick = () => { const m = c.inbox.find(x => x.id === b.dataset.ac);
+        if (m.offer.kind === 'bid') { const p = getSquad(c.club).find(x => x.id === m.offer.pid); if (!p) { m.status = 'expired'; this.renderTabs(); return; } if (!Career.window().open) { toastLine('The transfer window is closed'); return; } Career.completeSale(p, m.offer.buyer, m.offer.fee, m.offer.loan); m.status = 'accepted'; this.openHub('finances'); toastLine('Deal done: +' + moneyFmt(m.offer.fee)); return; }
+        if (c.type === 'player' && m.offer.kind === 'pro') { this.signPlayerContract(m.offer, { wage: m.offer.wage, years: m.offer.years }, m); return; }
+        Career.accept(m.offer); m.status = 'accepted'; c._sel = null; Career.save(); this.openHub('table'); toastLine('Contract signed!'); });
       box.querySelectorAll('[data-dc]').forEach(b => b.onclick = () => { const m = c.inbox.find(x => x.id === b.dataset.dc); m.status = 'declined'; Career.save(); this.renderTabs(); });
       $('#hb-tabs').querySelector('[data-t=inbox]').textContent = 'Inbox';
     } else if (this.hubTab === 'squad') {
@@ -3651,8 +4198,9 @@ const App = {
       const sq = getSquad(c.club); const xi = pickLineup(sq, c.formation); const ids = new Set(xi.map(p => p.id));
       box.innerHTML = `<label>Formation</label><div class="seg" id="sq-f">${Object.keys(FORMATIONS).map(f => `<button data-v="${f}" class="${f === c.formation ? 'on' : ''}">${f}</button>`).join('')}</div>
         <label>Mentality</label><div class="seg" id="sq-m">${[[-1, 'Defensive'], [0, 'Balanced'], [1, 'Attacking']].map(([v, l]) => `<button data-v="${v}" class="${v === c.mentality ? 'on' : ''}">${l}</button>`).join('')}</div>
-        <h3 style="margin:14px 0 6px">Starting XI</h3><div class="scroll"><table><thead><tr><th>Pos</th><th>Player</th><th>No</th><th>OVR</th></tr></thead><tbody>${xi.map(p => `<tr><td>${p.slot}</td><td>${esc(p.name)} <span class="mute">${p.pos !== p.slot ? '(' + p.pos + ')' : ''}</span></td><td>${p.num}</td><td><b>${p.ovr}</b></td></tr>`).join('')}</tbody></table></div>
-        <h3 style="margin:14px 0 6px">Bench</h3><div class="scroll"><table><tbody>${sq.filter(p => !ids.has(p.id)).map(p => `<tr><td>${p.pos}</td><td>${esc(p.name)}</td><td>${p.num}</td><td>${p.ovr}</td></tr>`).join('')}</tbody></table></div>`;
+        <h3 style="margin:14px 0 6px">Starting XI</h3><div class="scroll"><table><thead><tr><th>Pos</th><th>Player</th><th>OVR</th><th>Value</th><th>Wage</th><th>Transfer status</th></tr></thead><tbody>${xi.map(p => this.sqRow(p, p.slot)).join('')}</tbody></table></div>
+        <h3 style="margin:14px 0 6px">Bench</h3><div class="scroll"><table><tbody>${sq.filter(p => !ids.has(p.id)).map(p => this.sqRow(p, p.pos)).join('')}</tbody></table></div>`;
+      box.querySelectorAll('[data-ls]').forEach(sel => sel.onchange = () => { c.listed = c.listed || {}; if (sel.value) c.listed[sel.dataset.ls] = sel.value; else delete c.listed[sel.dataset.ls]; Career.save(); toastLine(sel.value ? 'Listed — clubs will make offers while the window is open' : 'Removed from the list'); });
       box.querySelectorAll('#sq-f button').forEach(b => b.onclick = () => { c.formation = b.dataset.v; Career.save(); this.renderTabs(); this.renderNext(); });
       box.querySelectorAll('#sq-m button').forEach(b => b.onclick = () => { c.mentality = +b.dataset.v; Career.save(); this.renderTabs(); this.renderNext(); });
     } else if (this.hubTab === 'career') {
@@ -3663,6 +4211,7 @@ const App = {
     }
   },
   playCareerMatch(sel) {
+    Career.applyMods();
     const c = Career.c, fx = Career.nextFixture(); const side = fx.home ? 0 : 1;
     const myId = Career.myTeamId(); const oppId = fx.opp;
     const mySq = getSquad(myId), oppSq = getSquad(oppId);
@@ -3715,6 +4264,95 @@ const App = {
     $('#lc-x').onclick = closeOverlay;
     $('#lc-go').onclick = () => { try { Career.fromCode($('#lc').value); closeOverlay(); this.openHub(); } catch (e) { toastLine('That code could not be read'); } };
   },
+  // ---------- transfers ----------
+  approach(p, from) {
+    const c = Career.c; if (!Career.window().open) { toastLine(Career.window().label); return; }
+    if (c.blocked && c.blocked[p.id] > c.date) { toastLine(TEAMS[from].name + ' will not talk to you about him again yet'); return; }
+    const ask = Career.askPrice(p, from, false);
+    Neg.open({ mode: 'buy', p, from, value: playerValue(p), ask, loanOk: !Career.inXI(p, from), opening: (Career.inXI(p, from) ? 'He is an important player for us. ' : '') + 'We value him at around ' + moneyFmt(ask.ask * (0.95 + Math.random() * 0.1)) + '.',
+      onClose: () => { c.blocked = c.blocked || {}; c.blocked[p.id] = c.date + 7 * DAY; Career.save(); },
+      onDone: res => { Career.completeSigning(p, from, res.fee, res.wage, res.years, res.loan); const sc = c.scenes[c.scenes.length - 1]; this.watch([sc], () => this.openHub('squad')); } });
+  },
+  negotiateBid(m) {
+    const c = Career.c; const o = m.offer; const p = getSquad(c.club).find(x => x.id === o.pid); if (!p) return;
+    if (!Career.window().open) { toastLine('The transfer window is closed'); return; }
+    Neg.open({ mode: 'sell', p, buyer: o.buyer, fee: o.fee, max: o.max, value: playerValue(p) * (o.loan ? 0.15 : 1), loan: o.loan, opening: TEAMS[o.buyer].name + ' are offering ' + moneyFmt(o.fee) + (o.loan ? ' to take him on loan.' : '. What would it take?'),
+      onClose: () => { m.status = 'talks collapsed'; Career.save(); this.renderTabs(); },
+      onDone: res => { Career.completeSale(p, o.buyer, res.fee, o.loan); m.status = 'accepted'; this.openHub('finances'); toastLine('Deal done: +' + moneyFmt(res.fee)); } });
+  },
+  negotiateContract(o, m) {
+    const c = Career.c; const P = c.player;
+    Neg.open({ mode: 'contract', club: o.club, p: { name: P.name, pos: P.pos, age: P.age, ovr: Career.povr() }, baseWage: o.wage, openWage: o.wage, maxWage: Math.round(o.wage * (1.12 + Math.random() * 0.14)), years: o.years,
+      opening: "We're offering " + o.wage + 'k a week over ' + o.years + ' year' + (o.years > 1 ? 's' : '') + '. We think it is a fair deal.',
+      onClose: () => {}, onDone: res => this.signPlayerContract(o, res, m) });
+  },
+  signPlayerContract(o, res, m) {
+    const c = Career.c; const prev = c.club; const wasAcad = c.academy;
+    Career.accept({ ...o, wage: res.wage, years: res.years }); if (m) m.status = 'accepted'; c._sel = null;
+    if (prev !== o.club || wasAcad) { Career.addScene({ type: 'signing', pid: 'ME', club: o.club, from: prev, name: c.player.name, pos: c.player.pos, num: c.player.num, fee: prev && prev !== o.club ? playerValue({ ovr: Career.povr(), age: c.player.age }) : 0, wage: res.wage, years: res.years, loan: false, year: c.year, first: wasAcad && prev === o.club, auto: true }); Career.save(); this.watch([c.scenes[c.scenes.length - 1]], () => this.openHub('home')); }
+    else { Career.save(); this.openHub('home'); toastLine('Contract signed!'); }
+  },
+  sqRow(p, slot) { const c = Career.c; const st = (c.listed || {})[p.id] || ''; const loanIn = (c.moves || []).some(m => m.pid === p.id && m.to === c.club && m.type === 'loan'); return `<tr><td>${slot}</td><td>${esc(p.name)} <span class="mute">${p.pos !== slot ? '(' + p.pos + ') ' : ''}${p.age}y</span></td><td><b>${p.ovr}</b></td><td>${moneyFmt(playerValue(p))}</td><td>${Career.wageOf(p)}k</td><td>${loanIn ? '<span class="mute">On loan</span>' : `<select data-ls="${p.id}" style="min-height:32px;padding:4px 6px;font-size:13px"><option value="">Not listed</option><option value="sale" ${st === 'sale' ? 'selected' : ''}>For sale</option><option value="loan" ${st === 'loan' ? 'selected' : ''}>Loan out</option></select>`}</td></tr>`; },
+  renderTransfers(box) {
+    const c = Career.c; const W = Career.window(); const f = this.tf || (this.tf = { pos: '', max: Math.floor(c.fin.budget), min: 0, q: '' });
+    const res = Career.market({ pos: f.pos || null, max: f.max || null, min: f.min || null, q: f.q || null });
+    const bids = c.inbox.filter(m => m.offer && m.offer.kind === 'bid' && m.status === 'open');
+    const listed = Object.entries(c.listed || {}).map(([pid, t]) => ({ p: getSquad(c.club).find(x => x.id === pid), t })).filter(x => x.p);
+    box.innerHTML = `<div class="row" style="justify-content:space-between"><div><b class="${W.open ? 'w' : 'l'}">${esc(W.label)}</b></div><div>Budget <b>${moneyFmt(c.fin.budget)}</b> · Wage room <b>${Math.max(0, Career.wageRoom())}k/wk</b></div></div>
+      ${bids.length ? `<h3 style="margin:12px 0 6px">Offers for your players</h3>${bids.map(m => `<div class="cutitem" style="margin-bottom:6px"><div><b>${esc(m.title)}</b><small>${esc(m.body)}</small></div><div class="row"><button class="btn sm pri" data-bid="${m.id}">Accept</button><button class="btn sm" data-bng="${m.id}">Negotiate</button><button class="btn sm" data-brj="${m.id}">Reject</button></div></div>`).join('')}` : ''}
+      ${listed.length ? `<p class="mute" style="font-size:14px">Listed: ${listed.map(x => esc(x.p.name) + ' (' + (x.t === 'loan' ? 'loan' : 'sale') + ')').join(', ')} — clubs make offers after matches while the window is open.</p>` : ''}
+      <h3 style="margin:12px 0 6px">Search players</h3>
+      <div class="tfil"><select id="tf-pos"><option value="">All positions</option>${['GK', 'DEF', 'MID', 'FWD', 'ST', 'LW', 'RW', 'CAM', 'CM', 'CDM', 'CB', 'LB', 'RB'].map(x => `<option ${f.pos === x ? 'selected' : ''}>${x}</option>`).join('')}</select><input id="tf-max" type="number" min="0" step="1" value="${f.max}" placeholder="Max value €m"><input id="tf-min" type="number" min="0" max="99" value="${f.min || ''}" placeholder="Min OVR"><input id="tf-q" value="${esc(f.q)}" placeholder="Name"><button class="btn sm" id="tf-go">Search</button></div>
+      <div class="scroll"><table><thead><tr><th>Pos</th><th>Player</th><th>Age</th><th>OVR</th><th>Club</th><th>Value</th><th></th></tr></thead><tbody>${res.map((x, i) => `<tr><td>${x.p.pos}</td><td>${esc(x.p.name)}</td><td>${x.p.age}</td><td><b>${x.p.ovr}</b></td><td>${esc(TEAMS[x.club]?.short || '')}</td><td>${moneyFmt(x.value)}</td><td><button class="btn sm" data-ap="${i}" ${W.open ? '' : 'disabled'}>Approach</button></td></tr>`).join('') || '<tr><td></td><td class="mute">No players match</td></tr>'}</tbody></table></div>`;
+    const go = () => { f.pos = $('#tf-pos').value; f.max = +$('#tf-max').value || 0; f.min = +$('#tf-min').value || 0; f.q = $('#tf-q').value.trim(); this.renderTabs(); };
+    $('#tf-go').onclick = go; $('#tf-q').onkeydown = e => { if (e.key === 'Enter') go(); };
+    box.querySelectorAll('[data-ap]').forEach(b => b.onclick = () => { const x = res[+b.dataset.ap]; this.approach(x.p, x.club); });
+    box.querySelectorAll('[data-bid]').forEach(b => b.onclick = () => { const m = c.inbox.find(x => x.id === b.dataset.bid); const p = getSquad(c.club).find(x => x.id === m.offer.pid); if (!p) return; Career.completeSale(p, m.offer.buyer, m.offer.fee, m.offer.loan); m.status = 'accepted'; this.openHub('transfers'); toastLine('Deal done: +' + moneyFmt(m.offer.fee)); });
+    box.querySelectorAll('[data-bng]').forEach(b => b.onclick = () => this.negotiateBid(c.inbox.find(x => x.id === b.dataset.bng)));
+    box.querySelectorAll('[data-brj]').forEach(b => b.onclick = () => { const m = c.inbox.find(x => x.id === b.dataset.brj); m.status = 'rejected'; Career.save(); this.renderTabs(); });
+  },
+  renderFinances(box) {
+    const c = Career.c; const F = c.fin; const bill = Career.wageBill(c.club); const pct = Math.min(100, Math.round(bill / F.wageBudget * 100));
+    box.innerHTML = `<div class="grid2"><div class="offer"><span class="mute">Transfer budget</span><span class="big">${moneyFmt(F.budget)}</span><span class="mute" style="font-size:13px">${esc(Career.window().label)}</span></div>
+      <div class="offer"><span class="mute">Wages</span><span class="big" style="font-size:32px">${bill}k <span class="mute" style="font-size:18px">/ ${F.wageBudget}k per week</span></span><div class="prog"><i style="width:${pct}%;${pct > 95 ? 'background:var(--bad)' : ''}"></i></div><span class="mute" style="font-size:13px">Room for ${Math.max(0, F.wageBudget - bill)}k/wk of new wages</span></div></div>
+      <p class="mute" style="font-size:14px">Income comes from selling and loaning out players, league prize money at the end of the season and European prize money (participation, group wins and draws, and each knockout round reached).</p>
+      <h3 style="margin:10px 0 6px">Transactions</h3><div class="scroll"><table><thead><tr><th></th><th>Item</th><th>Date</th><th>Amount</th></tr></thead><tbody>${F.ledger.map(l => `<tr><td></td><td>${esc(l.text)}</td><td>${fmtD(l.date, false)}</td><td class="${l.amt > 0 ? 'w' : l.amt < 0 ? 'l' : ''}"><b>${l.amt ? (l.amt > 0 ? '+' : '−') + moneyFmt(Math.abs(l.amt)) : ''}</b></td></tr>`).join('')}</tbody></table></div>`;
+  },
+  // ---------- calendar ----------
+  renderCalendar(box) {
+    const c = Career.c; const cd = new Date(c.date);
+    const cm = this.calMonth || (this.calMonth = { y: cd.getUTCFullYear(), m: cd.getUTCMonth() });
+    const first = Date.UTC(cm.y, cm.m, 1, 12); const startDow = (new Date(first).getUTCDay() + 6) % 7; const days = new Date(Date.UTC(cm.y, cm.m + 1, 0)).getUTCDate();
+    const fx = c.club ? Career.myFixtures() : [];
+    const dayKey = t => { const d = new Date(t); return d.getUTCFullYear() + '-' + d.getUTCMonth() + '-' + d.getUTCDate(); };
+    const byDay = {}; for (const f of fx) (byDay[dayKey(f.date)] = byDay[dayKey(f.date)] || []).push(f);
+    const me = Career.myTeamId(); const today = dayKey(c.date);
+    const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    let cells = ''; for (let i = 0; i < startDow; i++) cells += '<div class="cd empty"></div>';
+    for (let d = 1; d <= days; d++) {
+      const t = Date.UTC(cm.y, cm.m, d, 12); const k = dayKey(t); const fs = byDay[k] || []; const past = t < c.date - DAY / 2;
+      const win = c.type === 'manager' && Career.window(t).open;
+      cells += `<button class="cd ${k === today ? 'today' : ''} ${past ? 'past' : ''} ${win ? 'win' : ''} ${this.calSel === t ? 'sel' : ''}" data-d="${t}"><span class="dn">${d}</span>${fs.map(f => { const home = f.h === me; const opp = teamById(home ? f.a : f.h); let r = ''; if (f.hg != null) { const my = home ? f.hg : f.ag, op = home ? f.ag : f.hg; r = ` <b class="${my > op ? 'w' : my < op ? 'l' : 'd'}">${my}-${op}</b>`; } return `<span class="cf" style="border-color:${f.comp ? EURO[f.comp].color : '#2fa84f'}">${home ? '' : '@'}${esc(opp?.short || '')}${r}</span>`; }).join('')}</button>`;
+    }
+    const sel = this.calSel; const selFx = sel ? fx.filter(f => f.hg == null && f.date < sel - DAY / 2 && f.date >= c.date - DAY) : [];
+    box.innerHTML = `<div class="row" style="justify-content:space-between;margin-bottom:8px"><button class="btn sm" id="cal-p">‹</button><h3>${MON[cm.m]} ${cm.y}</h3><button class="btn sm" id="cal-n">›</button></div>
+      <div class="cal"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>${cells}</div>
+      <div class="row mute" style="font-size:13px;margin-top:8px;gap:14px"><span><i class="lg" style="background:#2fa84f"></i>League</span><span><i class="lg" style="background:${EURO.ucl.color}"></i>Champions League</span><span><i class="lg" style="background:${EURO.uel.color}"></i>Europa League</span>${c.type === 'manager' ? '<span><i class="lg" style="background:rgba(255,210,63,.35)"></i>Transfer window</span>' : ''}</div>
+      <div id="cal-det" style="margin-top:12px">${sel ? (sel > c.date ? `<div class="offer"><b>${fmtD(sel)}</b><span class="mute">${selFx.length ? selFx.length + ' match' + (selFx.length > 1 ? 'es' : '') + ' will be simulated before this date.' : 'No matches before this date — time will pass.'} Matches on the day itself are left for you to play.</span><button class="btn pri" id="cal-sim" style="margin-top:6px">Simulate to ${fmtD(sel, false)}</button></div>` : `<p class="mute">${fmtD(sel)} is in the past.</p>`) : '<p class="mute">Pick a date to simulate up to it.</p>'}</div>`;
+    $('#cal-p').onclick = () => { cm.m--; if (cm.m < 0) { cm.m = 11; cm.y--; } this.renderTabs(); };
+    $('#cal-n').onclick = () => { cm.m++; if (cm.m > 11) { cm.m = 0; cm.y++; } this.renderTabs(); };
+    box.querySelectorAll('.cd[data-d]').forEach(b => b.onclick = () => { this.calSel = +b.dataset.d; this.renderTabs(); });
+    if ($('#cal-sim')) $('#cal-sim').onclick = () => this.simToDate(sel - DAY / 2);
+  },
+  simToDate(t) {
+    overlay('<h3>Simulating…</h3><p class="mute">Playing out the matches.</p>');
+    setTimeout(() => {
+      const r = Career.simTo(t); this.calSel = null; const c = Career.c; const d = new Date(c.date); this.calMonth = { y: d.getUTCFullYear(), m: d.getUTCMonth() };
+      const imp = r.notes.flatMap(n => n.notes || []).filter(x => !/^Your overall rose/.test(x));
+      overlay(`<h3>Simulation complete</h3><p class="mute">${r.played} match${r.played === 1 ? '' : 'es'} played · now ${fmtD(c.date)}</p>${r.notes.length ? `<div class="scroll" style="max-height:38vh"><table><tbody>${r.notes.map(n => `<tr><td><span class="res ${n.res}">${n.res.toUpperCase()}</span></td><td>${esc(n.text)}</td><td>${fmtD(n.date, false)}</td></tr>`).join('')}</tbody></table></div>` : ''}${imp.length ? `<div style="margin-top:10px">${imp.slice(0, 12).map(x => `<div class="msg" style="padding:5px 0">${esc(x)}</div>`).join('')}</div>` : ''}<div class="row end" style="margin-top:14px"><button class="btn pri" id="sm-ok">Continue</button></div>`);
+      $('#sm-ok').onclick = () => { closeOverlay(); const un = (c.scenes || []).filter(x => !x.seen && x.auto && !x.prompted); if (un.length) { un.forEach(x => x.prompted = true); Career.save(); this.watch(un, () => this.openHub('calendar')); } else this.openHub('calendar'); };
+    }, 50);
+  },
   openCuts() {
     const body = $('#cuts-body'); const groups = [];
     const t = Career.activeType(); let c = null; try { c = t ? Career.load(t) : null; } catch (e) { c = null; }
@@ -3727,20 +4365,22 @@ const App = {
   },
   // ============ ONLINE ============
   async mpScreen(state, code) {
+    setSquadMods(null);
     const body = $('#mp-body');
     if (state === 'home') {
       body.innerHTML = '<p class="mute">Connecting…</p>';
-      const room = await Net.ready;
-      if (!room) { body.innerHTML = `<p>Online play isn’t available in this view.</p><p class="mute">It works when this page is open on claude.ai while you’re signed in. Share the page with your friend from its menu on claude.ai (they need to be signed in too), then one of you hosts and the other joins with the code. Public links can’t join live matches.</p><div class="row end"><button class="btn" data-x>Back</button></div>`; body.querySelector('[data-x]').onclick = () => this.show('menu'); return; }
+      const ok = await Net.ready;
+      $('#mp .head .mute').textContent = Net.mode === 'peer' ? 'Play a friend live. Create a code and send it (or the invite link) — they open this same game link and join. Connects browser-to-browser.' : 'Play a friend live. They open this same page on claude.ai (signed in, shared with them) and enter your code.';
+      if (!ok) { body.innerHTML = `<p>Online play couldn’t start.</p><p class="mute">The online module didn’t load. Check your internet connection and reload. On GitHub, upload <b>peerjs.min.js</b> next to index.html (or make sure unpkg.com isn’t blocked).</p><div class="row end"><button class="btn" data-x>Back</button></div>`; body.querySelector('[data-x]').onclick = () => this.show('menu'); return; }
       body.innerHTML = `<div class="grid2"><div class="offer"><h3>Host</h3><label for="mh-t">Your team</label>${teamSelect('mh-t', this.randTeam())}<button class="btn pri" id="mh-go" style="margin-top:10px">Create match code</button></div>
         <div class="offer"><h3>Join</h3><label for="mj-c">Match code</label><input id="mj-c" maxlength="5" placeholder="ABCDE" style="text-transform:uppercase" value="${esc(code || '')}"><label for="mj-t">Your team</label>${teamSelect('mj-t', this.randTeam())}<button class="btn pri" id="mj-go" style="margin-top:10px">Join match</button></div></div>`;
-      $('#mh-go').onclick = async () => { try { const c = await Net.host($('#mh-t').value, settings.half); this.mpLobbyHost(); } catch (e) { toastLine('Could not create a room — try again'); } };
-      $('#mj-go').onclick = async () => { const c = ($('#mj-c').value || '').trim().toUpperCase(); if (!/^[A-Z0-9]{5}$/.test(c)) { toastLine('Enter the 5-character code'); return; } try { await Net.join(c, $('#mj-t').value); this.mpLobbyGuest(); } catch (e) { toastLine('Could not join that room'); } };
+      $('#mh-go').onclick = async () => { const b = $('#mh-go'); b.disabled = true; b.textContent = 'Creating…'; try { await Net.host($('#mh-t').value, settings.half); this.mpLobbyHost(); } catch (e) { Net.leave(); b.disabled = false; b.textContent = 'Create match code'; toastLine('Could not reach the matchmaking server — try again'); } };
+      $('#mj-go').onclick = async () => { const c = ($('#mj-c').value || '').trim().toUpperCase(); if (!/^[A-Z0-9]{5}$/.test(c)) { toastLine('Enter the 5-character code'); return; } const b = $('#mj-go'); b.disabled = true; b.textContent = 'Joining…'; try { await Net.join(c, $('#mj-t').value); this.mpLobbyGuest(); } catch (e) { Net.leave(); b.disabled = false; b.textContent = 'Join match'; toastLine(e && e.type === 'peer-unavailable' ? 'No match found with that code' : 'Could not connect — check the code and try again'); } };
     }
     if (state === 'join') { await this.mpScreen('home', code); }
   },
   mpLobbyHost() {
-    const body = $('#mp-body'); const link = ARTIFACT_URL.startsWith('https://') ? ARTIFACT_URL + '#join-' + Net.code : '';
+    const body = $('#mp-body'); const base = Net.inviteBase(); const link = base ? base + '#join-' + Net.code : '';
     body.innerHTML = `<p class="mute" style="text-align:center">Share this code</p><div class="code">${esc(Net.code)}</div>${link ? `<label>Invite link</label><div class="row"><input id="ml" readonly value="${esc(link)}" style="flex:1"><button class="btn sm" id="ml-c">Copy</button></div>` : ''}<div class="row" style="margin-top:8px"><button class="btn sm" id="mc-c">Copy code</button></div>
       <div class="offer" style="margin-top:14px"><div class="row" style="justify-content:space-between"><div><b>${esc(TEAMS[Net.me.t].name)}</b> <span class="mute">(you)</span></div><span class="mute">vs</span><div id="ml-opp" class="mute">Waiting for your friend…</div></div></div>
       <div class="row end" style="margin-top:14px"><button class="btn" id="ml-x">Cancel</button><button class="btn pri" id="ml-go" disabled>Start match</button></div>`;
@@ -3820,7 +4460,7 @@ const App = {
   },
 };
 
-window.__APP=App;
+window.__APP=App; window.__C=Career; window.__N=Neg;
 function boot(){ if(!window.THREE){ document.getElementById('loading').textContent='Could not load 3D engine'; return; } try{ App.init(); }catch(e){ console.error(e); document.getElementById('loading').textContent='Error: '+e.message; } }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
