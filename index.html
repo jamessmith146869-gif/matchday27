@@ -1869,6 +1869,36 @@ class Match {
     for (const p of this.p) p.stam = Math.min(1, p.stam + 0.35);
     this.setupKickoff(1);
   }
+  // Simulate the rest of a match. The prediction comes from the two teams' overalls; what has
+  // happened so far (score, shots, possession) only nudges it, and only really counts after 45 minutes.
+  simulateRest() {
+    const m = this; const T = m.teams; const played = clamp(m.clock, 0, 90); const left = 90 - played;
+    const ovr = t => { const on = m.p.filter(p => p.team === t && !p.sentOff && !p.off); return on.reduce((a, p) => a + (p.d.ovr || 60), 0) / Math.max(1, on.length) + (T[t].skill || 0) + (RATING_ADJ[T[t].info.id] || 0) - (11 - on.length) * 3.5; };
+    const base = ovr(0) - ovr(1); // home team rating edge
+    // how much the match so far counts: a little in the first half, much more after it
+    const w = played < 45 ? 0.12 * played / 45 : 0.12 + 0.55 * (played - 45) / 45;
+    const S0 = T[0].stats, S1 = T[1].stats; const sh = (S0.shots - S1.shots) / (S0.shots + S1.shots + 4); const so = (S0.sot - S1.sot) / (S0.sot + S1.sot + 3);
+    const pt = (S0.poss || 0) + (S1.poss || 0); const po = pt > 0 ? S0.poss / pt - 0.5 : 0;
+    const form = sh * 8 + so * 6 + po * 10; // in-match dominance, in rating points
+    const diff = base + w * form;
+    const f = left / 90; let lh = 1.38 * Math.exp(diff * 0.05) * 1.12 * f, la = 1.38 * Math.exp(-diff * 0.05) * 0.9 * f;
+    // game state: a trailing side pushes and a leading side sits back (mostly matters late on)
+    const gd = T[0].score - T[1].score; if (gd !== 0) { const k = Math.min(1, w * 1.4) * Math.min(2, Math.abs(gd)); const up = 1 + 0.16 * k, dn = 1 - 0.12 * k; if (gd > 0) { lh *= dn; la *= up; } else { lh *= up; la *= dn; } }
+    const add = [poisson(Math.random, lh), poisson(Math.random, la)];
+    // give the simulated goals scorers, assists and minutes so the summary and player ratings make sense
+    const wPos = p => ({ FWD: 5, MID: 2.4, DEF: 0.7, GK: 0 }[POS_GROUP[p.d.pos]] ?? 1) * Math.pow((p.d.sho || 60) / 70, 2);
+    const pickW = (arr, fw) => { const tot = arr.reduce((a, p) => a + fw(p), 0); let r = Math.random() * tot; for (const p of arr) { r -= fw(p); if (r <= 0) return p; } return arr[0]; };
+    const mins = [];
+    [0, 1].forEach(t => { for (let i = 0; i < add[t]; i++) mins.push({ t, min: Math.min(90, Math.ceil(played + 0.5 + Math.random() * Math.max(0.5, left - 0.5))) }); });
+    mins.sort((a, b) => a.min - b.min);
+    for (const g of mins) {
+      const on = m.p.filter(p => p.team === g.t && !p.sentOff && !p.off); if (!on.length) continue;
+      const sc = pickW(on, wPos); const as = Math.random() < 0.72 ? pickW(on.filter(p => p !== sc && !p.gk), p => Math.pow((p.d.pas || 60) / 65, 2)) : null;
+      sc.st.g++; if (as) as.st.a = (as.st.a || 0) + 1; T[g.t].score++; T[g.t].stats.shots++; T[g.t].stats.sot++;
+      m.log.push({ team: g.t, name: sc.name, pid: sc.d.id, own: false, min: String(g.min), assist: as ? as.name : null, aid: as?.d.id });
+    }
+    m.clock = 90; m.phase = 'fulltime'; m.finish();
+  }
   finish() {
     // compute ratings
     for (const p of this.p) p.rating = this.rateP(p);
@@ -5113,8 +5143,8 @@ const App = {
   },
   toMenu() { HUD.show(false); this.input.enabled = false; this.guest = null; this.cfg = null; this.ftShown = false; Net.leave(); this.startDemo(); this.show('menu'); this.sfx.crowd(0.05); },
   simRest() {
-    const m = this.m; const [h, a] = simScore(m.teams[0].info.id, m.teams[1].info.id, Math.random, Math.max(0, 90 - m.clock), [m.teams[0].score, m.teams[1].score]);
-    m.teams[0].score = h; m.teams[1].score = a; m.phase = 'fulltime'; m.finish();
+    const m = this.m; m.simulateRest();
+
     closeOverlay(); this.paused = false; this.ftShown = true; this.ftAt = performance.now(); this.endMatch(m, true);
   },
   endMatch(m, simmed) {
