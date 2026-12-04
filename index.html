@@ -181,6 +181,7 @@ tr.me td{background:rgba(255,210,63,.13);font-weight:600}
 .cutitem b{font-family:var(--h);font-size:18px;text-transform:uppercase;display:block;line-height:1.1}
 .cutitem small{color:var(--mute)}
 .new{background:var(--acc);color:#141100;font-size:11px;font-weight:700;border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:middle}
+.lt td,.lt th{text-align:left}.lt td:nth-child(n+4),.lt th:nth-child(n+4){text-align:center}
 .cdot{display:inline-block;width:14px;height:14px;border-radius:50%;border:3px solid;margin-right:8px;vertical-align:-2px}
 .psb{display:inline-block;font-size:14px;margin-left:2px;cursor:help}.psl{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px;margin-top:8px}.psl button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:inherit;font:inherit;cursor:pointer}.psl button.on{border-color:var(--acc);background:rgba(255,210,63,.12)}.psl button.lock{opacity:.5}.psl small{font-size:12px;color:var(--mute)}
 .tfil{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:8px}
@@ -197,6 +198,7 @@ tr.me td{background:rgba(255,210,63,.13);font-weight:600}
 .cd .dn{font-family:var(--h);font-weight:700;font-size:14px}
 .cf{display:block;border-left:3px solid #2fa84f;padding-left:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(0,0,0,.25);border-radius:2px}
 .lg{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:middle}
+#replay{position:fixed;inset:0;z-index:30;cursor:pointer;box-shadow:inset 0 0 160px rgba(0,0,0,.55)}#replay .rp-tag{position:absolute;top:22px;left:22px;display:flex;gap:10px;align-items:center}#replay .rp-tag b{font:800 22px var(--h);letter-spacing:.14em;background:var(--acc);color:#141100;padding:6px 14px;border-radius:4px;transform:skewX(-10deg)}#replay .rc-skip{position:absolute;right:20px;bottom:18px;font:600 13px var(--h);text-transform:uppercase;opacity:.75}
 #refcam{position:fixed;inset:0;z-index:30;pointer-events:auto;cursor:pointer}#refcam .lb{position:absolute;left:0;right:0;height:9vh;background:#000}#refcam .lb.t{top:0}#refcam .lb.b{bottom:0}
 #refcam .rc-tag{position:absolute;top:calc(9vh + 14px);left:22px;font:700 14px var(--h);letter-spacing:.12em;color:#ff4d4d;text-shadow:0 1px 4px #000;animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:.35}}
 #refcam .rc-card{position:absolute;left:50%;bottom:calc(9vh + 22px);transform:translateX(-50%);text-align:center;background:rgba(8,10,12,.78);border-left:6px solid #fff;padding:10px 26px;border-radius:6px}#refcam .rc-card b{display:block;font:800 clamp(24px,3.4vw,40px)/1.05 var(--h);text-transform:uppercase}#refcam .rc-card span{font-size:16px;color:#cfd6dc}
@@ -367,6 +369,8 @@ tr.me td{background:rgba(255,210,63,.13);font-weight:600}
   <label>Camera</label><div class="seg" id="st-cam"></div>
   <label>Player career camera (when you control one player)</label><div class="seg" id="st-pcam"></div>
   <label>Referee cam on fouls, cards and injuries</label><div class="seg" id="st-ref"></div>
+  <label>Slow-motion goal replays</label><div class="seg" id="st-rep"></div>
+  <label for="st-turn">Online relay (optional) — paste a free Metered TURN credentials URL or an iceServers JSON array. Only needed if online matches will not connect across different networks.</label><input id="st-turn" placeholder="https://yourapp.metered.live/api/v1/turn/credentials?apiKey=…" autocomplete="off">
   <label>Graphics</label><div class="seg" id="st-q"></div>
   <label>Sound</label><div class="seg" id="st-snd"></div>
   <div class="row" style="justify-content:space-between;margin:22px 0 6px"><h3>Controls</h3><button class="btn sm" id="st-kreset">Reset to default</button></div>
@@ -382,6 +386,7 @@ tr.me td{background:rgba(255,210,63,.13);font-weight:600}
 </div></div>
 <div id="cut" class="hidden"></div>
 <div id="neg" class="hidden"></div>
+<div id="replay" class="hidden"><div class="rp-tag"><b>REPLAY</b></div><div class="rc-skip">Click to skip</div></div>
 <div id="refcam" class="hidden"><i class="lb t"></i><i class="lb b"></i><div class="rc-tag">● REFEREE CAM</div><div class="rc-card"><b id="rc-title"></b><span id="rc-sub"></span></div><div class="rc-skip">Click to skip</div></div>
 
 <!-- overlays -->
@@ -631,8 +636,20 @@ function assignStyles(p) {
   const w = k => Math.min(...Object.entries(PLAYSTYLES[k].req).map(([s, v]) => (p[s] || 0) - v)) + (fit[k] || -3) + q() * 7;
   return ok.map(k => [k, w(k)]).sort((a, b) => b[1] - a[1]).slice(0, n).map(x => x[0]);
 }
+// a youth prospect. q 0..1 = how good the intake is (club reputation, scouting)
+const YOUTH_POS = ['GK', 'CB', 'CB', 'LB', 'RB', 'CDM', 'CM', 'CM', 'CAM', 'LW', 'RW', 'ST', 'ST'];
+function makeProspect(seed, q, pos) {
+  buildAllSquads(); const r = rngFrom('pros' + seed); pos = pos || pick(r, YOUTH_POS);
+  const nat = pick(r, LEAGUES).nat; const nm = makeName(r, nat);
+  const age = 15 + Math.floor(r() * 3);
+  const pot = clamp(Math.round(50 + q * 28 + (r() + r() - 1) * 10 + (r() < 0.06 ? 8 : 0)), 48, 94);
+  const ovr = clamp(Math.round(pot - 16 - (17 - age) * 3 - r() * 8 + q * 2), 38, 74);
+  const at = attrsFor(pos, ovr, r, null, 'Y' + seed);
+  const p = { id: 'Y' + seed, name: nm.first + ' ' + nm.last, short: nm.last, pos, ovr, age, num: 0, pot, sm: 1 + Math.floor(r() * 3), youth: true, ...at };
+  p.traits = assignStyles(p); return p;
+}
 // hidden potential: young players can grow
-function playerPot(p) { if (p.pot) return p.pot; const q = rngFrom('pot' + p.id); const age = p.age || 25; const g = age <= 19 ? 8 + q() * 12 : age <= 21 ? 5 + q() * 10 : age <= 24 ? 2 + q() * 6 : age <= 27 ? q() * 2 : 0; return Math.min(95, Math.round(p.ovr + g)); }
+function playerPot(p) { if (p.pot) return p.pot; if (EXTRA_PLAYERS[p.id] && EXTRA_PLAYERS[p.id].pot) return EXTRA_PLAYERS[p.id].pot; const q = rngFrom('pot' + p.id); const age = p.age || 25; const g = age <= 19 ? 8 + q() * 12 : age <= 21 ? 5 + q() * 10 : age <= 24 ? 2 + q() * 6 : age <= 27 ? q() * 2 : 0; return Math.min(95, Math.round(p.ovr + g)); }
 // team strength changes from a career (signings, staff, fitness) feed into simulated results
 const RATING_ADJ = {};
 const SQUAD_SHAPE = ['GK','GK','GK','LB','LB','CB','CB','CB','CB','RB','RB','CDM','CDM','CM','CM','CAM','CM','LW','RW','LW','ST','ST','RW'];
@@ -676,7 +693,10 @@ function buildAllSquads() {
 // transfers and loans made in a career are applied on top of the generated squads
 let SQUAD_MODS = null, modCache = {}, PLAYER_INDEX = null;
 function setSquadMods(moves) { SQUAD_MODS = moves && moves.length ? moves : null; modCache = {}; if (!SQUAD_MODS) for (const k in RATING_ADJ) delete RATING_ADJ[k]; }
-function playerById(pid) { buildAllSquads(); if (!PLAYER_INDEX) { PLAYER_INDEX = {}; for (const k in squadCache) for (const p of squadCache[k]) PLAYER_INDEX[p.id] = { p, team: k }; } return PLAYER_INDEX[pid] || null; }
+// players created during a career (academy graduates) live here so squads can find them
+let EXTRA_PLAYERS = {};
+function setExtras(map) { EXTRA_PLAYERS = map || {}; modCache = {}; }
+function playerById(pid) { if (EXTRA_PLAYERS[pid]) return { p: EXTRA_PLAYERS[pid], team: 'ACAD' }; buildAllSquads(); if (!PLAYER_INDEX) { PLAYER_INDEX = {}; for (const k in squadCache) for (const p of squadCache[k]) PLAYER_INDEX[p.id] = { p, team: k }; } return PLAYER_INDEX[pid] || null; }
 function playerLocation(pid) { if (SQUAD_MODS) for (let i = SQUAD_MODS.length - 1; i >= 0; i--) if (SQUAD_MODS[i].pid === pid) return SQUAD_MODS[i].to; const e = playerById(pid); return e ? e.team : null; }
 function getSquad(teamId) {
   buildAllSquads();
@@ -831,7 +851,7 @@ function tableFor(fixtures, ids) {
   });
   return Object.values(T).sort((x, y) => y.pts - x.pts || (y.gf - y.ga) - (x.gf - x.ga) || y.gf - x.gf || x.id.localeCompare(y.id));
 }
-if (typeof module !== 'undefined') module.exports = { PLAYSTYLES, meetsStyle, assignStyles, RATING_ADJ, playerPot, OVR_W, LEAGUES, TEAMS, ALL_TEAMS, getSquad, setSquadMods, playerValue, playerWage, playerById, usedFull, attrsFor, pickLineup, FORMATIONS, buildSeason, buildAcademyLeague, academyTeam, teamById, simScore, tableFor, fmtD, rngFrom, clamp, lerp, POS_GROUP, matchdayDates };
+if (typeof module !== 'undefined') module.exports = { setExtras, makeProspect, YOUTH_POS, PLAYSTYLES, meetsStyle, assignStyles, RATING_ADJ, playerPot, OVR_W, LEAGUES, TEAMS, ALL_TEAMS, getSquad, setSquadMods, playerValue, playerWage, playerById, usedFull, attrsFor, pickLineup, FORMATIONS, buildSeason, buildAcademyLeague, academyTeam, teamById, simScore, tableFor, fmtD, rngFrom, clamp, lerp, POS_GROUP, matchdayDates };
 
 // ============================================================
 // MATCH ENGINE: physics, rules, team AI (no rendering)
@@ -1538,7 +1558,7 @@ class Match {
       if (!p) continue;
       if (e.a === 'call') { p.callT = this.time; if (T.human.mode === 'single' && this.ball.owner && this.ball.owner.team === T.idx && this.ball.owner !== p) p.req = { kind: 'pass', t: this.time, delay: 0.15 + this.r() * 0.25 }; continue; }
       if (SKILLS[e.a]) { if (this.phase === 'play' && this.ball.owner === p) this.skill(p, e.a, [e.mx ?? I.mx, e.mz ?? I.mz]); continue; }
-      if (this.phase === 'restart' && this.restart && this.restart.taker === p) { if (e.ph === 'down' || this.restart.t < 0.6) continue; this.execRestart(e.a, e.p ?? 0.5, [e.mx ?? I.mx, e.mz ?? I.mz]); continue; }
+      if (this.phase === 'restart' && this.restart && this.restart.taker === p) { if (e.ph === 'down') continue; if (this.restart.t < 0.6) { this.restart.early = e; continue; } this.execRestart(e.a, e.p ?? 0.5, [e.mx ?? I.mx, e.mz ?? I.mz]); continue; }
       if (this.phase !== 'play') continue;
       const down = e.ph === 'down', owner = this.ball.owner === p;
       if (owner && down) continue; // act on release for ball actions
@@ -1580,6 +1600,7 @@ class Match {
       r.fk.aimZ = clamp(r.fk.aimZ + (I.sx || 0) * sgn * 2.4 * dt, -GW - 1.2, GW + 1.2); r.fk.aimY = clamp(r.fk.aimY + (I.sy || 0) * 1.6 * dt, 0.15, 3.4);
       if (I.pad) { r.fk.padX = clamp(I.pad.x, -1, 1); r.fk.padY = clamp(I.pad.y, 0, 1); }
       r.taker.face = Math.atan2(r.fk.aimZ - r.z, gx - r.x); }
+    if (r.early && r.t >= 0.6 && humanTaker) { const e = r.early; r.early = null; this.execRestart(e.a, e.p ?? 0.5, [e.mx ?? T.inputs.mx, e.mz ?? T.inputs.mz]); return; }
     if (r.t > wait) this.execRestart(null, 0.55, null);
   }
   execRestart(action, power, dir) {
@@ -2320,7 +2341,7 @@ class Renderer3D {
     if (this.fpHid && this.fpHid !== want) { this.fpHid.head.visible = true; this.fpHid = null; }
     if (want && !this.fpHid) { want.head.visible = false; this.fpHid = want; }
     if (this.refArm) this.refArm.visible = this.camMode === 'refpov';
-    const nearW = ['refpov', 'fp', 'close', 'unveil'].includes(this.camMode) ? 0.06 : 1; if (C.near !== nearW) { C.near = nearW; C.updateProjectionMatrix(); }
+    const nearW = ['refpov', 'fp', 'close', 'unveil', 'replay'].includes(this.camMode) ? 0.06 : 1; if (C.near !== nearW) { C.near = nearW; C.updateProjectionMatrix(); }
     if (this.camMode === 'refpov' && this.refPOV) {
       const P = this.refPOV; P.t += dt; const t = P.t;
       const vic = view.players[P.vic] || { x: P.x, z: P.z }, off = view.players[P.off] || vic;
@@ -2338,6 +2359,13 @@ class Renderer3D {
       const sp = V(0.42, -0.62, -0.08);
       this.refHand.position.copy(hp); this.limb(this.refFore, ep, hp.clone().add(V(0, -0.045, 0))); this.limb(this.refSleeve, sp, ep);
       return;
+    }
+    if (this.camMode === 'replay') { // low, tight broadcast-style follow of the ball
+      const gx = Math.sign(b.x || 1) * HL; const side = -1;
+      const want = new THREE.Vector3(b.x - Math.sign(gx) * 7, 2.2 + (b.y || 0) * 0.35, b.z + side * 9.5);
+      const lk = new THREE.Vector3(b.x + Math.sign(gx) * 1.5, Math.max(0.6, (b.y || 0) * 0.7 + 0.5), b.z);
+      if (!this.camInit) { C.position.copy(want); this.camT.copy(lk); this.camInit = true; }
+      const k = 1 - Math.exp(-dt * 6); C.position.lerp(want, k); this.camT.lerp(lk, 1 - Math.exp(-dt * 10)); C.fov = 34; C.updateProjectionMatrix(); C.lookAt(this.camT); return;
     }
     if ((this.camMode === 'close' || this.camMode === 'fp') && fp) {
       const T = view.teams[fp.team]; const gx = T.dir * HL; const bd = Math.hypot(b.x - fp.x, b.z - fp.z);
@@ -3004,7 +3032,7 @@ const Career = {
     o.v = 2; o.scenes = o.scenes || [];
     return o;
   },
-  ensureEuro() { const c = this.c; if (!c.euro) { this.initEuro(null); this.simulateUpTo(c.date - DAY); } if (c.type === 'manager' && c.club && !c.fin) this.initFinances(); if (c.type === 'manager' && c.club && !c.staff) this.initStaff(); if (c.type === 'player' && c.player && !c.player.capBase) this.initCap(); this.applyMods(); },
+  ensureEuro() { const c = this.c; if (!c.euro) { this.initEuro(null); this.simulateUpTo(c.date - DAY); } if (c.type === 'manager' && c.club && !c.fin) this.initFinances(); if (c.type === 'manager' && c.club && !c.staff) this.initStaff(); if (c.type === 'manager' && c.club && !c.youth) this.initAcademy(); if (c.type === 'player' && c.player && !c.player.capBase) this.initCap(); this.applyMods(); },
   currentMD() { const f = this.leagueNext(); if (f) return f.md; return this.c.results.length ? leagueOf(TEAMS[this.c.club]?.league || 'eng').rounds : 1; },
   resetSeasonStats() { this.c.stats = { apps: 0, goals: 0, assists: 0, rsum: 0, w: 0, d: 0, l: 0, motm: 0 }; },
   resetContractStats() { this.c.cstats = { apps: 0, goals: 0, assists: 0, rsum: 0, w: 0, d: 0, l: 0 }; },
@@ -3076,7 +3104,7 @@ const Career = {
     const wb = this.wageBill(c.club);
     c.fin = { club: c.club, budget: this.clubBudget(c.club), wageBudget: Math.round(wb * 1.12 + 10), ledger: [], paid: {} };
     this.ledger('Opening transfer budget at ' + TEAMS[c.club].name + ': ' + moneyFmt(c.fin.budget), 0);
-    this.initStaff();
+    this.initStaff(); this.initAcademy();
     this.euroParticipation();
   },
   wageOf(p) { return (this.c.wages && this.c.wages[p.id]) || playerWage(p); },
@@ -3086,7 +3114,7 @@ const Career = {
   prize(key, amt, text) { const c = this.c; if (c.type !== 'manager' || !c.fin) return null; c.fin.paid = c.fin.paid || {}; if (c.fin.paid[key]) return null; c.fin.paid[key] = 1; this.ledger(text, amt); return text + ': +' + moneyFmt(amt); },
   euroParticipation() { const c = this.c; if (!c.euro || !c.club) return; for (const id of ['ucl', 'uel']) if (c.euro[id].teams.includes(c.club)) this.prize(id + c.year + 'part', id === 'ucl' ? 18.6 : 4.3, EURO[id].name + ' participation'); },
   applyMods() {
-    const c = this.c; setSquadMods(c && c.moves);
+    const c = this.c; setExtras(c && c.extras); setSquadMods(c && c.moves);
     for (const k in RATING_ADJ) delete RATING_ADJ[k];
     if (!c || !c.moves) return;
     const touched = new Set(c.moves.flatMap(m => [m.from, m.to])); if (c.type === 'manager' && c.club) touched.add(c.club);
@@ -3159,17 +3187,105 @@ const Career = {
     if (c.type === 'player' && perf && perf.played && Math.random() < 0.025) { const d = 5 + Math.floor(Math.random() * Math.random() * 40); c.injUntil = c.date + d * DAY; out.push('You picked up an injury and are out until ' + fmtD(c.injUntil, false) + '.'); this.msg('You are injured', 'You are out for about ' + d + ' days.'); }
     return out;
   },
+  // ---------- club reputation & youth academy ----------
+  clubRep(id) { const c = this.c; const t = TEAMS[id]; if (!t) return 30; return clamp(Math.round((t.rating - 55) * 2.3 + ((c && c.repAdj && c.repAdj[id]) || 0)), 8, 99); },
+  repStars(r) { return r >= 85 ? 5 : r >= 70 ? 4 : r >= 52 ? 3 : r >= 35 ? 2 : 1; },
+  ACAD_MAX: 16,
+  initAcademy() {
+    const c = this.c; const rep = this.clubRep(c.club); c.youth = []; c.extras = c.extras || {}; c.pseq = c.pseq || 0;
+    const n = 7 + Math.round(rep / 20);
+    for (let i = 0; i < n; i++) c.youth.push(this.newProspect(rep / 100));
+    c.academyDay = null;
+  },
+  newProspect(q, pos) { const c = this.c; c.pseq = (c.pseq || 0) + 1; const p = makeProspect(c.club + '_' + c.year + '_' + c.pseq + '_' + Math.floor(Math.random() * 1e6), clamp(q, 0, 1), pos); p.joined = c.year; return p; },
+  academySlots() { return Math.max(0, this.ACAD_MAX - (this.c.youth || []).length); },
+  promoteYouth(id) {
+    const c = this.c; const i = (c.youth || []).findIndex(p => p.id === id); if (i < 0) return false; const p = c.youth.splice(i, 1)[0];
+    c.extras = c.extras || {}; c.extras[p.id] = p; c.moves.push({ pid: p.id, from: 'ACAD', to: c.club, type: 'promo', date: c.date });
+    c.contracts = c.contracts || {}; c.contracts[p.id] = { until: c.year + 3, wage: playerWage(p) }; c.wages = c.wages || {}; c.wages[p.id] = playerWage(p);
+    this.msg('Academy graduate: ' + p.name, p.name + ' (' + p.pos + ', ' + p.ovr + ' OVR, potential ' + p.pot + ') signs his first professional contract and joins the first team.');
+    this.applyMods(); this.save(); return true;
+  },
+  releaseYouth(id) { const c = this.c; c.youth = (c.youth || []).filter(p => p.id !== id); if (c.academyDay) c.academyDay.grads = c.academyDay.grads.filter(x => x !== id); this.save(); },
+  signTrialist(id) {
+    const c = this.c; const D = c.academyDay; if (!D) return 'No trial day running'; if (this.academySlots() <= 0) return 'The academy is full — release or promote someone first';
+    const i = D.trials.findIndex(p => p.id === id); if (i < 0) return 'Gone'; const p = D.trials.splice(i, 1)[0]; p.joined = c.year; c.youth.push(p); this.save(); return null;
+  },
+  // runs at the end of every season for managers
+  academySeason() {
+    const c = this.c; const out = []; if (c.type !== 'manager' || !c.club) return out; if (!c.youth) { this.initAcademy(); return out; }
+    const coach = this.staffLvl ? this.staffLvl('coach') : 1;
+    for (const p of c.youth) { p.age++; const gap = Math.max(0, p.pot - p.ovr); const g = Math.round(gap * (0.18 + Math.random() * 0.14) + coach * 0.6); p.ovr = Math.min(p.pot, p.ovr + g); Object.assign(p, attrsFor(p.pos, p.ovr, rngFrom(p.id + p.age), null, p.id)); }
+    const rep = this.clubRep(c.club); const n = 4 + Math.round(rep / 11);
+    const trials = []; for (let i = 0; i < n; i++) trials.push(this.newProspect(rep / 100 + (Math.random() - 0.5) * 0.15));
+    const grads = c.youth.filter(p => p.age >= 18).map(p => p.id);
+    c.academyDay = { year: c.year + 1, grads, trials };
+    this.msg('Academy day', (grads.length ? grads.length + ' academy player' + (grads.length > 1 ? 's are' : ' is') + ' now 18 — promote them to the first team or release them. ' : '') + trials.length + ' young players have come for trials (club reputation ' + rep + '). Open the Academy tab to decide before the season starts.');
+    out.push('Academy day: ' + grads.length + ' graduate' + (grads.length === 1 ? '' : 's') + ' to decide on, ' + trials.length + ' triallists.');
+    return out;
+  },
+  // decisions not taken by the first match of the season are made for you
+  academyAuto() {
+    const c = this.c; const D = c.academyDay; if (!D) return [];
+    const out = []; const xi = pickLineup(getSquad(c.club), c.formation || '4-3-3'); const floor = Math.min(...xi.map(p => p.ovr)) - 6;
+    for (const id of [...D.grads]) { const p = c.youth.find(x => x.id === id); if (!p) continue; if (p.pot >= 74 || p.ovr >= floor) { this.promoteYouth(id); out.push(p.name + ' promoted'); } else { this.releaseYouth(id); out.push(p.name + ' released'); } }
+    D.trials.sort((a, b) => b.pot - a.pot); while (this.academySlots() > 0 && D.trials.length) { const p = D.trials.shift(); c.youth.push(p); out.push(p.name + ' signed'); }
+    c.academyDay = null; if (out.length) this.msg('Academy decisions made', 'Your staff made the academy decisions: ' + out.join(', ') + '.'); return out;
+  },
+  potRange(p, watched) { const sl = this.staffLvl ? this.staffLvl('scout') : 1; const w = watched ? 3 : Math.max(3, 13 - sl * 2); const r = rngFrom('pr' + p.id); const lo = clamp(Math.round(p.pot - w * r()), 40, 99), hi = clamp(lo + w, 40, 99); return [lo, hi]; },
+  // scouting trips: a youth match between prospects you can watch, then sign from
+  canScout() { const c = this.c; if (c.type !== 'manager' || !c.club) return 'Managers only'; if (this.academySlots() <= 0) return 'Your academy is full'; if (c.scoutT && c.date - c.scoutT < 14 * DAY) return 'Next scouting trip from ' + fmtD(c.scoutT + 14 * DAY, false); return null; },
+  scoutTrip() {
+    const c = this.c; const err = this.canScout(); if (err) return { err };
+    c.scoutT = c.date; const rep = this.clubRep(c.club); const q = rep / 100 * 0.75 + this.staffLvl('scout') * 0.04;
+    const lg = pick(Math.random, LEAGUES); const sq = [[], []];
+    const shape = ['GK', 'LB', 'CB', 'CB', 'RB', 'CDM', 'CM', 'CAM', 'LW', 'ST', 'RW'];
+    for (let t = 0; t < 2; t++) for (const pos of shape) { const p = this.newProspect(q + (Math.random() - 0.5) * 0.2, pos); sq[t].push(p); }
+    sq.forEach(s => s.forEach((p, i) => p.num = i === 0 ? 1 : i + 1));
+    c.scoutPool = { teams: [{ id: 'YA', name: lg.name.split(' ')[0] + ' Youth A', short: 'YTA', shirt: '#f2f2f2', shirt2: '#1d6fd1', shorts: '#1d6fd1', socks: '#f2f2f2', pattern: 'solid', rating: 55, league: lg.id }, { id: 'YB', name: lg.name.split(' ')[0] + ' Youth B', short: 'YTB', shirt: '#d8262f', shirt2: '#111111', shorts: '#111111', socks: '#d8262f', pattern: 'solid', rating: 55, league: lg.id }], squads: sq, ratings: {}, watched: false, region: lg.name };
+    this.save(); return { pool: c.scoutPool };
+  },
+  signProspect(id) { const c = this.c; const S = c.scoutPool; if (!S) return 'No scouting report'; if (this.academySlots() <= 0) return 'The academy is full'; for (const sq of S.squads) { const i = sq.findIndex(p => p.id === id); if (i >= 0) { const p = sq.splice(i, 1)[0]; p.joined = c.year; p.num = 0; c.youth.push(p); this.save(); return null; } } return 'Already gone'; },
+  // ---------- job fights ----------
+  seasonMonths() { const c = this.c; const d = new Date(c.date); const m = d.getUTCMonth(); return clamp(m >= 7 ? m - 7 : m + 5, 0, 10); },
+  startRace(id) {
+    const c = this.c; if (c.race && c.race.status === 'on') return 'You are already in a race for ' + TEAMS[c.race.club].name;
+    const R = this.jobReq(id); const mo = this.managerOvr(); const r = rngFrom('rival' + id + c.year + c.date);
+    const pool = NAMES[pick(r, LEAGUES).nat] || NAMES.en; const rival = { name: pick(r, pool.f) + ' ' + pick(r, pool.p) + pick(r, pool.s), ovr: Math.max(R.ovr - 2, mo) + 1 + Math.round(r() * 4) };
+    c.race = { club: id, status: 'on', start: c.date, deadline: c.date + 42 * DAY, req: R.ovr, rival, log: [] };
+    this.msg('Job race: ' + TEAMS[id].name, TEAMS[id].name + ' are interviewing. Your rival is ' + rival.name + ' (' + rival.ovr + ' OVR). The board decides on ' + fmtD(c.race.deadline, false) + ' — the bar rises every week, so keep winning.'); this.save(); return null;
+  },
+  raceTick() {
+    const c = this.c; const R = c.race; if (!R || R.status !== 'on') return [];
+    const weeks = (c.date - (R.last || R.start)) / (7 * DAY); if (weeks < 1 && c.date < R.deadline) return [];
+    const w = Math.floor(Math.max(1, weeks)); R.last = c.date; R.req += 0.6 * w; R.rival.ovr += (Math.random() * 0.9) * w;
+    if (c.date < R.deadline) return [];
+    const mo = this.managerOvr(); const T = TEAMS[R.club];
+    if (mo >= R.req && mo >= R.rival.ovr) { R.status = 'won'; const o = this.applyJob(R.club, true).offer; if (o) { this.msg(T.name + ' choose you', 'You beat ' + R.rival.name + ' to the job. Accept it from your inbox.', { ...o, kind: 'job' }); } return ['You won the race for the ' + T.name + ' job!']; }
+    R.status = 'lost'; this.msg(T.name + ' appoint ' + R.rival.name, 'The board went with ' + R.rival.name + ' (' + Math.round(R.rival.ovr) + ' OVR). You needed ' + Math.ceil(Math.max(R.req, R.rival.ovr)) + ' — you had ' + mo + '.'); return [R.rival.name + ' got the ' + T.name + ' job.'];
+  },
+  // player career: the fight for your starting place
+  positionFight() {
+    const c = this.c; if (c.type !== 'player' || c.academy || !c.club) return null;
+    const P = c.player; const grp = POS_GROUP[P.pos]; const xi = pickLineup(getSquad(c.club), '4-3-3');
+    const same = xi.filter(p => POS_GROUP[p.pos] === grp || POS_GROUP[p.slot] === grp); if (!same.length) return null;
+    const rival = same.reduce((a, b) => (b.ovr < a.ovr ? b : a));
+    if (!c.fight || c.fight.rid !== rival.id || c.fight.year !== c.year) c.fight = { rid: rival.id, year: c.year, start: c.date };
+    const months = this.seasonMonths(); const form = (c.formL || []).slice(-5); const avg = form.length ? form.reduce((a, b) => a + b, 0) / form.length : 6.6;
+    const you = this.povr() + (avg - 6.6) * 3; const them = rival.ovr + months * 0.45; // the rival keeps improving: stakes rise through the season
+    return { rival, you: Math.round(you * 10) / 10, them: Math.round(them * 10) / 10, avg, months, winning: you >= them - 0.5 };
+  },
   // ---------- job market ----------
-  jobReq(id) { const r = TEAMS[id].rating; return { ovr: clamp(Math.round(44 + (r - 60) * 1.25), 45, 95), titles: r >= 86 ? 1 : 0, seasons: r >= 82 ? 1 : 0 }; },
+  jobReq(id) { const r = TEAMS[id].rating; const rise = r >= 80 && this.c ? Math.round(this.seasonMonths() * 0.5) : 0; return { ovr: clamp(Math.round(44 + (r - 60) * 1.25) + rise, 45, 97), titles: r >= 86 ? 1 : 0, seasons: r >= 82 ? 1 : 0, rise, race: r >= 80 }; },
   vacant(id) { const c = this.c; const d = new Date(c.date); return id !== c.club && rngFrom('vac' + id + d.getUTCFullYear() + '-' + d.getUTCMonth())() < 0.3; },
   managerJobs() {
     const c = this.c; const mo = this.managerOvr(); const titles = c.history.filter(h => h.pos === 1).length; const seasons = c.history.length;
     return ALL_TEAMS.filter(t => t.id !== c.club).map(t => { const R = this.jobReq(t.id); const meets = mo >= R.ovr && titles >= R.titles && seasons >= R.seasons; return { t, R, meets, vacant: this.vacant(t.id), mo, titles, seasons }; }).sort((a, b) => b.t.rating - a.t.rating);
   },
-  applyJob(id) {
+  applyJob(id, force) {
     const c = this.c; const J = this.managerJobs().find(x => x.t.id === id); if (!J) return { err: 'Unknown club' };
-    if (!J.vacant) return { err: TEAMS[id].name + ' are not looking for a manager right now.' };
-    if (!J.meets) return { err: 'You do not meet the requirements for ' + TEAMS[id].name + ' yet.' };
+    if (!force && !J.vacant) return { err: TEAMS[id].name + ' are not looking for a manager right now.' };
+    if (!force && !J.meets) return { err: 'You do not meet the requirements for ' + TEAMS[id].name + ' yet.' };
     const o = this.makeManagerOffers(1, TEAMS[id].rating, TEAMS[id].rating)[0] || null; if (!o) return { err: 'No offer' }; o.club = id;
     const ob = objectiveFor(id); o.goals = [{ k: 'pos', target: ob.pos, label: 'Finish ' + ob.label }]; o.wage = Math.round(Math.pow(TEAMS[id].rating - 55, 2) * 0.28 + 8);
     return { offer: o };
@@ -3177,7 +3293,7 @@ const Career = {
   playerReq(id) {
     const c = this.c; const P = c.player; const grp = POS_GROUP[P.pos]; const xi = pickLineup(getSquad(id), '4-3-3');
     const same = xi.filter(p => POS_GROUP[p.pos] === grp || POS_GROUP[p.slot] === grp); const thr = same.length ? Math.min(...same.map(p => p.ovr)) : 65;
-    return { ovr: thr - 2, form: TEAMS[id].rating >= 84 ? 7.0 : 0 };
+    const rise = TEAMS[id].rating >= 82 ? Math.round(this.seasonMonths() * 0.4) : 0; return { ovr: thr - 2 + rise, form: TEAMS[id].rating >= 84 ? 7.0 : 0, rise };
   },
   playerJobs() {
     const c = this.c; const ov = this.povr(); const apps = c.cstats.apps; const avg = apps ? c.cstats.rsum / apps : 0;
@@ -3412,6 +3528,7 @@ const Career = {
     const P = this.c.player; const ov = this.povr(); const xi = pickLineup(getSquad(c.club), '4-3-3');
     const grp = POS_GROUP[P.pos]; const same = xi.filter(p => POS_GROUP[p.pos] === grp || POS_GROUP[p.slot] === grp);
     const thr = same.length ? Math.min(...same.map(p => p.ovr)) : 70;
+    const F = this.positionFight(); if (F && Math.abs(ov - thr) <= 6) return F.winning ? 'start' : (Math.random() < 0.8 ? 'sub' : 'bench');
     if (ov >= thr - 3) return 'start';
     if (ov >= thr - 10) return Math.random() < 0.75 ? 'sub' : 'bench';
     return Math.random() < 0.35 ? 'sub' : 'bench';
@@ -3423,6 +3540,8 @@ const Career = {
     if (c.susp) for (const k in c.susp) { c.susp[k]--; if (c.susp[k] <= 0) delete c.susp[k]; }
     if (c.suspended > 0) c.suspended--;
     if (c.injuries) for (const k in c.injuries) if (c.injuries[k] <= f.date) delete c.injuries[k];
+    if (c.type === 'player' && perf && perf.played && perf.rating) { c.formL = c.formL || []; c.formL.push(perf.rating); if (c.formL.length > 10) c.formL.shift(); }
+    if (c.type === 'manager' && c.academyDay && c.academyDay.year === c.year) this.academyAuto();
     const incident = this._played ? [] : this.simIncidents(perf); this._played = false;
     if (c.acad && c.academy) { const A = this.acadData(); c.acad.res = A.fixtures.map(x => [x.hg, x.ag]); }
     const my = fx.home ? hg : ag, op = fx.home ? ag : hg; const res = my > op ? 'W' : my < op ? 'L' : 'D';
@@ -3452,7 +3571,7 @@ const Career = {
     if (f.comp && f.stage === 'G' && res !== 'L') { const amt = f.comp === 'ucl' ? (res === 'W' ? 2.1 : 0.7) : (res === 'W' ? 0.45 : 0.15); const pz = this.prize(f.comp + c.year + 'g' + f.md, amt, EURO[f.comp].name + ' group ' + (res === 'W' ? 'win' : 'draw') + ' bonus'); if (pz) notes.push(pz); }
     if (f.comp && f.stage === 'G' && f.md === 6) { const C = c.euro[f.comp]; const t = groupTable(C, f.grp); const pos = t.findIndex(x => x.id === c.club) + 1; notes.push(pos <= 2 ? 'Through to the knockout stage (' + ordinal(pos) + ' in Group ' + GROUP_L[f.grp] + ')' : 'Out of the ' + EURO[f.comp].name + ' (' + ordinal(pos) + ' in Group ' + GROUP_L[f.grp] + ')'); }
     notes.push(...this.checkContract());
-    if (c.type === 'manager') { notes.push(...this.managerEvents()); notes.push(...this.transferEvents()); notes.push(...this.contractEvents()); }
+    if (c.type === 'manager') { notes.push(...this.managerEvents()); notes.push(...this.transferEvents()); notes.push(...this.contractEvents()); notes.push(...this.raceTick()); }
     else notes.push(...this.playerEvents());
     if (!this.nextFixture()) notes.push(...this.endSeason());
     this.save();
@@ -3555,6 +3674,9 @@ const Career = {
       if (champ === club) out.push('CHAMPIONS! You won the ' + leagueOf(TEAMS[club].league).name + '!');
     }
     out.push(...this.expireContracts());
+    out.push(...this.academySeason());
+    // club reputation moves with results
+    if (c.type === 'manager' && club) { c.repAdj = c.repAdj || {}; const exp = objectiveFor(club).pos; c.repAdj[club] = clamp((c.repAdj[club] || 0) + (exp - pos) * 1.2 + (champ === club ? 6 : 0), -25, 30); }
     // new season
     c.year++; c.season = buildSeason(c.year); c.date = parseD(c.year + '-08-01');
     this.initEuro(prevTables);
@@ -4493,7 +4615,7 @@ const Neg = {
 const ARTIFACT_URL = 'https://claude.ai/artifact/GRVYouEJcDXNJNm4BXztDW';
 const STEP = 1 / 60;
 const DIFFS = ['Amateur', 'Semi-Pro', 'Professional', 'World Class', 'Legendary'];
-const settings = Object.assign({ diff: 2, half: 4, cam: 'broadcast', pcam: 'std', refcam: true, q: 'med', sound: true, keys: null, prio: null }, (() => { try { return JSON.parse(store.get('md27.settings') || '{}'); } catch (e) { return {}; } })());
+const settings = Object.assign({ diff: 2, half: 4, cam: 'broadcast', pcam: 'std', refcam: true, replays: true, turn: '', q: 'med', sound: true, keys: null, prio: null }, (() => { try { return JSON.parse(store.get('md27.settings') || '{}'); } catch (e) { return {}; } })());
 const saveSettings = () => store.set('md27.settings', JSON.stringify(settings));
 if (settings.kv !== 3) { settings.keys = null; settings.prio = null; settings.kv = 3; saveSettings(); }
 
@@ -4549,17 +4671,17 @@ class RemoteView {
     const A = a.st, B = b.st;
     const L = (x, y) => x + (y - x) * k;
     const la = (x, y) => { let d = ((y - x) + Math.PI * 3) % (Math.PI * 2) - Math.PI; return x + d * k; };
-    this.players.forEach((p, i) => { const o = i * 8; p.x = L(A.p[o], B.p[o]) / 10; p.z = L(A.p[o + 1], B.p[o + 1]) / 10; p.face = la(A.p[o + 2] / 100, B.p[o + 2] / 100); p.spd = B.p[o + 3] / 10; p.anim = B.p[o + 4]; p.animT = B.p[o + 5] / 10 + (performance.now() - b.t) / 1000 * (p.anim ? 1 : 0); p.stam = B.p[o + 6] / 100; p.diveDir = B.p[o + 7]; p.hasBall = B.o === i; });
+    this.players.forEach((p, i) => { const o = i * 8; p.x = L(A.p[o], B.p[o]) / 10; p.z = L(A.p[o + 1], B.p[o + 1]) / 10; p.face = la(A.p[o + 2] / 100, B.p[o + 2] / 100); p.spd = B.p[o + 3] / 10; p.anim = B.p[o + 4] & 63; p.off = !!(B.p[o + 4] & 64); p.animT = B.p[o + 5] / 10 + (performance.now() - b.t) / 1000 * (p.anim ? 1 : 0); p.stam = B.p[o + 6] / 100; p.diveDir = B.p[o + 7]; p.hasBall = B.o === i; });
     this.ball.x = L(A.b[0], B.b[0]) / 100; this.ball.y = L(A.b[1], B.b[1]) / 100; this.ball.z = L(A.b[2], B.b[2]) / 100; this.ball.vx = B.b[3] / 10; this.ball.vz = B.b[4] / 10;
     this.clock = B.c / 100; this.half = B.h; this.phase = B.ph; this.teams[0].score = B.s[0]; this.teams[1].score = B.s[1]; this.teams[0].dir = B.d; this.teams[1].dir = -B.d;
-    this.ctrl = B.k; this.excite = B.ex / 100;
+    this.ctrl = B.k; this.excite = B.ex / 100; this.rk = B.rk || null;
     if (B.m) this.msg = { id: B.m[0], text: B.m[1], sub: B.m[2] };
     if (B.lg) this.log = B.lg;
   }
 }
 function snapshot(m, seq, extra) {
   const P = [];
-  for (const p of m.p) P.push(Math.round(p.x * 10), Math.round(p.z * 10), Math.round(p.face * 100), Math.round(Math.hypot(p.vx, p.vz) * 10), p.anim | 0, Math.round(p.animT * 10), Math.round(p.stam * 100), p.diveDir | 0);
+  for (const p of m.p) P.push(Math.round(p.x * 10), Math.round(p.z * 10), Math.round(p.face * 100), Math.round(Math.hypot(p.vx, p.vz) * 10), (p.anim | 0) | (p.off || p.sentOff ? 64 : 0), Math.round(p.animT * 10), Math.round(p.stam * 100), p.diveDir | 0);
   const b = m.ball;
   return { q: seq, c: Math.round(m.clock * 100), h: m.half, ph: m.phase, s: [m.teams[0].score, m.teams[1].score], d: m.teams[0].dir, b: [Math.round(b.x * 100), Math.round(b.y * 100), Math.round(b.z * 100), Math.round(b.vx * 10), Math.round(b.vz * 10)], p: P, k: [m.teams[0].ctrl, m.teams[1].ctrl], m: m.msg ? [m.msg.id, m.msg.text, m.msg.sub] : null, o: b.owner ? b.owner.i : -1, lg: m.log.map(l => ({ team: l.team, name: l.name, min: l.min, own: l.own })), ...extra };
 }
@@ -4569,7 +4691,24 @@ function snapshot(m, seq, extra) {
 //  - 'room': claude.ai's live room capability (when the game is opened on claude.ai)
 //  - 'peer': WebRTC peer-to-peer through PeerJS (anywhere else, e.g. GitHub Pages)
 // Both expose the same tiny API: set(patch) publishes my state, other() returns { presence } of the other player.
-const PEER_ICE = [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }];
+const PEER_ICE = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }, { urls: 'stun:stun.cloudflare.com:3478' },
+  // best-effort public relay (may be unavailable); add your own free relay key in Settings for reliable play across networks
+  { urls: ['turn:openrelay.metered.ca:80', 'turn:openrelay.metered.ca:443', 'turn:openrelay.metered.ca:443?transport=tcp'], username: 'openrelayproject', credential: 'openrelayproject' }];
+// user-supplied TURN relay: a Metered credentials URL (https://<app>.metered.live/api/v1/turn/credentials?apiKey=...) or an iceServers JSON array
+async function extraIce() {
+  const v = (settings.turn || '').trim(); if (!v) return [];
+  try { if (v.startsWith('[')) return JSON.parse(v); if (/^https:\/\//.test(v)) { const r = await fetch(v); const j = await r.json(); return Array.isArray(j) ? j : (j.iceServers || []); } } catch (e) { console.warn('TURN config failed', e); }
+  return [];
+}
+function netErrorText(e) {
+  const t = e && (e.type || e.code || e.message) || 'unknown';
+  if (t === 'peer-unavailable') return 'No match is open with that code. Check the code, and make sure your friend still has the lobby open.';
+  if (t === 'network' || t === 'server-error' || t === 'socket-error' || t === 'socket-closed' || t === 'unavailable-id') return 'Could not reach the matchmaking server (0.peerjs.com). Check your internet connection or try again in a minute.';
+  if (t === 'browser-incompatible' || t === 'webrtc') return 'This browser does not support WebRTC, which online play needs.';
+  if (t === 'timeout' || t === 'ice') return 'Found the match but could not open a connection between your two devices. This usually means a strict router, school/work network or mobile data. Try both joining the same Wi-Fi, or add a free relay key in Settings → Online relay.';
+  if (t === 'not_permitted' || t === 'not_granted') return 'Your friend needs access to this game on claude.ai (share it with them), or play from the GitHub version instead.';
+  return 'Could not connect (' + t + '). Try again, or try another network.';
+}
 function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
 const newCode = () => Array.from({ length: 5 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 32)]).join('');
 const Net = {
@@ -4582,10 +4721,11 @@ const Net = {
       return false;
     })();
   },
-  peerOpts() { return Object.assign({ debug: 0, config: { iceServers: PEER_ICE } }, window.MD27_PEER || {}); },
-  openPeer(id) {
+  async peerOpts() { const ice = [...PEER_ICE, ...(await extraIce())]; return Object.assign({ debug: 0, config: { iceServers: ice } }, window.MD27_PEER || {}); },
+  async openPeer(id) {
+    const opts = await this.peerOpts();
     return new Promise((res, rej) => {
-      const p = id ? new window.Peer(id, this.peerOpts()) : new window.Peer(this.peerOpts());
+      const p = id ? new window.Peer(id, opts) : new window.Peer(opts);
       const t = setTimeout(() => { rej(new Error('timeout')); try { p.destroy(); } catch (e) {} }, 12000);
       p.on('open', () => { clearTimeout(t); res(p); });
       p.on('error', e => { clearTimeout(t); rej(e); });
@@ -4601,7 +4741,7 @@ const Net = {
   },
   async host(teamId, hl) {
     this.me = { r: 'h', t: teamId, s: 'lobby', hl }; this.role = 'host';
-    if (this.mode === 'room') { const code = newCode(); this.named = await this.room.join('md27-' + code.toLowerCase()); this.code = code; await this.named.presence(this.me); return code; }
+    if (this.mode === 'room') { const code = newCode(); this.named = await this.room.join('md27-' + code.toLowerCase()); this.code = code; await this.named.presence(this.me).catch(e => console.warn('presence', e)); return code; }
     for (let k = 0; k < 4; k++) {
       const code = newCode();
       try { this.peer = await this.openPeer('md27-' + code.toLowerCase()); this.code = code; break; } catch (e) { if (!(e && e.type === 'unavailable-id')) throw e; }
@@ -4613,12 +4753,15 @@ const Net = {
   },
   async join(code, teamId) {
     this.me = { r: 'g', t: teamId }; this.role = 'guest'; this.code = code.toUpperCase();
-    if (this.mode === 'room') { this.named = await this.room.join('md27-' + code.toLowerCase()); await this.named.presence(this.me); return; }
+    if (this.mode === 'room') { this.named = await this.room.join('md27-' + code.toLowerCase()); await this.named.presence(this.me).catch(e => console.warn('presence', e)); return; }
     this.peer = await this.openPeer();
     await new Promise((res, rej) => {
       const c = this.peer.connect('md27-' + code.toLowerCase(), { serialization: 'json', reliable: true });
-      const t = setTimeout(() => rej(new Error('timeout')), 15000);
+      const t = setTimeout(() => rej({ type: 'timeout' }), 25000);
       this.peer.on('error', e => { clearTimeout(t); rej(e); });
+      c.on('error', e => { clearTimeout(t); rej({ type: 'ice', message: String(e) }); });
+      // watch the underlying WebRTC connection so we can tell 'no route' apart from 'no host'
+      setTimeout(() => { const pc = c.peerConnection; if (pc) pc.addEventListener('iceconnectionstatechange', () => { if (pc.iceConnectionState === 'failed') { clearTimeout(t); rej({ type: 'ice' }); } }); }, 0);
       c.on('open', () => { clearTimeout(t); this.bindConn(c); res(); });
     });
   },
@@ -4628,7 +4771,7 @@ const Net = {
   },
   set(patch) {
     Object.assign(this.me, patch);
-    if (this.mode === 'room') { if (this.named) this.named.presence(patch).catch(() => {}); return; }
+    if (this.mode === 'room') { if (this.named) this.named.presence(patch).catch(e => { if (!this.warned) { this.warned = true; console.warn('room presence rejected', e); } }); return; }
     if (this.conn && this.conn.open) { try { this.conn.send({ t: 'p', p: patch }); } catch (e) {} }
   },
   leave() {
@@ -4737,7 +4880,7 @@ const App = {
   startMatch(cfg) {
     this.sfx.init();
     closeOverlay(); this.hideAll();
-    const H = teamById(cfg.home), Aw = teamById(cfg.away);
+    const H = typeof cfg.home === 'object' ? cfg.home : teamById(cfg.home), Aw = typeof cfg.away === 'object' ? cfg.away : teamById(cfg.away);
     const homeXI = cfg.homeXI || pickLineup(getSquad(H), '4-3-3'), awayXI = cfg.awayXI || pickLineup(getSquad(Aw), '4-3-3');
     this.m = new Match({ refCam: settings.refcam && !cfg.net, home: H, away: Aw, homeXI, awayXI, humans: cfg.humans, halfMin: cfg.halfMin || settings.half, difficulty: settings.diff, homeFormation: cfg.homeFormation, awayFormation: cfg.awayFormation, homeMentality: cfg.homeMentality, awayMentality: cfg.awayMentality, boost: cfg.boost, drain: cfg.drain, fitness: cfg.fitness, focus: cfg.focus });
     this.cfg = cfg; this.demo = false; this.local = cfg.local; this.paused = false; this.acc = 0; this.htShown = false; this.ftAt = null; this.ftShown = false; this.oppGone = false; this.oppGoneT = 0; this.whN = 0; this.seq = 0; this.netT = 0;
@@ -4771,6 +4914,7 @@ const App = {
     if (Cut.active) { Cut.active.update(dt); if (Cut.active && Cut.active.kind !== 'draw') return; }
     if (this.guest) { this.guestTick(dt); return; }
     const m = this.m; if (!m) return;
+    if (this.replay) { this.replayTick(dt); return; }
     if (!this.paused) {
       if (!this.demo && this.local >= 0 && m.teams[this.local].human) {
         const inp = this.input.poll(this.R.camBasis());
@@ -4793,6 +4937,7 @@ const App = {
       if (n >= 6) this.acc = 0;
       this.handleEvents(m.events); m.events.length = 0;
       if (this.cfg?.net === 'host') this.hostSend(dt);
+      if (!this.demo) this.recordFrame(m);
     }
     const v = this.view();
     if (!this.demo) this.fkUpdate(m, dt);
@@ -4867,7 +5012,7 @@ const App = {
     for (const e of evs) {
       if (e.type === 'kick') this.sfx.kick(e.s);
       else if (e.type === 'whistle') { this.sfx.whistle(e.n); this.whN++; }
-      else if (e.type === 'goal') { this.sfx.roar(1); }
+      else if (e.type === 'goal') { this.sfx.roar(1); if (!this.demo && !this.cfg?.net && settings.replays !== false && !this.cfg?.ff) this.goalAt = this.m.time; }
       else if (e.type === 'save' || e.type === 'post') { this.sfx.thud(); this.sfx.roar(0.4); }
       else if (e.type === 'bounce' && e.s > 3) this.sfx.kick(e.s * 0.6);
       else if (e.type === 'incident') this.refIncident(e);
@@ -4875,6 +5020,37 @@ const App = {
     }
     const ph = this.m.phase; if (ph === 'restart' && this.prevPhase && this.prevPhase !== 'restart' && this.prevPhase !== 'goal') this.flash(); if (ph === 'restart' && this.prevPhase === 'goal') this.flash();
     this.prevPhase = ph;
+  },
+  // ----- goal replays -----
+  recordFrame(m) {
+    const R = this.rec || (this.rec = []); const P = new Float32Array(m.p.length * 9);
+    m.p.forEach((p, i) => { const o = i * 9; P[o] = p.x; P[o + 1] = p.z; P[o + 2] = p.face; P[o + 3] = Math.hypot(p.vx, p.vz); P[o + 4] = p.anim | 0; P[o + 5] = p.animT || 0; P[o + 6] = p.off || p.sentOff ? 1 : 0; P[o + 7] = p.vx; P[o + 8] = p.vz; });
+    const b = m.ball; R.push({ t: m.time, P, b: [b.x, b.y, b.z, b.vx, b.vy || 0, b.vz] }); while (R.length && R[0].t < m.time - 7) R.shift();
+    // start the replay a moment after the goal, once the celebration has begun
+    if (this.goalAt != null && m.time > this.goalAt + 1.3) { const g = this.goalAt; this.goalAt = null; this.startReplay(g); }
+  },
+  startReplay(goalT) {
+    const frames = (this.rec || []).filter(f => f.t >= goalT - 4.2 && f.t <= goalT + 0.9); if (frames.length < 20) return;
+    const m = this.m; const rp = m.p.map(p => Object.create(p)); const rb = Object.create(m.ball);
+    const view = Object.create(this.view()); view.players = rp; view.ball = rb; view.msg = null;
+    this.replay = { frames, t: frames[0].t, end: frames[frames.length - 1].t, rp, rb, view, speed: 0.42 };
+    this.replay.prevCam = this.R.camMode === 'refpov' || this.R.camMode === 'fk' ? settings.cam : this.R.camMode; this.R.camMode = 'replay'; this.R.camInit = false; HUD.show(false);
+    const el = $('#replay'); el.classList.remove('hidden'); el.onclick = () => this.endReplay();
+    this.sfx.crowd(0.25);
+  },
+  replayTick(dt) {
+    const Rp = this.replay; Rp.t += dt * Rp.speed; const F = Rp.frames;
+    let i = F.findIndex(f => f.t > Rp.t); if (i < 1) i = i < 0 ? F.length - 1 : 1; const a = F[i - 1], b = F[i]; const k = b.t === a.t ? 0 : clamp((Rp.t - a.t) / (b.t - a.t), 0, 1);
+    const L = (x, y) => x + (y - x) * k;
+    Rp.rp.forEach((p, j) => { const o = j * 9; p.x = L(a.P[o], b.P[o]); p.z = L(a.P[o + 1], b.P[o + 1]); let d = ((b.P[o + 2] - a.P[o + 2]) + Math.PI * 3) % (Math.PI * 2) - Math.PI; p.face = a.P[o + 2] + d * k; p.spd = L(a.P[o + 3], b.P[o + 3]); p.anim = a.P[o + 4]; p.animT = L(a.P[o + 5], b.P[o + 5]); p.off = !!a.P[o + 6]; p.vx = a.P[o + 7]; p.vz = a.P[o + 8]; });
+    const B = Rp.rb; B.x = L(a.b[0], b.b[0]); B.y = L(a.b[1], b.b[1]); B.z = L(a.b[2], b.b[2]); B.vx = a.b[3]; B.vy = a.b[4]; B.vz = a.b[5];
+    this.R.frame(Rp.view, dt * Rp.speed, [-1, -1]);
+    if (Rp.t >= Rp.end) this.endReplay();
+  },
+  endReplay() {
+    if (!this.replay) return; const pc = this.replay.prevCam; this.replay = null; $('#replay').classList.add('hidden');
+    this.R.camMode = pc || settings.cam; this.R.camInit = false; HUD.show(true);
+    if (this.m && this.m.pendingRestart) this.m.pendingRestart.at = Math.max(this.m.pendingRestart.at, this.m.time + 0.8);
   },
   // ----- referee POV -----
   refIncident(e) {
@@ -4946,6 +5122,7 @@ const App = {
     const cfg = this.cfg; const v = this.view();
     if (!cfg) return;
     if (cfg.kind === 'career') { this.careerAfterMatch(m, simmed); return; }
+    if (cfg.kind === 'scout') { this.scoutAfterMatch(m); return; }
     if (cfg.net === 'host') this.hostSend(1, true);
     overlay(`<h3>Full time</h3>${scoreHTML(v)}${scorersHTML(m)}${statsHTML(m)}<div class="row end" style="margin-top:16px">${cfg.kind === 'quick' ? '<button class="btn" id="ft-again">Rematch</button>' : ''}<button class="btn pri" id="ft-menu">Main menu</button></div>`);
     $('#ft-menu').onclick = () => { closeOverlay(); this.toMenu(); };
@@ -4959,6 +5136,8 @@ const App = {
     seg('#st-cam', [['broadcast', 'Broadcast'], ['tele', 'Tele'], ['pro', 'Pro']], settings.cam, v => settings.cam = v);
     seg('#st-pcam', [['std', 'Same as above'], ['close', '3rd person close-up'], ['fp', 'First person']], settings.pcam, v => settings.pcam = v);
     seg('#st-ref', [[1, 'On'], [0, 'Off']], settings.refcam ? 1 : 0, v => settings.refcam = v === '1');
+    seg('#st-rep', [[1, 'On'], [0, 'Off']], settings.replays !== false ? 1 : 0, v => settings.replays = v === '1');
+    const tu = $('#st-turn'); tu.value = settings.turn || ''; tu.onchange = () => { settings.turn = tu.value.trim(); saveSettings(); };
     seg('#st-q', [['low', 'Low'], ['med', 'Medium'], ['high', 'High']], settings.q, v => { settings.q = v; this.R.setQuality(v); });
     seg('#st-snd', [[1, 'On'], [0, 'Off']], settings.sound ? 1 : 0, v => { settings.sound = v === '1'; this.sfx.setMuted(!settings.sound); });
     this.renderKeys();
@@ -5081,13 +5260,14 @@ const App = {
   renderTabs() {
     const c = Career.c; const unread = c.inbox.filter(m => !m.read).length;
     const tabs = c.type === 'player' ? [['home', 'Home'], ['calendar', 'Calendar'], ['table', 'Table'], ['fixtures', 'Fixtures'], ['europe', 'Europe'], ['inbox', 'Inbox' + (unread ? ' (' + unread + ')' : '')], ['career', 'Career'], ['jobs', 'Clubs & moves'], ['leagues', 'Other leagues']]
-      : [['table', 'Table'], ['calendar', 'Calendar'], ['transfers', 'Transfers'], ['staff', 'Staff'], ['finances', 'Finances'], ['squad', 'Squad & tactics'], ['fixtures', 'Fixtures'], ['europe', 'Europe'], ['inbox', 'Inbox' + (unread ? ' (' + unread + ')' : '')], ['jobs', 'Job market'], ['leagues', 'Other leagues']];
+      : [['table', 'Table'], ['calendar', 'Calendar'], ['transfers', 'Transfers'], ['staff', 'Staff'], ['finances', 'Finances'], ['squad', 'Squad & tactics'], ['fixtures', 'Fixtures'], ['europe', 'Europe'], ['inbox', 'Inbox' + (unread ? ' (' + unread + ')' : '')], ['academy', 'Academy' + (c.academyDay ? ' (!)' : '')], ['jobs', 'Job market'], ['leagues', 'Other leagues']];
     $('#hb-tabs').innerHTML = tabs.map(([k, l]) => `<button data-t="${k}" class="${this.hubTab === k ? 'on' : ''}">${l}</button>`).join('');
     $('#hb-tabs').querySelectorAll('button').forEach(b => b.onclick = () => { this.hubTab = b.dataset.t; this.renderTabs(); });
     const box = $('#hb-tab'); const me = Career.myTeamId();
     const tableHTML = (rows, hl) => `<div class="scroll"><table><thead><tr><th>#</th><th>Club</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr></thead><tbody>${rows.map((r, i) => `<tr class="${r.id === hl ? 'me' : ''}"><td>${i + 1}</td><td>${esc(teamById(r.id)?.name || r.id)}</td><td>${r.p}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${r.gf - r.ga > 0 ? '+' : ''}${r.gf - r.ga}</td><td><b>${r.pts}</b></td></tr>`).join('')}</tbody></table></div>`;
     if (this.hubTab === 'calendar') { this.renderCalendar(box); return; }
     if (this.hubTab === 'jobs') { this.renderJobs(box); return; }
+    if (this.hubTab === 'academy' && c.type === 'manager') { this.renderAcademy(box); return; }
     if (this.hubTab === 'transfers' && c.type === 'manager') { this.renderTransfers(box); return; }
     if (this.hubTab === 'finances' && c.type === 'manager') { this.renderFinances(box); return; }
     if (this.hubTab === 'staff' && c.type === 'manager') { this.renderStaff(box); return; }
@@ -5268,6 +5448,42 @@ const App = {
     box.querySelectorAll('[data-brj]').forEach(b => b.onclick = () => { const m = c.inbox.find(x => x.id === b.dataset.brj); m.status = 'rejected'; Career.save(); this.renderTabs(); });
   },
   styleBadges(traits, max = 4) { return (traits || []).slice(0, max).map(k => PLAYSTYLES[k] ? `<span class="psb" title="${esc(PLAYSTYLES[k].name + ': ' + PLAYSTYLES[k].desc)}">${PLAYSTYLES[k].icon}</span>` : '').join(''); },
+  potTxt(p, watched) { const [lo, hi] = Career.potRange(p, watched); return lo === hi ? String(lo) : lo + '–' + hi; },
+  attrMini(p) { return p.pos === 'GK' ? 'GK ' + p.gk : `PAC ${p.pac} · SHO ${p.sho} · PAS ${p.pas} · DRI ${p.dri} · DEF ${p.def} · PHY ${p.phy}`; },
+  renderAcademy(box) {
+    const c = Career.c; if (!c.youth) { Career.initAcademy(); Career.save(); }
+    const rep = Career.clubRep(c.club); const st = Career.repStars(rep); const D = c.academyDay; const slots = Career.academySlots(); const se = Career.canScout();
+    const yrow = p => `<tr><td>${p.pos}</td><td><b>${esc(p.name)}</b> ${this.styleBadges(p.traits)}<br><small class="mute">${this.attrMini(p)}</small></td><td>${p.age}</td><td><b>${p.ovr}</b></td><td class="w"><b>${this.potTxt(p, true)}</b></td><td style="white-space:nowrap"><button class="btn sm pri" data-yp="${p.id}">Promote</button> <button class="btn sm" data-yr="${p.id}">Release</button></td></tr>`;
+    box.innerHTML = `<div class="grid2"><div class="offer"><span class="mute">Club reputation</span><span class="big" style="font-size:34px">${rep} <span style="color:var(--acc);font-size:24px">${'★'.repeat(st)}</span><span class="mute" style="font-size:24px">${'★'.repeat(5 - st)}</span></span><span class="mute" style="font-size:13px">A higher reputation brings more — and better — young players to your trials every summer. It rises when you beat expectations and win trophies.</span></div>
+      <div class="offer"><span class="mute">Youth academy</span><span class="big" style="font-size:34px">${c.youth.length}<span class="mute" style="font-size:20px"> / ${Career.ACAD_MAX}</span></span><span class="mute" style="font-size:13px">${slots} free place${slots === 1 ? '' : 's'} · players develop every season (faster with a better Head of training) and must be promoted or released at 18.</span>
+        <button class="btn ${se ? '' : 'pri'}" id="ac-scout" style="margin-top:6px" ${se ? 'disabled' : ''}>🔭 Scouting trip</button><small class="mute">${se ? esc(se) : 'Watch a youth match and sign the prospects you like — up to your free academy places.'}</small></div></div>
+      ${D ? `<h3 style="margin:14px 0 6px">Academy day ${D.year}/${String(D.year + 1).slice(2)}</h3><p class="mute" style="font-size:13px">Decide before your first match of the season, or your staff decide for you.</p>
+        ${D.grads.length ? `<h4 style="margin:8px 0 4px">Graduates (18) — promote or release</h4><div class="scroll"><table><tbody>${D.grads.map(id => c.youth.find(p => p.id === id)).filter(Boolean).map(yrow).join('')}</tbody></table></div>` : ''}
+        <h4 style="margin:10px 0 4px">Trials — ${D.trials.length} young players want to join · ${slots} place${slots === 1 ? '' : 's'} free</h4><div class="scroll"><table><thead><tr><th>Pos</th><th>Player</th><th>Age</th><th>OVR</th><th>POT</th><th></th></tr></thead><tbody>${D.trials.map(p => `<tr><td>${p.pos}</td><td><b>${esc(p.name)}</b> ${this.styleBadges(p.traits)}<br><small class="mute">${this.attrMini(p)}</small></td><td>${p.age}</td><td><b>${p.ovr}</b></td><td>${this.potTxt(p, false)}</td><td><button class="btn sm pri" data-ts="${p.id}" ${slots ? '' : 'disabled'}>Sign</button></td></tr>`).join('') || '<tr><td class="mute" colspan="6">Everyone has been signed or sent home.</td></tr>'}</tbody></table></div>
+        <div class="row end" style="margin-top:6px"><button class="btn" id="ac-done">Finish academy day</button></div>` : ''}
+      <h3 style="margin:14px 0 6px">Academy squad</h3><div class="scroll"><table><thead><tr><th>Pos</th><th>Player</th><th>Age</th><th>OVR</th><th>POT</th><th></th></tr></thead><tbody>${c.youth.filter(p => !D || !D.grads.includes(p.id)).sort((a, b) => b.pot - a.pot).map(yrow).join('') || '<tr><td class="mute" colspan="6">No academy players.</td></tr>'}</tbody></table></div>`;
+    box.querySelectorAll('[data-yp]').forEach(b => b.onclick = () => { const p = c.youth.find(x => x.id === b.dataset.yp); if (D) D.grads = D.grads.filter(x => x !== b.dataset.yp); Career.promoteYouth(b.dataset.yp); toastLine(p.name + ' joins the first team'); this.renderTabs(); });
+    box.querySelectorAll('[data-yr]').forEach(b => b.onclick = () => { const p = c.youth.find(x => x.id === b.dataset.yr); overlay(`<h3>Release ${esc(p.name)}?</h3><p class="mute">${p.pos} · ${p.ovr} OVR · potential ${this.potTxt(p, true)}</p><div class="row end"><button class="btn" id="yr-no">Keep</button><button class="btn pri" id="yr-yes">Release</button></div>`); $('#yr-no').onclick = closeOverlay; $('#yr-yes').onclick = () => { closeOverlay(); Career.releaseYouth(p.id); this.renderTabs(); }; });
+    box.querySelectorAll('[data-ts]').forEach(b => b.onclick = () => { const e = Career.signTrialist(b.dataset.ts); if (e) toastLine(e); this.renderTabs(); });
+    if ($('#ac-done')) $('#ac-done').onclick = () => { Career.academyAuto(); Career.save(); this.renderTabs(); };
+    $('#ac-scout').onclick = () => { const r = Career.scoutTrip(); if (r.err) { toastLine(r.err); return; } this.scoutReport(false); };
+  },
+  // the scouting report before (or after) watching the youth match
+  scoutReport(after) {
+    const c = Career.c; const S = c.scoutPool; if (!S) return; const slots = Career.academySlots();
+    const all = S.squads.flatMap((sq, t) => sq.map(p => ({ p, t })));
+    overlay(`<h3>Scouting trip · ${esc(S.region)}</h3><p class="mute" style="font-size:14px">${after ? 'Final whistle. Watching them narrows down their potential. ' : 'Your scouts\' first estimates — watch the match to see them play and sharpen the reports. '}You can sign <b>${slots}</b> more player${slots === 1 ? '' : 's'}.</p>
+      <div class="scroll" style="max-height:52vh"><table class="lt"><thead><tr><th>Team</th><th>Pos</th><th>Player</th><th>Age</th><th>OVR</th><th>POT</th>${after ? '<th>Match</th>' : ''}<th></th></tr></thead><tbody>${all.sort((a, b) => (S.ratings[b.p.id] || 0) - (S.ratings[a.p.id] || 0)).map(({ p, t }) => `<tr><td><i class="cdot" style="background:${S.teams[t].shirt};border-color:${S.teams[t].shirt2}"></i>${S.teams[t].short}</td><td>${p.pos}</td><td><b>${esc(p.name)}</b> ${this.styleBadges(p.traits)}</td><td>${p.age}</td><td>${p.ovr}</td><td>${this.potTxt(p, S.watched)}</td>${after ? `<td>${S.ratings[p.id] ? '<b>' + S.ratings[p.id].toFixed(1) + '</b>' : '–'}</td>` : ''}<td><button class="btn sm pri" data-sp="${p.id}" ${slots ? '' : 'disabled'}>Sign</button></td></tr>`).join('')}</tbody></table></div>
+      <div class="row end" style="margin-top:12px">${after ? '' : '<button class="btn pri" id="sr-watch">Watch the match</button>'}<button class="btn" id="sr-done">${after ? 'Done' : 'Leave'}</button></div>`);
+    $('#sr-done').onclick = () => { closeOverlay(); c.scoutPool = null; Career.save(); this.openHub('academy'); };
+    if ($('#sr-watch')) $('#sr-watch').onclick = () => { closeOverlay(); this.startMatch({ kind: 'scout', home: S.teams[0], away: S.teams[1], homeXI: pickLineup(S.squads[0], '4-3-3'), awayXI: pickLineup(S.squads[1], '4-3-3'), humans: [], local: -1, halfMin: 2 }); toastLine('Spectating — press ' + this.input.label('camera') + ' to change camera'); };
+    $('#ov').querySelectorAll('[data-sp]').forEach(b => b.onclick = () => { const e = Career.signProspect(b.dataset.sp); if (e) { toastLine(e); return; } this.sfx.click(); toastLine('Signed for the academy'); this.scoutReport(after); });
+  },
+  scoutAfterMatch(m) {
+    const c = Career.c; const S = c && c.scoutPool; HUD.show(false); this.input.enabled = false;
+    if (S) { S.watched = true; for (const p of m.p) S.ratings[p.d.id] = m.rateP ? m.rateP(p) : 6.5; Career.save(); }
+    this.m = null; this.startDemo(); this.openHub('academy'); this.scoutReport(true);
+  },
   renderJobs(box) {
     const c = Career.c; const f = this.jf || (this.jf = { lg: '', only: false });
     if (c.type === 'manager') {
@@ -5277,7 +5493,14 @@ const App = {
         <div class="row"><select id="jf-lg" aria-label="League" style="width:auto;min-width:170px"><option value="">All leagues</option>${LEAGUES.map(l => `<option value="${l.id}" ${f.lg === l.id ? 'selected' : ''}>${esc(l.name)}</option>`).join('')}</select><button class="btn sm ${f.only ? 'pri' : ''}" id="jf-only">Open jobs I qualify for</button></div></div>
         <p class="mute" style="font-size:13px">Clubs advertise vacancies each month. Raise your manager OVR by winning matches and meeting objectives.</p>
         <div class="scroll"><table><thead><tr><th>Club</th><th>OVR</th><th>Requirements</th><th>Vacancy</th></tr></thead><tbody>${L.map(x => { const R = x.R; const req = [`<span class="${mo >= R.ovr ? 'w' : 'l'}">Manager OVR ${R.ovr}</span>`]; if (R.seasons) req.push(`<span class="${x.seasons >= R.seasons ? 'w' : 'l'}">${R.seasons}+ full season</span>`); if (R.titles) req.push(`<span class="${x.titles >= R.titles ? 'w' : 'l'}">A league title</span>`);
-          return `<tr><td><i class="cdot" style="background:${x.t.shirt};border-color:${x.t.shirt2}"></i><b>${esc(x.t.name)}</b><br><small class="mute">${esc(leagueOf(x.t.league).name)}</small></td><td>${x.t.rating}</td><td style="font-size:13px">${req.join(' · ')}</td><td>${x.vacant ? `<button class="btn sm ${x.meets ? 'pri' : ''}" data-job="${x.t.id}" ${x.meets ? '' : 'disabled'} title="Vacancy">Apply</button>` : '<span class="mute">No vacancy</span>'}</td></tr>`; }).join('')}</tbody></table></div>`;
+          if (R.rise) req.push(`<span class="mute">+${R.rise} since August</span>`); const canRace = R.race && x.vacant && mo >= R.ovr - 6 && !(c.race && c.race.status === 'on');
+          return `<tr><td><i class="cdot" style="background:${x.t.shirt};border-color:${x.t.shirt2}"></i><b>${esc(x.t.name)}</b><br><small class="mute">${esc(leagueOf(x.t.league).name)}</small></td><td>${x.t.rating}</td><td style="font-size:13px">${req.join(' · ')}</td><td>${x.vacant ? (R.race ? `<button class="btn sm ${canRace ? 'pri' : ''}" data-race="${x.t.id}" ${canRace ? '' : 'disabled'} title="Big club: you compete with a rival">Enter race</button>` : `<button class="btn sm ${x.meets ? 'pri' : ''}" data-job="${x.t.id}" ${x.meets ? '' : 'disabled'} title="Vacancy">Apply</button>`) : '<span class="mute">No vacancy</span>'}</td></tr>`; }).join('')}</tbody></table></div>`;
+      if (c.race) { const RC = c.race; const T = TEAMS[RC.club]; const days = Math.max(0, Math.ceil((RC.deadline - c.date) / DAY)); const mx = Math.max(RC.req, RC.rival.ovr, mo) + 4; const bar = (v, col) => `<div class="prog" style="margin:2px 0 6px"><i style="width:${Math.min(100, v / mx * 100)}%;background:${col}"></i></div>`;
+        box.insertAdjacentHTML('afterbegin', `<div class="offer" style="margin-bottom:12px;border-color:${RC.status === 'on' ? 'var(--acc)' : 'var(--line)'}"><div class="row" style="justify-content:space-between"><b>Job race · ${esc(T.name)}</b><span class="${RC.status === 'won' ? 'w' : RC.status === 'lost' ? 'l' : 'mute'}">${RC.status === 'on' ? 'Board decides in ' + days + ' day' + (days === 1 ? '' : 's') : RC.status === 'won' ? 'You got the job' : 'Rival appointed'}</span></div>
+          <small>You · ${mo}</small>${bar(mo, '#5ef08f')}<small>${esc(RC.rival.name)} (rival) · ${Math.round(RC.rival.ovr)}</small>${bar(RC.rival.ovr, '#ff8a6a')}<small>Board's bar · ${Math.ceil(RC.req)} (rises every week)</small>${bar(RC.req, '#ffd23f')}
+          <small class="mute">Win matches to raise your manager OVR. On deadline day you need to be above both the bar and your rival.</small>${RC.status !== 'on' ? ' <button class="btn sm" id="rc-clear">Dismiss</button>' : ''}</div>`);
+        if ($('#rc-clear')) $('#rc-clear').onclick = () => { c.race = null; Career.save(); this.renderTabs(); }; }
+      box.querySelectorAll('[data-race]').forEach(b => b.onclick = () => { const e = Career.startRace(b.dataset.race); if (e) { toastLine(e); return; } this.renderTabs(); });
       box.querySelectorAll('[data-job]').forEach(b => b.onclick = () => { const r = Career.applyJob(b.dataset.job); if (r.err) { toastLine(r.err); return; } const o = r.offer; const T = TEAMS[o.club];
         overlay(`<h3>${esc(T.name)} want you</h3><p>The board offer you a ${o.years}-year contract on ${o.wage}k/wk.</p><p class="mute">Objective: ${esc(o.goals[0].label)}</p><div class="row end"><button class="btn" id="jo-no">Decline</button><button class="btn pri" id="jo-yes">Take the job</button></div>`);
         $('#jo-no').onclick = closeOverlay; $('#jo-yes').onclick = () => { closeOverlay(); Career.accept(o); Career.save(); toastLine('You are the new ' + T.name + ' manager'); this.openHub('squad'); }; });
@@ -5289,6 +5512,10 @@ const App = {
         <p class="mute" style="font-size:13px">To earn a move you need to be good enough to start for that club at your position. The biggest clubs also want strong form (7.0+ average over 6 games) — or an overall 4 above their requirement. Moves happen while the transfer window is open.</p>
         <div class="scroll"><table><thead><tr><th>Club</th><th>OVR</th><th>Requirements</th><th></th></tr></thead><tbody>${L.map(x => { const R = x.R; const req = [`<span class="${me >= R.ovr ? 'w' : 'l'}">OVR ${R.ovr}+</span>`]; if (R.form) req.push(`<span class="${x.formOk ? 'w' : 'l'}">Form 7.0+ (6 apps)</span>`);
           return `<tr><td><i class="cdot" style="background:${x.t.shirt};border-color:${x.t.shirt2}"></i><b>${esc(x.t.name)}</b><br><small class="mute">${esc(leagueOf(x.t.league).name)}</small></td><td>${x.t.rating}</td><td style="font-size:13px">${req.join(' · ')}</td><td><button class="btn sm ${x.meets && W.open ? 'pri' : ''}" data-mv="${x.t.id}" ${x.meets && !c.academy ? '' : 'disabled'}>Request move</button></td></tr>`; }).join('')}</tbody></table></div>`;
+      const F = Career.positionFight(); if (F) { const mx = Math.max(F.you, F.them) + 5; const bar = (v, col) => `<div class="prog" style="margin:2px 0 6px"><i style="width:${Math.min(100, v / mx * 100)}%;background:${col}"></i></div>`;
+        box.insertAdjacentHTML('afterbegin', `<div class="offer" style="margin-bottom:12px;border-color:${F.winning ? '#5ef08f' : '#ff8a6a'}"><div class="row" style="justify-content:space-between"><b>Position battle · ${esc(c.player.pos)} at ${esc(TEAMS[c.club].name)}</b><span class="${F.winning ? 'w' : 'l'}">${F.winning ? 'You hold the starting spot' : 'Your rival is ahead'}</span></div>
+          <small>You · ${F.you} (OVR ${Career.povr()}, form ${F.avg.toFixed(1)})</small>${bar(F.you, '#5ef08f')}<small>${esc(F.rival.name)} · ${F.them} (OVR ${F.rival.ovr} + ${(F.months * 0.45).toFixed(1)} momentum)</small>${bar(F.them, '#ff8a6a')}
+          <small class="mute">Your score is your overall plus recent form. Your rival keeps improving as the season goes on, so the bar rises every month.</small></div>`); }
       box.querySelectorAll('[data-mv]').forEach(b => b.onclick = () => { const r = Career.requestMove(b.dataset.mv); if (r.err) { toastLine(r.err); return; } this.negotiateContract(r.offer, null); });
     }
     $('#jf-lg').onchange = e => { f.lg = e.target.value; this.renderTabs(); }; $('#jf-only').onclick = () => { f.only = !f.only; this.renderTabs(); };
@@ -5391,11 +5618,12 @@ const App = {
       if (!ok) { body.innerHTML = `<p>Online play couldn’t start.</p><p class="mute">The online module didn’t load. Check your internet connection and reload. On GitHub, upload <b>peerjs.min.js</b> next to index.html (or make sure unpkg.com isn’t blocked).</p><div class="row end"><button class="btn" data-x>Back</button></div>`; body.querySelector('[data-x]').onclick = () => this.show('menu'); return; }
       body.innerHTML = `<div class="grid2"><div class="offer"><h3>Host</h3><label for="mh-t">Your team</label>${teamSelect('mh-t', this.randTeam())}<button class="btn pri" id="mh-go" style="margin-top:10px">Create match code</button></div>
         <div class="offer"><h3>Join</h3><label for="mj-c">Match code</label><input id="mj-c" maxlength="5" placeholder="ABCDE" style="text-transform:uppercase" value="${esc(code || '')}"><label for="mj-t">Your team</label>${teamSelect('mj-t', this.randTeam())}<button class="btn pri" id="mj-go" style="margin-top:10px">Join match</button></div></div>`;
-      $('#mh-go').onclick = async () => { const b = $('#mh-go'); b.disabled = true; b.textContent = 'Creating…'; try { await Net.host($('#mh-t').value, settings.half); this.mpLobbyHost(); } catch (e) { Net.leave(); b.disabled = false; b.textContent = 'Create match code'; toastLine('Could not reach the matchmaking server — try again'); } };
-      $('#mj-go').onclick = async () => { const c = ($('#mj-c').value || '').trim().toUpperCase(); if (!/^[A-Z0-9]{5}$/.test(c)) { toastLine('Enter the 5-character code'); return; } const b = $('#mj-go'); b.disabled = true; b.textContent = 'Joining…'; try { await Net.join(c, $('#mj-t').value); this.mpLobbyGuest(); } catch (e) { Net.leave(); b.disabled = false; b.textContent = 'Join match'; toastLine(e && e.type === 'peer-unavailable' ? 'No match found with that code' : 'Could not connect — check the code and try again'); } };
+      $('#mh-go').onclick = async () => { const b = $('#mh-go'); b.disabled = true; b.textContent = 'Creating…'; try { await Net.host($('#mh-t').value, settings.half); this.mpLobbyHost(); } catch (e) { Net.leave(); b.disabled = false; b.textContent = 'Create match code'; this.mpError(e); } };
+      $('#mj-go').onclick = async () => { const c = ($('#mj-c').value || '').trim().toUpperCase(); if (!/^[A-Z0-9]{5}$/.test(c)) { toastLine('Enter the 5-character code'); return; } const b = $('#mj-go'); b.disabled = true; b.textContent = 'Joining…'; try { await Net.join(c, $('#mj-t').value); this.mpLobbyGuest(); } catch (e) { Net.leave(); b.disabled = false; b.textContent = 'Join match'; this.mpError(e); } };
     }
     if (state === 'join') { await this.mpScreen('home', code); }
   },
+  mpError(e) { console.warn('online error', e); overlay(`<h3>Online play</h3><p>${esc(netErrorText(e))}</p><div class="row end"><button class="btn pri" id="ne-ok">OK</button></div>`); $('#ne-ok').onclick = closeOverlay; },
   mpLobbyHost() {
     const body = $('#mp-body'); const base = Net.inviteBase(); const link = base ? base + '#join-' + Net.code : '';
     body.innerHTML = `<p class="mute" style="text-align:center">Share this code</p><div class="code">${esc(Net.code)}</div>${link ? `<label>Invite link</label><div class="row"><input id="ml" readonly value="${esc(link)}" style="flex:1"><button class="btn sm" id="ml-c">Copy</button></div>` : ''}<div class="row" style="margin-top:8px"><button class="btn sm" id="mc-c">Copy code</button></div>
@@ -5439,7 +5667,7 @@ const App = {
   },
   hostSend(dt, force) {
     this.netT += dt; if (this.netT < 0.05 && !force) return; this.netT = 0;
-    Net.set({ s: this.m.phase === 'fulltime' ? 'end' : 'play', st: snapshot(this.m, ++this.seq, { kc: this.m.kickCount, wh: this.whN, ex: Math.round((this.view().excite || 0) * 100) }) });
+    Net.set({ s: this.m.phase === 'fulltime' ? 'end' : 'play', st: snapshot(this.m, ++this.seq, { kc: this.m.kickCount, wh: this.whN, ex: Math.round((this.view().excite || 0) * 100), rk: this.m.restart ? [this.m.restart.taker.i, this.m.restart.type] : null }) });
   },
   startGuest(h, a) {
     this.sfx.init(); closeOverlay(); this.hideAll();
@@ -5467,7 +5695,8 @@ const App = {
     this.netT += dt;
     if (this.netT > 0.045) { this.netT = 0; Net.set({ in: { mx: +inp.mx.toFixed(2), mz: +inp.mz.toFixed(2), sp: inp.sprint ? 1 : 0, e: this.evLog } }); }
     this.R.frame(G, dt, [G.ctrl[1], G.ctrl[0]]);
-    HUD.update(G, G.ctrl, this.R, this.input.chargeLevel(), '', 1, true);
+    const gh = G.phase === 'restart' && G.rk && G.rk[0] === G.ctrl[1] ? 'Press ' + this.input.label('pass') + ' to ' + (G.rk[1] === 'kickoff' ? 'kick off' : 'take the ' + G.rk[1]) + ' · ' + this.input.label('shoot') + ' to shoot' : '';
+    HUD.update(G, G.ctrl, this.R, this.input.chargeLevel(), gh, 1, true);
     this.sfx.crowd(0.08 + G.excite * 0.25);
     if (G.phase === 'halftime' && !this.htG) { this.htG = true; toastLine('Half time — second half starts shortly'); }
     if (G.phase !== 'halftime') this.htG = false;
@@ -5477,7 +5706,7 @@ const App = {
   },
 };
 
-window.__APP=App; window.__C=Career; window.__N=Neg;
+window.__APP=App; window.__C=Career; window.__N=Neg; window.__NETME=()=>Net.me;
 function boot(){ if(!window.THREE){ document.getElementById('loading').textContent='Could not load 3D engine'; return; } try{ App.init(); }catch(e){ console.error(e); document.getElementById('loading').textContent='Error: '+e.message; } }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
